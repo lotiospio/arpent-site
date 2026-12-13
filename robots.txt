@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arpent-guyane.fr/sitemap.xml
+Sitemap: https://arpentguyane.fr/sitemap.xml
