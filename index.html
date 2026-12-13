@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M9 24 16 8l7 16M12 18h8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="devis.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
 /* hallmark: custom · Terrain · vert forêt profond, blanc, une touche citron · Archivo (axes largeur) */
@@ -147,8 +147,9 @@ footer p{margin:0 0 6px}
   <div><h2>Réserver en trois messages</h2><p style="color:rgb(255 255 255 / .7);margin:0 0 28px">Vous composez votre devis, WhatsApp s'ouvre avec le message déjà écrit.</p><button class="btn" type="button" data-open>Composer mon devis</button></div>
   <ol><li><span>Vous choisissez les machines, la quantité et les dates.</span></li><li><span>On confirme la disponibilité et le prix sur WhatsApp.</span></li><li><span>Retrait à Rémire-Montjoly, prise en main sur place.</span></li></ol>
 </div></section>
-<section class="faq" id="questions"><div class="wrap"><h2>Questions</h2><details><summary>Combien coûte la location d'une débroussailleuse à Cayenne ?</summary><p>35&nbsp;€ la journée ou 140&nbsp;€ la semaine, plein fait. Caution de 300&nbsp;€, rendue au retour.</p></details>
-<details><summary>Qu'est-ce qu'il faut pour louer ?</summary><p>Une pièce d'identité et la caution, annoncée avant la réservation et rendue au retour du matériel.</p></details>
+<section class="faq" id="questions"><div class="wrap"><h2>Questions</h2><details><summary>Combien coûte la location d'une débroussailleuse à Cayenne ?</summary><p>35&nbsp;€ la journée ou 140&nbsp;€ la semaine, plein fait. Caution de 300&nbsp;€ par empreinte bancaire, sans débit.</p></details>
+<details><summary>Qu'est-ce qu'il faut pour louer ?</summary><p>Une pièce d'identité et une caution par empreinte bancaire, annoncée avant la réservation.</p></details>
+<details><summary>Comment se passe la caution ?</summary><p>Vous recevez un lien Swikly par SMS ou e-mail et vous enregistrez votre carte bancaire. Rien n'est débité. Si le matériel revient en bon état, la caution expire d'elle-même.</p></details>
 <details><summary>Je n'ai jamais utilisé ce genre de machine.</summary><p>On vous montre la prise en main au retrait. Venez avec un pantalon long, des chaussures fermées et des lunettes.</p></details>
 <details><summary>Livrez-vous ?</summary><p>La tondeuse autoportée peut être livrée sur devis. Le reste du matériel se retire à Rémire-Montjoly.</p></details></div></section>
 </main>
@@ -201,10 +202,10 @@ footer p{margin:0 0 6px}
       <ul id="dv-recap"></ul>
       <dl>
         <div><dt>Durée</dt><dd data-duree></dd></div>
-        <div><dt>Caution, rendue au retour</dt><dd data-caution></dd></div>
+        <div><dt>Caution, sans débit</dt><dd data-caution></dd></div>
         <div class="tot"><dt>Estimation</dt><dd data-total></dd></div>
       </dl>
-      <p class="dv-note">Tarif semaine appliqué dès 7 jours. Prix confirmé selon la disponibilité.</p>
+      <p class="dv-note">Tarif semaine appliqué dès 7 jours. Caution par empreinte bancaire Swikly, rien n'est débité. Prix confirmé selon la disponibilité.</p>
       <p class="dv-err" id="dv-err" role="alert"></p>
       <button class="dv-go" type="submit" id="dv-go">Envoyer sur WhatsApp</button>
       <div class="dv-ok" id="dv-ok" hidden role="status"><b>Demande envoyée.</b><span>On vous répond rapidement par e-mail.</span></div>

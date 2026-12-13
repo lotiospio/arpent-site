@@ -119,7 +119,7 @@
         "\n\nDu " + jourFr(du.value) + " au " + jourFr(au.value) +
         "\nDurée : " + duree(n) +
         "\nEstimation : " + eur(total) +
-        "\nCaution : " + eur(caution) + ", rendue au retour" +
+        "\nCaution : " + eur(caution) + " par empreinte bancaire, sans débit" +
         "\n\n" + nom + (tel ? "\n" + tel : "") + (mail ? "\n" + mail : "")};
     }
     // E-mail via Web3Forms, protégé : honeypot, délai minimum, hCaptcha, une demande par minute
