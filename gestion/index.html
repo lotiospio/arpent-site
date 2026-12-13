@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ARPENT · Gestion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* hallmark: custom · Gestion ARPENT · vert forêt, papier, citron · Archivo */
+:root{--forest:#0d3320;--forest2:#124429;--paper:#f6f5f0;--card:#fff;--ink:#0d3320;--muted:#5a6b60;--line:rgb(13 51 32 / .14);--lime:#c8e66b;--red:#b3261e;--face:"Archivo",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.5 var(--face);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header{background:var(--forest);color:#fff;position:sticky;top:0;z-index:5}
+header .in{max-width:68rem;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;gap:16px}
+.logo{font-weight:900;font-stretch:125%;letter-spacing:.02em}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav button{background:none;border:0;color:rgb(255 255 255 / .75);font-weight:700;padding:8px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav button[aria-current=page]{background:var(--forest2);color:#fff}
+main{max-width:68rem;margin:0 auto;padding:24px 16px 80px}
+h1{font-weight:900;font-stretch:112%;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.02em;margin:0 0 16px}
+h2{font-weight:900;font-size:1.15rem;margin:28px 0 12px}
+.card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px}
+.row{display:grid;gap:12px}
+@media (min-width:700px){.row.c2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.row.c4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+.opt{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:max(16px,1rem)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--forest);outline-offset:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--forest);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;transition:filter .15s,transform .1s;text-decoration:none}
+.btn:hover{filter:brightness(1.15)}.btn:active{transform:scale(.97)}
+.btn.lime{background:var(--lime);color:var(--forest)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink);filter:none}
+.btn.danger{background:transparent;color:var(--red);border:1px solid currentColor}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}
+@media (min-width:800px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--card);border-radius:16px;padding:16px}
+.kpi b{display:block;font-weight:900;font-stretch:112%;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:.88rem}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.list li:hover{background:rgb(13 51 32 / .03)}
+.tag{font-size:.78rem;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--paper);white-space:nowrap}
+.tag.F{background:var(--forest);color:#fff}.tag.D{background:var(--lime);color:var(--forest)}.tag.A{background:#f3d9d6;color:var(--red)}
+.list .amt{font-weight:900;font-variant-numeric:tabular-nums;text-align:right}
+.list .sub{grid-column:2/4;color:var(--muted);font-size:.88rem}
+.st{font-size:.8rem;color:var(--muted)}
+.lines{width:100%;border-collapse:collapse}
+.lines th{font-size:.82rem;color:var(--muted);font-weight:400;text-align:left;padding:0 6px 6px}
+.lines td{padding:4px 6px;vertical-align:top}
+.lines td.num{width:90px}.lines td.tot{width:110px;text-align:right;font-weight:800;padding-top:14px;font-variant-numeric:tabular-nums}
+.lines td.x{width:44px}
+.lines .x button{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer}
+@media (max-width:699px){.lines thead{display:none}.lines tr{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.lines td{padding:0}.lines td.des{grid-column:1/-1}.lines td.num,.lines td.tot{width:auto}}
+.sum{display:flex;justify-content:flex-end;gap:24px;margin-top:12px;font-size:1.25rem;font-weight:900}
+.note{background:#fff8e1;border-radius:12px;padding:12px 14px;font-size:.92rem}
+.err{color:var(--red);font-weight:700;min-height:1.4em;margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,150%);background:var(--forest);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;transition:transform .3s;z-index:20}
+.toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast,.btn{transition:none}}
+[hidden]{display:none !important}
+
+/* Document imprimable A4 */
+.doc{background:#fff;color:#111;max-width:210mm;margin:0 auto;padding:16mm 15mm;font-size:10.5pt;line-height:1.45;border-radius:4px;box-shadow:0 8px 30px rgb(0 0 0 / .08)}
+.doc .hd{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+.doc .brand{font-weight:900;font-stretch:125%;font-size:20pt;color:var(--forest);line-height:1}
+.doc .brand small{display:block;font-weight:400;font-stretch:100%;font-size:9pt;color:#555;margin-top:6px}
+.doc .ttl{text-align:right}
+.doc .ttl b{display:block;font-weight:900;font-size:18pt;color:var(--forest)}
+.doc .parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0}
+.doc .parties h4{margin:0 0 4px;font-size:8.5pt;color:#666;font-weight:400}
+.doc .box{border:1px solid #ddd;border-radius:8px;padding:10px 12px}
+.doc table{width:100%;border-collapse:collapse;margin-top:8px}
+.doc th{text-align:left;font-weight:700;font-size:9pt;color:#444;border-bottom:2px solid var(--forest);padding:6px 6px}
+.doc td{padding:7px 6px;border-bottom:1px solid #e5e5e5;vertical-align:top}
+.doc .r{text-align:right;white-space:nowrap}
+.doc .totals{margin-left:auto;width:60%;margin-top:10px}
+.doc .totals div{display:flex;justify-content:space-between;padding:4px 6px}
+.doc .totals .g{border-top:2px solid var(--forest);font-weight:900;font-size:13pt;color:var(--forest);padding-top:8px}
+.doc .ment{margin-top:18px;font-size:8.5pt;color:#444}
+.doc .ment p{margin:0 0 4px}
+.doc .sign{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
+.doc .sign div{border:1px dashed #bbb;border-radius:8px;height:80px;padding:8px;font-size:8.5pt;color:#666}
+.doc.cgl{margin-top:24px;font-size:8.6pt;line-height:1.4}
+.doc.cgl h1{font-size:13pt;color:var(--forest);margin:0 0 2px}.doc.cgl h2{font-size:9.5pt;margin:9px 0 2px}.doc.cgl p,.doc.cgl ul{margin:0 0 3px}.doc.cgl ul{padding-left:16px}.doc.cgl .cgl-v{color:#666;margin-bottom:6px}
+.doc .ft{margin-top:22px;padding-top:8px;border-top:1px solid #ddd;font-size:8pt;color:#666;text-align:center}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  header,.noprint,.toast{display:none !important}
+  main{padding:0;max-width:none}
+  .doc{box-shadow:none;border-radius:0;max-width:none;width:210mm;min-height:297mm}
+  .doc.cgl{margin-top:0;break-before:page;min-height:0;padding:11mm 13mm;font-size:8.1pt;line-height:1.36}
+}
+</style>
+</head>
+<body>
+<header><div class="in"><span class="logo">ARPENT</span>
+<nav aria-label="Sections">
+<button data-v="home" aria-current="page">Documents</button>
+<button data-v="new">Nouveau</button>
+<button data-v="settings">Réglages</button>
+</nav></div></header>
+
+<main>
+<!-- Liste -->
+<section id="v-home">
+  <div class="kpis">
+    <div class="kpi"><b id="k-ca">0 €</b><span>Facturé ce mois</span></div>
+    <div class="kpi"><b id="k-cay">0 €</b><span>Facturé cette année</span></div>
+    <div class="kpi"><b id="k-imp">0 €</b><span>Factures non payées</span></div>
+    <div class="kpi"><b id="k-dev">0</b><span>Devis en attente</span></div>
+  </div>
+  <div class="card">
+    <div class="row c2"><input id="q" type="search" placeholder="Rechercher un client, un numéro…" aria-label="Rechercher">
+    <select id="f-type" aria-label="Type"><option value="">Tous les documents</option><option value="D">Devis</option><option value="F">Factures</option><option value="A">Avoirs</option></select></div>
+    <ul class="list" id="list"></ul>
+    <p class="muted small" id="empty">Aucun document. Commencez par « Nouveau ».</p>
+  </div>
+  <div class="acts noprint"><button class="btn lime" data-go="new">Nouveau devis ou facture</button></div>
+</section>
+
+<!-- Création / édition -->
+<section id="v-new" hidden>
+  <h1 id="ed-title">Nouveau document</h1>
+  <div class="card">
+    <h2 style="margin-top:0">Remplir automatiquement</h2>
+    <p class="muted small" style="margin-top:-6px">Collez la demande reçue par WhatsApp ou par e-mail depuis le site : machines, dates, nom et coordonnées se remplissent tout seuls.</p>
+    <textarea id="paste" placeholder="Bonjour, je voudrais louer :&#10;- 2 × Débroussailleuse STIHL FS 461 C : 420 €&#10;Du lundi 14 décembre 2026 au mardi 22 décembre 2026…"></textarea>
+    <div class="acts"><button class="btn ghost" id="b-parse">Remplir depuis la demande</button></div>
+  </div>
+  <div class="card">
+    <div class="row c2">
+      <div><label for="d-type">Type</label><select id="d-type"><option value="D">Devis</option><option value="F">Facture</option></select></div>
+      <div><label for="d-date">Date du document</label><input id="d-date" type="date"></div>
+    </div>
+    <h2>Client</h2>
+    <div class="row c2">
+      <div><label for="c-nom">Nom ou raison sociale</label><input id="c-nom" autocomplete="off"></div>
+      <div><label for="c-siret">SIRET <span class="opt">si client professionnel</span></label><input id="c-siret" inputmode="numeric"></div>
+      <div><label for="c-adr">Adresse <span class="opt">obligatoire pour un professionnel</span></label><input id="c-adr"></div>
+      <div class="row c2"><div><label for="c-tel">Téléphone</label><input id="c-tel" type="tel"></div><div><label for="c-mail">E-mail</label><input id="c-mail" type="email"></div></div>
+    </div>
+    <h2>Location</h2>
+    <div class="row c3">
+      <div><label for="l-du">Du</label><input id="l-du" type="date"></div>
+      <div><label for="l-au">Au</label><input id="l-au" type="date"></div>
+      <div><label>Durée</label><input id="l-n" readonly tabindex="-1"></div>
+    </div>
+    <h2>Lignes</h2>
+    <table class="lines"><thead><tr><th>Désignation</th><th>Qté</th><th>Prix unitaire</th><th style="text-align:right">Total</th><th></th></tr></thead><tbody id="lines"></tbody></table>
+    <div class="acts">
+      <select id="add-m" aria-label="Ajouter une machine" style="max-width:320px"><option value="">Ajouter une machine…</option></select>
+      <button class="btn ghost" id="add-free">Ajouter une ligne libre</button>
+    </div>
+    <div class="sum"><span>Total</span><span id="d-tot">0,00 €</span></div>
+    <h2>Conditions</h2>
+    <div class="row c3">
+      <div><label for="d-caution">Caution (empreinte Swikly)</label><input id="d-caution" inputmode="decimal"></div>
+      <div><label for="d-pay">Paiement</label><select id="d-pay"><option>Espèces</option><option>Virement</option><option>Carte bancaire</option><option>Chèque</option></select></div>
+      <div><label for="d-ech">Échéance de paiement</label><input id="d-ech" type="date"></div>
+    </div>
+    <div style="margin-top:12px"><label for="d-note">Note sur le document <span class="opt">facultatif</span></label><input id="d-note"></div>
+    <p class="err" id="ed-err" role="alert"></p>
+    <div class="acts">
+      <button class="btn lime" id="b-save">Enregistrer et afficher</button>
+      <button class="btn ghost" data-go="home">Annuler</button>
+    </div>
+  </div>
+</section>
+
+<!-- Affichage d'un document -->
+<section id="v-doc" hidden>
+  <div class="acts noprint" style="margin:0 0 16px">
+    <button class="btn ghost" data-go="home">← Documents</button>
+    <button class="btn" id="b-print">Télécharger en PDF</button>
+    <button class="btn ghost" id="b-share">Partager</button>
+    <button class="btn lime" id="b-tofact" hidden>Transformer en facture</button>
+    <button class="btn ghost" id="b-edit" hidden>Modifier le devis</button>
+    <button class="btn ghost" id="b-paid" hidden>Marquer payée</button>
+    <button class="btn danger" id="b-avoir" hidden>Créer un avoir</button>
+    <button class="btn ghost" id="b-refuse" hidden>Devis refusé</button>
+  </div>
+  <p class="note noprint" id="doc-info" hidden></p>
+  <article class="doc" id="doc"></article>
+  <article class="doc cgl" id="doc-cgl" hidden></article>
+</section>
+
+<!-- Réglages -->
+<section id="v-settings" hidden>
+  <h1>Réglages</h1>
+  <div class="card">
+    <h2 style="margin-top:0">Vos informations</h2>
+    <p class="muted small" style="margin-top:-6px">Elles restent sur cet appareil et apparaissent sur vos documents.</p>
+    <div class="row c2">
+      <div><label for="s-nom">Nom de l'entrepreneur</label><input id="s-nom"></div>
+      <div><label for="s-com">Nom commercial</label><input id="s-com"></div>
+      <div><label for="s-adr">Adresse du siège</label><input id="s-adr"></div>
+      <div><label for="s-siret">SIRET</label><input id="s-siret"></div>
+      <div><label for="s-rcs">Immatriculation</label><input id="s-rcs"></div>
+      <div><label for="s-tva">Mention TVA</label><input id="s-tva"></div>
+      <div><label for="s-tel">Téléphone</label><input id="s-tel"></div>
+      <div><label for="s-mail">E-mail</label><input id="s-mail"></div>
+      <div><label for="s-iban">IBAN pour les virements <span class="opt">facultatif</span></label><input id="s-iban"></div>
+      <div><label for="s-val">Validité des devis (jours)</label><input id="s-val" inputmode="numeric"></div>
+    </div>
+    <div class="acts"><button class="btn" id="b-sset">Enregistrer</button></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Sauvegarde</h2>
+    <p class="muted small">Vos documents sont enregistrés dans ce navigateur. Téléchargez une sauvegarde chaque mois et gardez-la dans iCloud Drive. Pour changer d'appareil, importez-la sur le nouveau.</p>
+    <div class="acts"><button class="btn ghost" id="b-exp">Télécharger la sauvegarde</button><label class="btn ghost" style="margin:0">Importer une sauvegarde<input type="file" id="b-imp" accept="application/json" hidden></label></div>
+    <h2>Livre des recettes</h2>
+    <p class="muted small">Obligatoire en micro-entreprise : la liste des encaissements, à présenter en cas de contrôle. Utile aussi pour la déclaration URSSAF.</p>
+    <div class="acts"><button class="btn ghost" id="b-csv">Télécharger le livre des recettes (CSV)</button></div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<template id="cgl"><h1>Conditions générales de location</h1>
+<p class="cgl-v">Version du 13 décembre 2026.</p>
+
+<h2>1. Qui loue</h2>
+<p>Le matériel est loué par ARPENT, entreprise individuelle de Benjamin LEBLANC, SIRET 892 653 247 00023, RCS Cayenne, contact@arpentguyane.fr, 0694 29 20 75. Ces conditions s'appliquent à toute location. Le client les accepte en confirmant sa réservation ou en signant le devis.</p>
+
+<h2>2. Réservation</h2>
+<p>La demande se fait par le site, par WhatsApp ou par e-mail. Elle devient une réservation quand ARPENT la confirme et que la caution est enregistrée. Les prix affichés sont confirmés selon la disponibilité du matériel.</p>
+
+<h2>3. Durée et prix</h2>
+<p>Les jours sont comptés du jour du retrait au jour du retour, inclus. Le tarif semaine s'applique dès 7 jours. Un retour après l'heure convenue sans accord préalable est facturé un jour de plus au tarif journée. TVA non applicable, art. 294 du CGI.</p>
+
+<h2>4. Paiement</h2>
+<p>La location se paie au retrait du matériel, en espèces, par virement, par carte bancaire ou par chèque, sauf autre échéance indiquée sur la facture. Pour les clients professionnels, tout retard de paiement entraîne des pénalités au taux de 3 fois le taux d'intérêt légal et une indemnité forfaitaire de 40&nbsp;€ pour frais de recouvrement (art. L441-10 du Code de commerce).</p>
+
+<h2>5. Caution</h2>
+<p>Une caution est demandée pour chaque machine (montant indiqué sur le devis). Elle prend la forme d'une empreinte bancaire via Swikly : rien n'est débité. Si le matériel revient complet et en bon état, la caution expire d'elle-même. En cas de dommage, de pièce manquante, de perte, de vol ou de non-restitution, ARPENT peut encaisser tout ou partie de la caution, à hauteur du coût réel justifié (devis ou facture de réparation, valeur de remplacement). Si ce coût dépasse la caution, la différence reste due.</p>
+
+<h2>6. Retrait, livraison et retour</h2>
+<p>Le matériel se retire et se rend à Rémire-Montjoly, aux date et heure convenues. La tondeuse autoportée peut être livrée sur devis. Une pièce d'identité est demandée au retrait. L'état du matériel est vérifié ensemble au départ et au retour, avec photos. Le matériel est rendu nettoyé, sans herbe ni terre accumulée ; à défaut, un nettoyage peut être facturé.</p>
+
+<h2>7. Carburant</h2>
+<p>Le matériel thermique est remis avec le plein. S'il n'est pas rendu plein, le carburant manquant est facturé au prix coûtant. Les moteurs 2 temps fonctionnent uniquement avec le mélange fourni ou indiqué au retrait.</p>
+
+<h2>8. Utilisation</h2>
+<p>Pendant toute la location, le client a la garde du matériel et en est responsable. Il s'engage à :</p>
+<ul>
+<li>l'utiliser lui-même, pour l'usage prévu, selon la prise en main faite au retrait ;</li>
+<li>porter les protections adaptées : pantalon long, chaussures fermées, lunettes, protection auditive, et pantalon anti-coupure pour la tronçonneuse ;</li>
+<li>ne pas le prêter ni le sous-louer, et ne pas le confier à un mineur ;</li>
+<li>ne pas le démonter ni le réparer lui-même ;</li>
+<li>l'arrêter et prévenir ARPENT dès qu'il constate une panne ou un comportement anormal.</li>
+</ul>
+
+<h2>9. Panne</h2>
+<p>Si une panne n'est pas due au client, ARPENT remplace le matériel dès que possible ou rembourse les jours non utilisés. Aucune autre indemnité n'est due.</p>
+
+<h2>10. Dommages, perte et vol</h2>
+<p>L'usure normale reste à la charge d'ARPENT. Les dommages dus à une mauvaise utilisation, à un choc, à un mauvais carburant ou à un manque de soin, ainsi que la perte et le vol, sont à la charge du client. En cas de vol, le client porte plainte sous 48 heures et en remet une copie à ARPENT.</p>
+
+<h2>11. Dommages aux tiers</h2>
+<p>Le client est responsable des dommages causés aux personnes et aux biens par le matériel pendant la location. ARPENT lui conseille de vérifier que son assurance responsabilité civile couvre cet usage.</p>
+
+<h2>12. Annulation</h2>
+<p>Le client peut annuler sa réservation sans frais avant le retrait du matériel, en prévenant ARPENT au plus tôt. Si ARPENT ne peut pas fournir le matériel réservé, il prévient le client et rien n'est dû.</p>
+
+<h2>13. Données personnelles</h2>
+<p>Les informations du client servent uniquement à gérer la location et la facturation. Elles sont conservées le temps exigé par la loi. Le client peut y accéder, les corriger ou demander leur suppression en écrivant à contact@arpentguyane.fr.</p>
+
+<h2>14. Litiges</h2>
+<p>Ces conditions sont soumises au droit français. En cas de désaccord, le client et ARPENT cherchent d'abord une solution amiable. Entre professionnels, le tribunal compétent est celui de Cayenne.</p>
+</template>
+
+<script>
+(function(){
+"use strict";
+var KEY = "arpent-gestion-v1";
+var CATALOGUE = [
+  {id:"debro", nom:"Location débroussailleuse STIHL FS 461 C", court:"Débroussailleuse", j:35, s:140, c:300},
+  {id:"tronco", nom:"Location tronçonneuse STIHL", court:"Tronçonneuse", j:35, s:140, c:300},
+  {id:"haie", nom:"Location taille-haie STIHL", court:"Taille-haie", j:30, s:120, c:250},
+  {id:"souf", nom:"Location souffleur à dos STIHL", court:"Souffleur", j:25, s:100, c:200},
+  {id:"kubota", nom:"Location tondeuse autoportée Kubota T1560", court:"Tondeuse autoportée", j:110, s:440, c:1000}
+];
+var DEF = {nom:"Benjamin LEBLANC (EI)", com:"ARPENT", adr:"", siret:"892 653 247 00023", rcs:"RCS Cayenne 892 653 247", tva:"TVA non applicable, art. 294 du CGI", tel:"0694 29 20 75", mail:"contact@arpentguyane.fr", iban:"", val:"30"};
+var db = load();
+function load(){ try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.docs) { d.set = Object.assign({}, DEF, d.set); return d; } } catch(e){} return {set:Object.assign({},DEF), docs:[], seq:{}}; }
+function save(){ localStorage.setItem(KEY, JSON.stringify(db)); }
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+var eur = function(n){ return (Math.round(n*100)/100).toLocaleString("fr-FR",{minimumFractionDigits:2, maximumFractionDigits:2}) + " €"; };
+var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+var iso = function(d){ var x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0,10); };
+var today = function(){ return iso(new Date()); };
+var addDays = function(s, n){ var d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return iso(d); };
+var frDate = function(s){ if (!s) return ""; var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; };
+var nbJours = function(du, au){ return du && au ? Math.round((new Date(au) - new Date(du)) / 864e5) + 1 : 0; };
+var prixM = function(m, n){ var w = Math.floor(n/7), r = n % 7; return w*m.s + Math.min(r*m.j, m.s); };
+var toast = function(t){ var e = $("#toast"); e.textContent = t; e.classList.add("show"); setTimeout(function(){ e.classList.remove("show"); }, 2200); };
+var TYPES = {D:"Devis", F:"Facture", A:"Avoir"};
+var uid = function(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); };
+
+function nextNum(type, date){
+  var y = (date || today()).slice(0,4), k = type + y;
+  db.seq[k] = (db.seq[k] || 0) + 1;
+  return type + "-" + y + "-" + String(db.seq[k]).padStart(3,"0");
+}
+
+/* ---------- Navigation ---------- */
+var editing = null, current = null;
+function show(v){
+  ["home","new","doc","settings"].forEach(function(x){ $("#v-"+x).hidden = x !== v; });
+  $$("nav button").forEach(function(b){ b.setAttribute("aria-current", b.dataset.v === v || (v==="doc" && b.dataset.v==="home") ? "page" : "false"); });
+  if (v === "home") renderList();
+  if (v === "settings") fillSettings();
+  scrollTo(0,0);
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-v],[data-go]"); if (!b) return;
+  var v = b.dataset.v || b.dataset.go;
+  if (v === "new") startNew();
+  show(v);
+});
+
+/* ---------- Liste ---------- */
+function total(d){ return d.lines.reduce(function(s,l){ return s + l.q * l.pu; }, 0) * (d.type === "A" ? -1 : 1); }
+function statut(d){
+  if (d.type === "D") return d.factured ? "Transformé en facture " + d.factured : d.refused ? "Refusé" : "En attente";
+  if (d.type === "F") return (d.paid ? "Payée le " + frDate(d.paid) : "À encaisser") + (d.avoir ? ", avoir " + d.avoir : "");
+  return "Annule la facture " + d.ref;
+}
+function renderList(){
+  var q = $("#q").value.trim().toLowerCase(), t = $("#f-type").value;
+  var docs = db.docs.slice().sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : (a.num < b.num ? 1 : -1); });
+  var L = docs.filter(function(d){ return (!t || d.type === t) && (!q || (d.num + " " + d.client.nom + " " + (d.client.tel||"") + " " + (d.client.mail||"")).toLowerCase().indexOf(q) >= 0); });
+  $("#list").innerHTML = L.map(function(d){
+    return '<li data-id="' + d.id + '" tabindex="0"><span class="tag ' + d.type + '">' + TYPES[d.type] + '</span><span><b>' + esc(d.client.nom) + '</b></span><span class="amt">' + eur(total(d)) + '</span><span class="sub">' + d.num + ", " + frDate(d.date) + ' <span class="st">· ' + esc(statut(d)) + '</span></span></li>';
+  }).join("").replace(/ <span class="st">· /g, ' <span class="st">, ');
+  $("#empty").hidden = L.length > 0;
+  var m = today().slice(0,7), y = today().slice(0,4), ca = 0, cay = 0, imp = 0, dev = 0;
+  db.docs.forEach(function(d){
+    if (d.type === "F" || d.type === "A"){ if (d.date.slice(0,7) === m) ca += total(d); if (d.date.slice(0,4) === y) cay += total(d); }
+    if (d.type === "F" && !d.paid && !d.avoir) imp += total(d);
+    if (d.type === "D" && !d.factured && !d.refused) dev++;
+  });
+  $("#k-ca").textContent = eur(ca); $("#k-cay").textContent = eur(cay); $("#k-imp").textContent = eur(imp); $("#k-dev").textContent = dev;
+}
+$("#q").addEventListener("input", renderList); $("#f-type").addEventListener("change", renderList);
+$("#list").addEventListener("click", function(e){ var li = e.target.closest("li"); if (li) openDoc(li.dataset.id); });
+$("#list").addEventListener("keydown", function(e){ if (e.key === "Enter"){ var li = e.target.closest("li"); if (li) openDoc(li.dataset.id); } });
+
+/* ---------- Édition ---------- */
+CATALOGUE.forEach(function(m){ var o = document.createElement("option"); o.value = m.id; o.textContent = m.court + " (" + m.j + " € / jour)"; $("#add-m").appendChild(o); });
+var lines = [];
+function startNew(d){
+  editing = d || null;
+  $("#ed-title").textContent = d ? "Modifier le devis " + d.num : "Nouveau document";
+  $("#d-type").value = d ? d.type : "D"; $("#d-type").disabled = !!d;
+  $("#d-date").value = d ? d.date : today();
+  ["nom","siret","adr","tel","mail"].forEach(function(k){ $("#c-"+k).value = d ? (d.client[k]||"") : ""; });
+  $("#l-du").value = d ? d.du || "" : ""; $("#l-au").value = d ? d.au || "" : "";
+  $("#d-caution").value = d ? d.caution || "" : ""; $("#d-pay").value = d ? d.pay : "Espèces";
+  $("#d-ech").value = d ? d.ech || "" : today(); $("#d-note").value = d ? d.note || "" : "";
+  $("#paste").value = ""; $("#ed-err").textContent = "";
+  lines = d ? JSON.parse(JSON.stringify(d.lines)) : [];
+  renderLines();
+}
+function jours(){ return nbJours($("#l-du").value, $("#l-au").value); }
+function dureeTxt(n){ if (!n) return ""; var w = Math.floor(n/7), r = n%7, t = n + (n>1?" jours":" jour"); if (w) t += " (" + w + (w>1?" sem.":" sem.") + (r ? " + " + r + " j" : "") + ")"; return t; }
+function majPrix(){
+  var n = jours(); $("#l-n").value = dureeTxt(n);
+  lines.forEach(function(l){ if (l.m && n){ var m = CATALOGUE.filter(function(x){return x.id===l.m;})[0]; l.pu = prixM(m, n); l.des = m.nom + ", " + dureeTxt(n); } });
+  var c = 0; lines.forEach(function(l){ if (l.m){ var m = CATALOGUE.filter(function(x){return x.id===l.m;})[0]; c += m.c * l.q; } });
+  if (c && !$("#d-caution").dataset.touched) $("#d-caution").value = c;
+}
+function renderLines(){
+  majPrix();
+  $("#lines").innerHTML = lines.map(function(l,i){
+    return '<tr><td class="des"><input data-i="'+i+'" data-k="des" value="'+esc(l.des)+'" aria-label="Désignation"></td><td class="num"><input data-i="'+i+'" data-k="q" inputmode="decimal" value="'+l.q+'" aria-label="Quantité"></td><td class="num"><input data-i="'+i+'" data-k="pu" inputmode="decimal" value="'+l.pu+'" aria-label="Prix unitaire"'+(l.m?' title="Calculé selon la durée"':'')+'></td><td class="tot">'+eur(l.q*l.pu)+'</td><td class="x"><button type="button" data-del="'+i+'" aria-label="Supprimer la ligne">×</button></td></tr>';
+  }).join("");
+  $("#d-tot").textContent = eur(lines.reduce(function(s,l){ return s + l.q*l.pu; }, 0));
+}
+$("#lines").addEventListener("change", function(e){
+  var i = e.target.dataset.i, k = e.target.dataset.k; if (i == null) return;
+  var v = e.target.value; if (k !== "des") v = parseFloat(String(v).replace(",", ".")) || 0;
+  lines[i][k] = v; if (k === "pu" || k === "des") lines[i].m = null; renderLines();
+});
+$("#lines").addEventListener("click", function(e){ var b = e.target.closest("[data-del]"); if (b){ lines.splice(+b.dataset.del,1); renderLines(); } });
+$("#add-m").addEventListener("change", function(){ var id = this.value; if (!id) return; var ex = lines.filter(function(l){ return l.m === id; })[0]; if (ex) ex.q++; else lines.push({m:id, des:"", q:1, pu:0}); this.value = ""; renderLines(); });
+$("#add-free").addEventListener("click", function(){ lines.push({m:null, des:"", q:1, pu:0}); renderLines(); var ins = $$('#lines input[data-k="des"]'); ins[ins.length-1].focus(); });
+["#l-du","#l-au"].forEach(function(s){ $(s).addEventListener("change", function(){ if (s === "#l-du" && (!$("#l-au").value || $("#l-au").value < $("#l-du").value)) $("#l-au").value = $("#l-du").value; renderLines(); }); });
+$("#d-caution").addEventListener("input", function(){ this.dataset.touched = "1"; });
+
+/* Lecture d'une demande du site (WhatsApp ou e-mail) */
+var MOIS = {janvier:1,"février":2,fevrier:2,mars:3,avril:4,mai:5,juin:6,juillet:7,"août":8,aout:8,septembre:9,octobre:10,novembre:11,"décembre":12,decembre:12};
+function parseDateFr(s){
+  var m = s.match(/(\d{1,2})\s+([a-zéû]+)\s+(\d{4})/i); if (m && MOIS[m[2].toLowerCase()]) return m[3] + "-" + String(MOIS[m[2].toLowerCase()]).padStart(2,"0") + "-" + String(m[1]).padStart(2,"0");
+  m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (m) return m[3] + "-" + m[2].padStart(2,"0") + "-" + m[1].padStart(2,"0");
+  return "";
+}
+$("#b-parse").addEventListener("click", function(){
+  var t = $("#paste").value; if (!t.trim()){ $("#ed-err").textContent = "Collez d'abord la demande."; return; }
+  var found = 0; lines = [];
+  t.split(/\n/).forEach(function(row){
+    var m = row.match(/^\s*-\s*(\d+)\s*[×x]\s*(.+?)(?:\s*:\s*[\d\s ,.]+€)?\s*$/i);
+    if (!m) return;
+    var lab = m[2].toLowerCase(), cat = CATALOGUE.filter(function(c){ return lab.indexOf(c.court.toLowerCase()) >= 0 || (c.id==="kubota" && /kubota|tondeuse/.test(lab)); })[0];
+    if (cat){ lines.push({m:cat.id, des:"", q:+m[1], pu:0}); found++; }
+  });
+  var dm = t.match(/Du\s+(.+?)\s+au\s+(.+?)(?:\s*\(|\n|$)/i);
+  if (dm){ $("#l-du").value = parseDateFr(dm[1]); $("#l-au").value = parseDateFr(dm[2]); }
+  var after = t.split(/Caution\s*:[^\n]*\n/i)[1] || "";
+  var info = after.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+  info.forEach(function(s){
+    if (/@/.test(s)) $("#c-mail").value = s;
+    else if (/^[+\d][\d\s.]{7,}$/.test(s)) $("#c-tel").value = s;
+    else if (!$("#c-nom").value || $("#c-nom").dataset.auto) { $("#c-nom").value = s; $("#c-nom").dataset.auto = "1"; }
+  });
+  delete $("#d-caution").dataset.touched;
+  renderLines();
+  $("#ed-err").textContent = found ? "" : "Aucune machine reconnue. Ajoutez les lignes à la main.";
+  if (found) toast(found + (found>1?" machines ajoutées":" machine ajoutée"));
+});
+
+$("#b-save").addEventListener("click", function(){
+  var err = $("#ed-err");
+  var c = {nom:$("#c-nom").value.trim(), siret:$("#c-siret").value.trim(), adr:$("#c-adr").value.trim(), tel:$("#c-tel").value.trim(), mail:$("#c-mail").value.trim()};
+  var L = lines.filter(function(l){ return l.des.trim() && l.q; });
+  if (!c.nom){ err.textContent = "Indiquez le nom du client."; $("#c-nom").focus(); return; }
+  if (c.siret && !c.adr){ err.textContent = "Pour un client professionnel, l'adresse est obligatoire."; $("#c-adr").focus(); return; }
+  if (!L.length){ err.textContent = "Ajoutez au moins une ligne."; return; }
+  var type = $("#d-type").value, date = $("#d-date").value || today();
+  if (type === "F" && !$("#l-du").value){ err.textContent = "Indiquez les dates de location : elles sont obligatoires sur une facture."; $("#l-du").focus(); return; }
+  if (type === "F" && !confirmEmit()) return;
+  var d = editing || {id: uid(), type:type, num: nextNum(type, date)};
+  Object.assign(d, {date:date, client:c, du:$("#l-du").value, au:$("#l-au").value, lines:L, caution:$("#d-caution").value, pay:$("#d-pay").value, ech:$("#d-ech").value, note:$("#d-note").value.trim()});
+  if (!editing) db.docs.push(d);
+  save(); toast(TYPES[d.type] + " " + d.num + " enregistré" + (d.type === "F" ? "e" : "")); openDoc(d.id);
+});
+function confirmEmit(){ return window.confirm("Une facture enregistrée ne peut plus être modifiée ni supprimée. Pour la corriger, il faudra faire un avoir. Continuer ?"); }
+
+/* ---------- Document ---------- */
+function openDoc(id){
+  var d = db.docs.filter(function(x){ return x.id === id; })[0]; if (!d) return;
+  current = d; $("#doc").innerHTML = renderDoc(d);
+  var cg = $("#doc-cgl"); cg.hidden = d.type !== "D"; if (!cg.hidden && !cg.innerHTML) cg.innerHTML = $("#cgl").innerHTML;
+  $("#b-tofact").hidden = !(d.type === "D" && !d.factured && !d.refused);
+  $("#b-edit").hidden = !(d.type === "D" && !d.factured);
+  $("#b-refuse").hidden = !(d.type === "D" && !d.factured && !d.refused);
+  $("#b-paid").hidden = !(d.type === "F" && !d.paid && !d.avoir);
+  $("#b-avoir").hidden = !(d.type === "F" && !d.avoir);
+  var info = d.type === "F" && d.paid ? "Payée le " + frDate(d.paid) + "." : d.type === "D" && d.factured ? "Ce devis est devenu la facture " + d.factured + "." : "";
+  $("#doc-info").hidden = !info; $("#doc-info").textContent = info;
+  document.title = d.num + " " + d.client.nom;
+  show("doc");
+}
+function renderDoc(d){
+  var s = db.set, t = total(d), n = nbJours(d.du, d.au);
+  var rows = d.lines.map(function(l){ var sg = d.type === "A" ? -1 : 1; return "<tr><td>" + esc(l.des) + "</td><td class=r>" + String(l.q).replace(".",",") + "</td><td class=r>" + eur(l.pu*sg) + "</td><td class=r>" + eur(l.q*l.pu*sg) + "</td></tr>"; }).join("");
+  var tt = {D:"DEVIS", F:"FACTURE", A:"AVOIR"}[d.type];
+  var ment = [];
+  ment.push(esc(s.tva) + ".");
+  if (d.type === "D"){
+    ment.push("Devis valable " + esc(s.val) + " jours, jusqu'au " + frDate(addDays(d.date, +s.val || 30)) + ". Prix sous réserve de disponibilité du matériel.");
+    if (d.caution) ment.push("Caution de " + eur(+d.caution) + " par empreinte bancaire Swikly, sans débit, libérée au retour du matériel en bon état.");
+    ment.push("Pièce d'identité demandée au retrait. Retrait et retour à Rémire-Montjoly sauf accord.");
+    ment.push("Location soumise aux conditions générales de location jointes, que le client déclare accepter en signant ce devis.");
+  }
+  if (d.type === "F"){
+    ment.push("Paiement : " + esc(d.pay) + (d.ech ? ", à régler au plus tard le " + frDate(d.ech) : "") + ". Pas d'escompte pour paiement anticipé.");
+    if (d.pay === "Virement" && s.iban) ment.push("IBAN : " + esc(s.iban));
+    if (d.client.siret) ment.push("En cas de retard de paiement : pénalités au taux de 3 fois le taux d'intérêt légal et indemnité forfaitaire de 40 € pour frais de recouvrement (art. L441-10 du Code de commerce).");
+    if (d.caution) ment.push("Caution de " + eur(+d.caution) + " par empreinte bancaire Swikly, sans débit.");
+    if (d.devis) ment.push("Selon devis " + d.devis + ".");
+    ment.push("Conditions générales de location : arpentguyane.fr/cgl.html");
+  }
+  if (d.type === "A") ment.push("Avoir annulant la facture " + d.ref + " du " + frDate(d.refDate) + ". Montant à rembourser ou à déduire.");
+  if (d.note) ment.push(esc(d.note));
+  return '<div class="hd"><div class="brand">' + esc(s.com) + '<small>Location de matériel d\'espaces verts</small></div><div class="ttl"><b>' + tt + '</b>N° ' + d.num + '<br>Date : ' + frDate(d.date) + (d.type === "A" ? '<br>Réf. facture : ' + d.ref : "") + '</div></div>' +
+    '<div class="parties"><div><h4>Émetteur</h4><div class="box"><b>' + esc(s.nom) + '</b>' + (s.com ? ", " + esc(s.com) : "") + '<br>' + esc(s.adr || "Adresse à renseigner dans Réglages") + '<br>SIRET ' + esc(s.siret) + '<br>' + esc(s.rcs) + '<br>' + esc(s.tel) + ', ' + esc(s.mail) + '</div></div>' +
+    '<div><h4>Client</h4><div class="box"><b>' + esc(d.client.nom) + '</b>' + (d.client.adr ? '<br>' + esc(d.client.adr) : "") + (d.client.siret ? '<br>SIRET ' + esc(d.client.siret) : "") + (d.client.tel ? '<br>' + esc(d.client.tel) : "") + (d.client.mail ? '<br>' + esc(d.client.mail) : "") + '</div></div></div>' +
+    (d.du ? '<p><b>Période de location :</b> du ' + frDate(d.du) + ' au ' + frDate(d.au) + ' (' + n + (n>1?" jours":" jour") + ')</p>' : "") +
+    '<table><thead><tr><th>Désignation</th><th class=r>Qté</th><th class=r>Prix unitaire</th><th class=r>Total</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="totals"><div><span>Total HT</span><span>' + eur(t) + '</span></div><div><span>TVA</span><span>0,00 €</span></div><div class="g"><span>' + (d.type === "A" ? "Total de l'avoir" : d.type === "D" ? "Total TTC" : "Net à payer") + '</span><span>' + eur(t) + '</span></div></div>' +
+    '<div class="ment">' + ment.map(function(x){ return "<p>" + x + "</p>"; }).join("") + '</div>' +
+    (d.type === "D" ? '<div class="sign"><div>Bon pour accord, date et signature du client, précédées de « lu et approuvé, CGL acceptées »</div><div>' + esc(s.nom) + '</div></div>' : "") +
+    '<div class="ft">' + esc(s.com) + ', ' + esc(s.nom) + ', SIRET ' + esc(s.siret) + ', ' + esc(s.mail) + '</div>';
+}
+$("#b-print").addEventListener("click", function(){ window.print(); });
+$("#b-share").addEventListener("click", function(){
+  var d = current, t = TYPES[d.type] + " " + d.num + " ARPENT : " + eur(total(d));
+  if (navigator.share) navigator.share({title:t, text:t}).catch(function(){});
+  else { navigator.clipboard && navigator.clipboard.writeText(t); toast("Texte copié"); }
+});
+$("#b-edit").addEventListener("click", function(){ startNew(current); show("new"); });
+$("#b-refuse").addEventListener("click", function(){ current.refused = true; save(); openDoc(current.id); });
+$("#b-paid").addEventListener("click", function(){ current.paid = today(); save(); toast("Facture marquée payée"); openDoc(current.id); });
+$("#b-tofact").addEventListener("click", function(){
+  var dv = current; if (!confirmEmit()) return;
+  var f = JSON.parse(JSON.stringify(dv)); delete f.factured; delete f.refused;
+  f.id = uid(); f.type = "F"; f.date = today(); f.num = nextNum("F", f.date); f.devis = dv.num; f.ech = f.ech && f.ech >= f.date ? f.ech : f.date;
+  db.docs.push(f); dv.factured = f.num; save(); toast("Facture " + f.num + " créée"); openDoc(f.id);
+});
+$("#b-avoir").addEventListener("click", function(){
+  var fa = current;
+  if (!window.confirm("Créer un avoir qui annule la facture " + fa.num + " (" + eur(total(fa)) + ") ?")) return;
+  var a = {id:uid(), type:"A", date:today(), client:fa.client, du:fa.du, au:fa.au, lines:JSON.parse(JSON.stringify(fa.lines)), ref:fa.num, refDate:fa.date, pay:fa.pay, note:""};
+  a.num = nextNum("A", a.date); db.docs.push(a); fa.avoir = a.num; save(); toast("Avoir " + a.num + " créé"); openDoc(a.id);
+});
+
+/* ---------- Réglages, sauvegarde, livre des recettes ---------- */
+var SK = ["nom","com","adr","siret","rcs","tva","tel","mail","iban","val"];
+function fillSettings(){ SK.forEach(function(k){ $("#s-"+k).value = db.set[k] || ""; }); }
+$("#b-sset").addEventListener("click", function(){ SK.forEach(function(k){ db.set[k] = $("#s-"+k).value.trim(); }); save(); toast("Réglages enregistrés"); });
+function dl(name, content, type){ var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content], {type:type})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+$("#b-exp").addEventListener("click", function(){ dl("arpent-sauvegarde-" + today() + ".json", JSON.stringify(db, null, 1), "application/json"); });
+$("#b-imp").addEventListener("change", function(){
+  var f = this.files[0]; if (!f) return; var r = new FileReader();
+  r.onload = function(){ try { var d = JSON.parse(r.result); if (!d.docs) throw 0; if (db.docs.length && !confirm("Remplacer les " + db.docs.length + " documents de cet appareil par la sauvegarde ?")) return; db = d; db.set = Object.assign({}, DEF, d.set); save(); toast("Sauvegarde importée"); show("home"); } catch(e){ toast("Fichier non reconnu"); } };
+  r.readAsText(f);
+});
+$("#b-csv").addEventListener("click", function(){
+  var rows = [["Date d'encaissement","Référence facture","Client","Nature","Montant","Mode de règlement"]];
+  db.docs.filter(function(d){ return d.type === "F" && d.paid; }).sort(function(a,b){ return a.paid < b.paid ? -1 : 1; })
+    .forEach(function(d){ rows.push([frDate(d.paid), d.num, d.client.nom, "Location de matériel", total(d).toFixed(2).replace(".",","), d.pay]); });
+  db.docs.filter(function(d){ return d.type === "A"; }).forEach(function(d){ rows.push([frDate(d.date), d.num + " (avoir " + d.ref + ")", d.client.nom, "Avoir", total(d).toFixed(2).replace(".",","), d.pay || ""]); });
+  dl("arpent-livre-recettes-" + today() + ".csv", "﻿" + rows.map(function(r){ return r.map(function(c){ return '"' + String(c).replace(/"/g,'""') + '"'; }).join(";"); }).join("\r\n"), "text/csv");
+});
+
+if (!db.set.adr) toast("Renseignez votre adresse dans Réglages");
+renderList();
+})();
+</script>
+</body>
+</html>
