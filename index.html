@@ -1,10 +1,6 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Location débroussailleuse, tronçonneuse, tondeuse à Cayenne | ARPENT</title>
-<meta name="description" content="Location de débroussailleuse et tronçonneuse STIHL, taille-haie, souffleur et tondeuse autoportée à Cayenne, Matoury et Rémire-Montjoly. Dès 25&nbsp;€ la journée. Réservation sur WhatsApp.">
+<meta name="description" content="Location de débroussailleuse et tronçonneuse STIHL, taille-haie, souffleur et tondeuse autoportée Kubota à Cayenne, Matoury, Rémire-Montjoly et Macouria. Dès 25&nbsp;€ la journée. Devis en ligne, réponse par WhatsApp ou e-mail.">
 <link rel="canonical" href="https://arpentguyane.fr/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arpentguyane.fr/">
@@ -18,243 +14,202 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M9 24 16 8l7 16M12 18h8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,900&display=swap" rel="stylesheet">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://arpentguyane.fr/#arpent",
-  "url": "https://arpentguyane.fr/",
-  "image": "https://arpentguyane.fr/img/tondeuse-kubota.jpg",
-  "name": "ARPENT",
-  "description": "Location de matériel d'espaces verts : débroussailleuse, tronçonneuse, taille-haie, souffleur, tondeuse autoportée.",
-  "telephone": "+594694292075",
-  "email": "contact@arpentguyane.fr",
-  "priceRange": "25 € – 110 € / jour",
-  "address": {"@type": "PostalAddress", "addressLocality": "Rémire-Montjoly", "postalCode": "97354", "addressRegion": "Guyane", "addressCountry": "FR"},
-  "areaServed": [
-    {"@type": "City", "name": "Cayenne"},
-    {"@type": "City", "name": "Matoury"},
-    {"@type": "City", "name": "Rémire-Montjoly"}
-  ],
-  "makesOffer": [
-    {"@type": "Offer", "name": "Location débroussailleuse STIHL", "price": "35", "priceCurrency": "EUR", "unitText": "jour"},
-    {"@type": "Offer", "name": "Location tronçonneuse STIHL", "price": "35", "priceCurrency": "EUR", "unitText": "jour"},
-    {"@type": "Offer", "name": "Location taille-haie", "price": "30", "priceCurrency": "EUR", "unitText": "jour"},
-    {"@type": "Offer", "name": "Location souffleur STIHL", "price": "25", "priceCurrency": "EUR", "unitText": "jour"},
-    {"@type": "Offer", "name": "Location tondeuse autoportée Kubota", "price": "110", "priceCurrency": "EUR", "unitText": "jour"}
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "Combien coûte la location d'une débroussailleuse à Cayenne ?", "acceptedAnswer": {"@type": "Answer", "text": "35 € la journée ou 140 € la semaine, plein fait. Caution de 300 €, rendue au retour."}},
-    {"@type": "Question", "name": "Qu'est-ce qu'il faut pour louer ?", "acceptedAnswer": {"@type": "Answer", "text": "Une pièce d'identité et la caution, annoncée avant la réservation et rendue au retour du matériel."}},
-    {"@type": "Question", "name": "Je n'ai jamais utilisé ce genre de machine.", "acceptedAnswer": {"@type": "Answer", "text": "On vous montre la prise en main au retrait. Venez avec un pantalon long, des chaussures fermées et des lunettes."}},
-    {"@type": "Question", "name": "Livrez-vous ?", "acceptedAnswer": {"@type": "Answer", "text": "La tondeuse autoportée peut être livrée sur devis. Le reste du matériel se retire à Rémire-Montjoly."}}
-  ]
-}
-</script>
-
+<link rel="stylesheet" href="devis.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#ffffff;
-  --ink:#000000;
-  --muted:#5f5f5f;
-  --line:#e6e6e6;
-  --leaf:#17703a;     /* bouton d'action, rien d'autre */
-  --leaf-dark:#115a2e;
-  --wrap:66rem;
-}
+/* hallmark: custom · Terrain · vert forêt profond, blanc, une touche citron · Archivo (axes largeur) */
+:root{--forest:#0d3320;--forest2:#124429;--paper:#f6f5f0;--ink:#0d3320;--white:#fff;--muted:#5a6b60;--line:rgb(13 51 32 / .14);--lime:#c8e66b;--wrap:76rem;--face:"Archivo",system-ui,sans-serif;
+--dv-bg:#0d3320;--dv-ink:#fff;--dv-muted:rgb(255 255 255 / .66);--dv-line:rgb(255 255 255 / .16);--dv-panel:#124429;--dv-field:#124429;--dv-accent:#c8e66b;--dv-on-accent:#0d3320;--dv-scheme:dark;--dv-err:#ffb4a8}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Nunito Sans",system-ui,sans-serif}
-img{display:block;max-width:100%;height:auto}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--face);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-left:16px;padding-right:16px}
-@media (min-width:760px){.wrap{padding-left:32px;padding-right:32px}}
-
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font-weight:900;font-size:1.25rem;letter-spacing:.06em;text-decoration:none}
-.tel{font-weight:700;text-decoration:none}
-
-.btn{display:inline-block;background:var(--leaf);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;border-radius:8px;padding:14px 24px;cursor:pointer}
-.btn:hover{background:var(--leaf-dark)}
-
-/* Accueil : texte + la vraie tondeuse */
-.hero{display:grid;gap:28px;padding-top:24px;padding-bottom:16px}
-@media (min-width:860px){.hero{grid-template-columns:1fr 1fr;align-items:center;gap:56px;padding-top:40px;padding-bottom:80px}}
-h1{font-weight:900;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 18px}
-.hero p{margin:0 0 28px;color:var(--muted);font-size:1.15rem;max-width:34em}
-.hero img{border-radius:10px;width:100%;aspect-ratio:5/6;object-fit:cover}
-
-section{padding-top:40px;padding-bottom:40px}
-@media (min-width:860px){section{padding-top:64px;padding-bottom:64px}}
-h2{font-weight:900;font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;margin:0 0 24px}
-
-/* Matériel : photos + tableau de prix */
-.gear{display:grid;gap:40px}
-@media (min-width:860px){.gear{grid-template-columns:5fr 6fr;gap:56px;align-items:start}}
-.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.photos figure{margin:0}
-.photos img{border-radius:8px;aspect-ratio:3/4;object-fit:cover;width:100%}
-.photos figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{font-size:.9rem;color:var(--muted);font-weight:400;padding-top:0}
-td.p{text-align:right;white-space:nowrap;font-weight:700;padding-left:16px}
-th.p{text-align:right}
-td small{display:block;color:var(--muted);font-size:.9rem}
-.note{color:var(--muted);font-size:.95rem;margin:16px 0 0}
-
-/* Réservation */
-.book{background:#f3f5f2}
-.book .wrap{max-width:40rem}
-.book p.intro{color:var(--muted);margin:-12px 0 24px}
-form{display:grid;gap:16px}
-.two{display:grid;gap:16px}
-@media (min-width:560px){.two{grid-template-columns:1fr 1fr}}
-label{display:block;font-weight:700;margin-bottom:6px}
-input,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #c9c9c9;border-radius:8px;padding:12px 14px;min-height:48px}
-input:focus,select:focus{outline:2px solid var(--leaf);outline-offset:0;border-color:var(--leaf)}
-.err{color:#b3261e;font-weight:700;margin:0;min-height:1.5em}
-form .btn{justify-self:start}
-
-/* Questions */
-.faq .wrap{max-width:46rem}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.top{background:var(--forest);color:var(--white)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-weight:900;font-stretch:125%;font-size:1.25rem;letter-spacing:.02em;text-decoration:none}
+.tel{font-weight:700;text-decoration:none;opacity:.85}
+.btn{display:inline-flex;align-items:center;background:var(--lime);color:var(--forest);font:inherit;font-weight:800;text-decoration:none;border:0;border-radius:12px;padding:16px 26px;cursor:pointer;transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}
+.hero{display:grid;gap:24px;padding-top:40px}
+@media (min-width:960px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;padding-top:72px}}
+h1{font-weight:900;font-stretch:112%;font-size:clamp(2.6rem,6.4vw,5.4rem);line-height:.94;letter-spacing:-.02em;margin:0 0 24px;overflow-wrap:break-word;min-width:0}
+.hero p{color:rgb(255 255 255 / .74);font-size:1.18rem;max-width:30em;margin:0 0 32px}
+.facts{display:flex;flex-wrap:wrap;gap:20px 32px;margin:40px 0 16px;padding-top:24px;border-top:1px solid rgb(255 255 255 / .16)}
+.facts b{display:block;font-weight:900;font-stretch:112%;font-size:2rem;line-height:1;color:var(--lime)}
+.facts span{font-size:.92rem;color:rgb(255 255 255 / .66)}
+.shot{position:relative;align-self:end;margin-left:0;margin-right:0;margin-top:0;display:grid;place-items:end center;margin-bottom:-72px;z-index:1}
+.shot img{width:min(100%,760px);height:auto;filter:drop-shadow(0 28px 30px rgb(0 0 0 / .35));animation:roll .9s cubic-bezier(.2,.8,.2,1) both}
+.shot::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0 / .45),transparent);z-index:-1}
+.shot figcaption{position:absolute;left:0;top:4%;background:var(--lime);color:var(--forest);border-radius:14px;padding:12px 16px;line-height:1.1;font-weight:800}
+.shot figcaption b{display:block;font-weight:900;font-stretch:112%;font-size:1.7rem}
+@keyframes roll{from{opacity:0;transform:translateX(40px)}}
+@media (prefers-reduced-motion:reduce){.shot img{animation:none}}
+@media (min-width:960px){.shot{margin-bottom:-120px}.shot figcaption{left:auto;right:0}}
+#materiel{padding-top:120px}
+@media (min-width:960px){#materiel{padding-top:180px}}
+section{padding:64px 0}
+@media (min-width:960px){section{padding:104px 0}}
+h2{font-weight:900;font-stretch:112%;font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.02em;line-height:.98;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 36px;max-width:34em}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:1.2rem;cursor:pointer}
+.arrows button:hover{border-color:var(--ink)}
+.rail{list-style:none;margin:0;padding:4px 0 24px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,82%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+@media (min-width:700px){.rail{grid-auto-columns:minmax(0,calc((100% - 32px)/3))}}
+.card{scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.card .ph img{width:100%;height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .ph span{color:var(--lime);font-weight:900;font-stretch:125%;font-size:1.6rem}
+.card .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0;font-weight:900;font-size:1.2rem}
+.card p{margin:4px 0 16px;color:var(--muted);font-size:.95rem}
+.pr{margin-top:auto;color:var(--muted)}
+.pr b{font-weight:900;font-stretch:112%;font-size:2rem;color:var(--ink)}
+.pr span{display:block;font-size:.88rem}
+.card button{margin-top:16px;font:inherit;font-weight:800;background:var(--forest);color:#fff;border:0;border-radius:12px;padding:13px;cursor:pointer;transition:background-color .15s}
+.card button:hover{background:var(--forest2)}
+.note{color:var(--muted);font-size:.92rem;margin:8px 0 0}
+.band{background:var(--forest);color:#fff}
+.band .wrap{display:grid;gap:32px}
+@media (min-width:900px){.band .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.band ol{list-style:none;margin:0;padding:0;counter-reset:k}
+.band li{counter-increment:k;display:grid;grid-template-columns:56px 1fr;padding:18px 0;border-top:1px solid rgb(255 255 255 / .16)}
+.band li::before{content:counter(k);font-weight:900;font-stretch:125%;font-size:1.6rem;color:var(--lime);line-height:1.2}
+.band li span{color:rgb(255 255 255 / .7)}
+.faq .wrap{max-width:50rem}
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;padding:16px 0;font-weight:700}
-details p{margin:0 0 18px;color:var(--muted)}
+summary{cursor:pointer;padding:20px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:1.5rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--muted)}
 
-footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:.92rem}
+.fab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;gap:12px;align-items:center;background:var(--forest);color:#fff;border-radius:16px;padding:10px 10px 10px 18px;box-shadow:0 14px 34px rgb(0 0 0 / .3);transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fab.show{transform:none}
+.fab span{margin-right:auto;font-size:.92rem;line-height:1.2;color:rgb(255 255 255 / .8)}
+.fab span b{display:block;color:#fff;font-size:1rem}
+.fab .btn{padding:13px 18px}
+@media (min-width:900px){.fab{display:none}}
+@media (prefers-reduced-motion:reduce){.fab{transition:none}}
+footer{padding-bottom:110px !important;background:var(--forest);color:rgb(255 255 255 / .66);padding:40px 0 56px;font-size:.92rem}
 footer p{margin:0 0 6px}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap">
-    <a class="logo" href="./">ARPENT</a>
-    <a class="tel" href="tel:+594694292075">0694 29 20 75</a>
+</style></head><body><div class="top">
+<header><div class="wrap"><a class="logo" href="./">ARPENT</a><a class="tel" href="tel:+594694292075">0694 29 20 75</a></div></header>
+<div class="wrap hero">
+  <div>
+    <h1>Le bon matériel pour votre terrain</h1>
+    <p>Location de débroussailleuses et tronçonneuses STIHL, taille-haie, souffleur et tondeuse autoportée Kubota, à Cayenne, Matoury, Rémire-Montjoly et Macouria.</p>
+    <button class="btn" type="button" data-open id="hero-cta">Demander un devis</button>
+    <div class="facts"><div><b>25&nbsp;€</b><span>la journée, au plus bas</span></div><div><b>7&nbsp;jours</b><span>tarif semaine</span></div><div><b>Plein fait</b><span>machine vérifiée</span></div></div>
   </div>
-</header>
-
+  <figure class="shot"><img src="img/m-kubota.webp" width="1100" height="1194" alt="Tondeuse autoportée Kubota T1560"><figcaption><b>110&nbsp;€</b>la journée, Kubota T1560</figcaption></figure>
+</div></div>
 <main>
-  <div class="wrap hero">
-    <div>
-      <h1>Location de matériel d'espaces verts à Cayenne, Matoury et Rémire-Montjoly</h1>
-      <p>Débroussailleuses et tronçonneuses STIHL, taille-haie, souffleur, tondeuse autoportée Kubota. À la journée ou à la semaine, plein fait.</p>
-      <a class="btn" href="#reserver">Réserver une machine</a>
-    </div>
-    <img src="img/tondeuse-kubota.jpg" width="1200" height="1440" alt="Tondeuse autoportée Kubota orange garée sur une allée en mosaïque">
-  </div>
-
-  <section id="materiel">
-    <div class="wrap gear">
-      <div class="photos">
-        <figure>
-          <img src="img/debroussailleuse-tronconneuse.jpg" width="900" height="1581" loading="lazy" alt="Débroussailleuse et tronçonneuse STIHL posées sur un carrelage">
-          <figcaption>Débroussailleuse et tronçonneuse STIHL</figcaption>
-        </figure>
-        <figure>
-          <img src="img/souffleur.jpg" width="900" height="1471" loading="lazy" alt="Souffleur à dos STIHL">
-          <figcaption>Souffleur à dos STIHL</figcaption>
-        </figure>
-      </div>
-      <div>
-        <h2>Le matériel et les prix</h2>
-        <table>
-          <thead><tr><th>Machine</th><th class="p">Jour</th><th class="p">Semaine</th></tr></thead>
-          <tbody>
-            <tr><td>Débroussailleuse STIHL<small>Harnais, lame et tête fil fournis. Caution 300&nbsp;€</small></td><td class="p">35&nbsp;€</td><td class="p">140&nbsp;€</td></tr>
-            <tr><td>Tronçonneuse STIHL<small>Chaîne affûtée, bidon de mélange fourni. Caution 300&nbsp;€</small></td><td class="p">35&nbsp;€</td><td class="p">140&nbsp;€</td></tr>
-            <tr><td>Taille-haie<small>Caution 250&nbsp;€</small></td><td class="p">30&nbsp;€</td><td class="p">120&nbsp;€</td></tr>
-            <tr><td>Souffleur à dos STIHL<small>Caution 200&nbsp;€</small></td><td class="p">25&nbsp;€</td><td class="p">100&nbsp;€</td></tr>
-            <tr><td>Tondeuse autoportée Kubota<small>Livraison possible sur devis. Caution 1 000&nbsp;€</small></td><td class="p">110&nbsp;€</td><td class="p">440&nbsp;€</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Prix TTC, TVA non applicable (art. 294 du CGI). Pièce d'identité demandée. On vous montre la prise en main au retrait.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="book" id="reserver">
-    <div class="wrap">
-      <h2>Réserver</h2>
-      <p class="intro">Remplissez, puis envoyez : WhatsApp s'ouvre avec votre message déjà écrit. On vous répond avec la disponibilité et le prix.</p>
-      <form id="f" novalidate>
-        <div>
-          <label for="nom">Votre nom</label>
-          <input id="nom" name="nom" autocomplete="name">
-        </div>
-        <div>
-          <label for="mat">Machine</label>
-          <select id="mat" name="mat">
-            <option>Débroussailleuse</option>
-            <option>Tronçonneuse</option>
-            <option>Taille-haie</option>
-            <option>Souffleur</option>
-            <option>Tondeuse autoportée</option>
-            <option>Plusieurs machines</option>
-          </select>
-        </div>
-        <div class="two">
-          <div><label for="du">Du</label><input type="date" id="du" name="du"></div>
-          <div><label for="au">Au</label><input type="date" id="au" name="au"></div>
-        </div>
-        <p class="err" id="err" role="alert"></p>
-        <button class="btn" type="submit">Envoyer sur WhatsApp</button>
-      </form>
-    </div>
-  </section>
-
-  <section class="faq" id="questions">
-    <div class="wrap">
-      <h2>Questions</h2>
-      <details><summary>Combien coûte la location d'une débroussailleuse à Cayenne ?</summary><p>35&nbsp;€ la journée ou 140&nbsp;€ la semaine, plein fait. Caution de 300&nbsp;€, rendue au retour.</p></details>
-      <details><summary>Qu'est-ce qu'il faut pour louer ?</summary><p>Une pièce d'identité et la caution, annoncée avant la réservation et rendue au retour du matériel.</p></details>
-      <details><summary>Je n'ai jamais utilisé ce genre de machine.</summary><p>On vous montre la prise en main au retrait. Venez avec un pantalon long, des chaussures fermées et des lunettes.</p></details>
-      <details><summary>Livrez-vous ?</summary><p>La tondeuse autoportée peut être livrée sur devis. Le reste du matériel se retire à Rémire-Montjoly.</p></details>
-    </div>
-  </section>
+<section id="materiel"><div class="wrap">
+  <div class="head"><div><h2>Le matériel</h2><p class="lead">Ajoutez autant de machines que nécessaire, le devis garde votre sélection.</p></div>
+  <div class="arrows"><button type="button" aria-label="Précédent" onclick="document.getElementById('rail').scrollBy({left:-320,behavior:'smooth'})">←</button><button type="button" aria-label="Suivant" onclick="document.getElementById('rail').scrollBy({left:320,behavior:'smooth'})">→</button></div></div>
+  <ul class="rail" id="rail"><li class="card">
+  <div class="ph"><img src="img/m-debroussailleuse.webp" alt="Débroussailleuse STIHL" loading="lazy"></div>
+  <div class="in"><h3>Débroussailleuse STIHL</h3><p>FS 461 C, harnais, lame et tête fil fournis</p>
+  <div class="pr"><b>35&nbsp;€</b> / jour<span>140&nbsp;€ la semaine, caution 300&nbsp;€</span></div>
+  <button type="button" data-open="debro">Ajouter au devis</button></div>
+</li><li class="card">
+  <div class="ph"><img src="img/m-tronconneuse.webp" alt="Tronçonneuse STIHL" loading="lazy"></div>
+  <div class="in"><h3>Tronçonneuse STIHL</h3><p>Bidon de mélange fourni</p>
+  <div class="pr"><b>35&nbsp;€</b> / jour<span>140&nbsp;€ la semaine, caution 300&nbsp;€</span></div>
+  <button type="button" data-open="tronco">Ajouter au devis</button></div>
+</li><li class="card">
+  <div class="ph"><img src="img/m-taille-haie.webp" alt="Taille-haie STIHL" loading="lazy"></div>
+  <div class="in"><h3>Taille-haie STIHL</h3><p>Pour haies et arbustes</p>
+  <div class="pr"><b>30&nbsp;€</b> / jour<span>120&nbsp;€ la semaine, caution 250&nbsp;€</span></div>
+  <button type="button" data-open="haie">Ajouter au devis</button></div>
+</li><li class="card">
+  <div class="ph"><img src="img/m-souffleur.webp" alt="Souffleur à dos STIHL" loading="lazy"></div>
+  <div class="in"><h3>Souffleur à dos STIHL</h3><p>Feuilles, allées, terrasses</p>
+  <div class="pr"><b>25&nbsp;€</b> / jour<span>100&nbsp;€ la semaine, caution 200&nbsp;€</span></div>
+  <button type="button" data-open="souf">Ajouter au devis</button></div>
+</li><li class="card">
+  <div class="ph"><img src="img/m-kubota-card.webp" alt="Tondeuse autoportée Kubota" loading="lazy"></div>
+  <div class="in"><h3>Tondeuse autoportée Kubota</h3><p>T1560, grands terrains, livraison sur devis</p>
+  <div class="pr"><b>110&nbsp;€</b> / jour<span>440&nbsp;€ la semaine, caution 1000&nbsp;€</span></div>
+  <button type="button" data-open="kubota">Ajouter au devis</button></div>
+</li></ul>
+  <p class="note">Prix TTC, TVA non applicable (art. 294 du CGI). Pièce d'identité demandée.</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <div><h2>Réserver en trois messages</h2><p style="color:rgb(255 255 255 / .7);margin:0 0 28px">Vous composez votre devis, WhatsApp s'ouvre avec le message déjà écrit.</p><button class="btn" type="button" data-open>Composer mon devis</button></div>
+  <ol><li><span>Vous choisissez les machines, la quantité et les dates.</span></li><li><span>On confirme la disponibilité et le prix sur WhatsApp.</span></li><li><span>Retrait à Rémire-Montjoly, prise en main sur place.</span></li></ol>
+</div></section>
+<section class="faq" id="questions"><div class="wrap"><h2>Questions</h2><details><summary>Combien coûte la location d'une débroussailleuse à Cayenne ?</summary><p>35&nbsp;€ la journée ou 140&nbsp;€ la semaine, plein fait. Caution de 300&nbsp;€, rendue au retour.</p></details>
+<details><summary>Qu'est-ce qu'il faut pour louer ?</summary><p>Une pièce d'identité et la caution, annoncée avant la réservation et rendue au retour du matériel.</p></details>
+<details><summary>Je n'ai jamais utilisé ce genre de machine.</summary><p>On vous montre la prise en main au retrait. Venez avec un pantalon long, des chaussures fermées et des lunettes.</p></details>
+<details><summary>Livrez-vous ?</summary><p>La tondeuse autoportée peut être livrée sur devis. Le reste du matériel se retire à Rémire-Montjoly.</p></details></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <p>ARPENT, location de matériel d'espaces verts à Rémire-Montjoly. Benjamin Leblanc, entrepreneur individuel, SIRET 892 653 247 00023.</p>
-    <p><a href="tel:+594694292075">0694 29 20 75</a>, <a href="mailto:contact@arpentguyane.fr">contact@arpentguyane.fr</a>, <a href="mentions-legales.html">mentions légales</a></p>
-    <p>Site réalisé par <a href="https://ponticom.fr" target="_blank" rel="noopener">Ponticom</a>.</p>
+<footer><div class="wrap"><p>ARPENT, location de matériel d'espaces verts à Rémire-Montjoly. Benjamin Leblanc, entrepreneur individuel, SIRET 892 653 247 00023.</p>
+<p><a href="tel:+594694292075">0694 29 20 75</a>, <a href="mailto:contact@arpentguyane.fr">contact@arpentguyane.fr</a>, <a href="mentions-legales.html">mentions légales</a></p>
+<p>Site réalisé par <a href="https://ponticom.fr" target="_blank" rel="noopener">Ponticom</a>.</p></div></footer>
+<div class="fab" id="fab"><span><b>Dès 25&nbsp;€ la journée</b>Réponse sur WhatsApp</span><button class="btn" type="button" data-open>Demander un devis</button></div>
+<script>(function(){var c=document.getElementById("hero-cta"),f=document.getElementById("fab");if(!("IntersectionObserver" in window))return f.classList.add("show");new IntersectionObserver(function(e){f.classList.toggle("show",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(c)})()</script>
+<div class="dv" id="devis" role="dialog" aria-modal="true" aria-labelledby="dv-t" tabindex="-1" hidden>
+  <div class="dv-top">
+    <span class="dv-logo">ARPENT</span>
+    <button class="dv-x" type="button" data-close>Fermer</button>
   </div>
-</footer>
+  <form class="dv-body" id="dv-form" novalidate>
+    <div class="dv-main">
+      <h2 id="dv-t">Votre demande de location</h2>
+      <p class="dv-sub">Choisissez les machines et combien il vous en faut.</p>
+      <p class="dv-sec">1. Les machines</p>
+      <ul class="dv-list">
+        <li data-row="debro"><img class="dv-th" src="img/m-debroussailleuse.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Débroussailleuse STIHL FS 461 C</b><small>35&nbsp;€ / jour<span class="dv-wk">, 140&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="debro" aria-label="Retirer une débroussailleuse">−</button><output aria-live="polite" data-qty="debro">0</output><button type="button" data-inc="debro" aria-label="Ajouter une débroussailleuse" data-focus>+</button></div></li>
+        <li data-row="tronco"><img class="dv-th" src="img/m-tronconneuse.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Tronçonneuse STIHL</b><small>35&nbsp;€ / jour<span class="dv-wk">, 140&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="tronco" aria-label="Retirer une tronçonneuse">−</button><output aria-live="polite" data-qty="tronco">0</output><button type="button" data-inc="tronco" aria-label="Ajouter une tronçonneuse">+</button></div></li>
+        <li data-row="haie"><img class="dv-th" src="img/m-taille-haie.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Taille-haie STIHL</b><small>30&nbsp;€ / jour<span class="dv-wk">, 120&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="haie" aria-label="Retirer un taille-haie">−</button><output aria-live="polite" data-qty="haie">0</output><button type="button" data-inc="haie" aria-label="Ajouter un taille-haie">+</button></div></li>
+        <li data-row="souf"><img class="dv-th" src="img/m-souffleur.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Souffleur à dos STIHL</b><small>25&nbsp;€ / jour<span class="dv-wk">, 100&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="souf" aria-label="Retirer un souffleur">−</button><output aria-live="polite" data-qty="souf">0</output><button type="button" data-inc="souf" aria-label="Ajouter un souffleur">+</button></div></li>
+        <li data-row="kubota"><img class="dv-th" src="img/m-kubota-card.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Tondeuse autoportée Kubota T1560</b><small>110&nbsp;€ / jour<span class="dv-wk">, 440&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="kubota" aria-label="Retirer la tondeuse">−</button><output aria-live="polite" data-qty="kubota">0</output><button type="button" data-inc="kubota" aria-label="Ajouter la tondeuse">+</button></div></li>
+      </ul>
+      <p class="dv-sec">2. Les dates</p>
+      <div class="dv-two">
+        <div><label for="dv-du">Du</label><input type="date" id="dv-du"></div>
+        <div><label for="dv-au">Au</label><input type="date" id="dv-au"></div>
+      </div>
+      <div class="dv-chips" role="group" aria-label="Durée rapide"><button type="button" data-days="1" aria-pressed="false">1 jour</button><button type="button" data-days="2" aria-pressed="false">2 jours</button><button type="button" data-days="3" aria-pressed="false">3 jours</button><button type="button" data-days="7" aria-pressed="false">7 jours</button></div>
+      <p class="dv-sec">3. Comment nous envoyer la demande ?</p>
+      <div class="dv-mode" role="radiogroup" aria-label="Moyen d'envoi">
+        <label class="dv-opt-card"><input type="radio" name="mode" value="wa" checked><span><b>WhatsApp</b><small>Votre message s'ouvre dans WhatsApp, vous n'avez qu'à l'envoyer.</small></span></label>
+        <label class="dv-opt-card"><input type="radio" name="mode" value="mail"><span><b>E-mail</b><small>On reçoit votre demande et on vous répond par e-mail.</small></span></label>
+      </div>
+      <p class="dv-sec">4. Vos coordonnées</p>
+      <div class="dv-f"><label for="dv-nom">Votre nom</label><input id="dv-nom" autocomplete="name"></div>
+      <div class="dv-mailonly" hidden>
+        <div class="dv-two">
+          <div><label for="dv-mail">Votre e-mail</label><input id="dv-mail" type="email" autocomplete="email" inputmode="email"></div>
+          <div><label for="dv-tel">Téléphone <span class="dv-opt">facultatif</span></label><input id="dv-tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+        </div>
+        <label class="dv-hp" aria-hidden="true">Ne pas remplir<input type="checkbox" name="botcheck" id="dv-bot" tabindex="-1" autocomplete="off"></label>
+        <div id="dv-cap" class="dv-cap"></div>
+      </div>
+    </div>
+    <aside class="dv-side">
+      <p class="dv-h">Récapitulatif</p>
+      <ul id="dv-recap"></ul>
+      <dl>
+        <div><dt>Durée</dt><dd data-duree></dd></div>
+        <div><dt>Caution, rendue au retour</dt><dd data-caution></dd></div>
+        <div class="tot"><dt>Estimation</dt><dd data-total></dd></div>
+      </dl>
+      <p class="dv-note">Tarif semaine appliqué dès 7 jours. Prix confirmé selon la disponibilité.</p>
+      <p class="dv-err" id="dv-err" role="alert"></p>
+      <button class="dv-go" type="submit" id="dv-go">Envoyer sur WhatsApp</button>
+      <div class="dv-ok" id="dv-ok" hidden role="status"><b>Demande envoyée.</b><span>On vous répond rapidement par e-mail.</span></div>
+    </aside>
+  </form>
+</div>
 
-<script>
-(function(){
-  var WA = "594694292075";
-  var f = document.getElementById("f"), err = document.getElementById("err");
-  var du = document.getElementById("du"), au = document.getElementById("au");
-  var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-  du.min = au.min = today.toISOString().slice(0,10);
-  du.addEventListener("change", function(){ au.min = du.value; if (au.value && au.value < du.value) au.value = du.value; });
-
-  function fr(d){ var p = d.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
-
-  f.addEventListener("submit", function(e){
-    e.preventDefault();
-    var nom = f.nom.value.trim();
-    if (!nom) { err.textContent = "Indiquez votre nom."; f.nom.focus(); return; }
-    if (!du.value || !au.value) { err.textContent = "Indiquez les dates de location."; (du.value ? au : du).focus(); return; }
-    err.textContent = "";
-    var msg = "Bonjour, je voudrais louer : " + f.mat.value + ", du " + fr(du.value) + " au " + fr(au.value) + ".\n" + nom;
-    window.location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
-  });
-})();
-</script>
-</body>
-</html>
+<script src="devis.js"></script></body></html>
