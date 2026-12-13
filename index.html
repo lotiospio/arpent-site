@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M9 24 16 8l7 16M12 18h8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><script type="application/ld+json">
+<link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><link rel="stylesheet" href="devis.css"><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
@@ -74,6 +74,7 @@ a{color:inherit}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{font-weight:900;font-stretch:125%;font-size:1.25rem;letter-spacing:.02em;text-decoration:none}
 .tel{font-weight:700;text-decoration:none;opacity:.85}
+.nav{display:flex;gap:22px;align-items:center}.nav a{font-weight:700;text-decoration:none;opacity:.85}.nav a:hover{opacity:1;color:var(--lime)}
 .btn{display:inline-flex;align-items:center;background:var(--lime);color:var(--forest);font:inherit;font-weight:800;text-decoration:none;border:0;border-radius:12px;padding:16px 26px;cursor:pointer;transition:filter .15s,transform .1s}
 .btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}
 .hero{display:grid;gap:24px;padding-top:40px}
@@ -152,7 +153,7 @@ details p{margin:0 0 20px;color:var(--muted)}
 footer{padding-bottom:110px !important;background:var(--forest);color:rgb(255 255 255 / .66);padding:40px 0 56px;font-size:.92rem}
 footer p{margin:0 0 6px}
 </style></head><body><div class="top">
-<header><div class="wrap"><a class="logo" href="./">ARPENT</a><a class="tel" href="tel:+594694292075">0694 29 20 75</a></div></header>
+<header><div class="wrap"><a class="logo" href="./">ARPENT</a><nav class="nav"><a href="conseils/">Conseils</a><a class="tel" href="tel:+594694292075">0694 29 20 75</a></nav></div></header>
 <div class="wrap hero">
   <div>
     <h1>Le bon matériel pour votre terrain</h1>
@@ -210,7 +211,7 @@ footer p{margin:0 0 6px}
 </div></div></section>
 </main>
 <footer><div class="wrap"><p>ARPENT, location de matériel d'espaces verts à Rémire-Montjoly. Benjamin Leblanc, entrepreneur individuel, SIRET 892 653 247 00023.</p>
-<p><a href="tel:+594694292075">0694 29 20 75</a>, <a href="mailto:contact@arpentguyane.fr">contact@arpentguyane.fr</a>, <a href="mentions-legales.html">mentions légales</a>, <a href="cgl.html">conditions de location</a></p>
+<p><a href="tel:+594694292075">0694 29 20 75</a>, <a href="mailto:contact@arpentguyane.fr">contact@arpentguyane.fr</a>, <a href="mentions-legales.html">mentions légales</a>, <a href="cgl.html">conditions de location</a>, <a href="https://arpentguyane.fr/conseils/">conseils</a></p>
 <p>Site réalisé par <a href="https://ponticom.fr" target="_blank" rel="noopener">Ponticom</a>.</p></div></footer>
 <div class="fab" id="fab"><span><b>Dès 25&nbsp;€ la journée</b>Réponse sur WhatsApp</span><button class="btn" type="button" data-open>Demander un devis</button></div>
 <script>(function(){var c=document.getElementById("hero-cta"),f=document.getElementById("fab");if(!("IntersectionObserver" in window))return f.classList.add("show");new IntersectionObserver(function(e){f.classList.toggle("show",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(c)})()</script>
