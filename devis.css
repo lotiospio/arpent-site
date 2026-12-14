@@ -135,3 +135,5 @@ html.lock,html.lock body{overflow:hidden}
 .dv-eco{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--dv-accent) 18%,transparent);color:var(--dv-ink);font-weight:700;font-size:.92rem}
 .dv-eco[hidden]{display:none}
 @media (max-width:899px){.dv-eco{display:none}.dv-steps li{font-size:.75rem}}
+.dv-livp{margin:8px 0 0;font-weight:700;color:var(--dv-accent);min-height:1.4em}
+.dv-livp:empty{display:none}

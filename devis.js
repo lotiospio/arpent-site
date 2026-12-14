@@ -8,6 +8,15 @@
     {id:"souf", nom:"Souffleur à dos STIHL", court:"Souffleur", j:25, s:100, c:200, max:2, img:"img/m-souffleur.webp"},
     {id:"kubota", nom:"Tondeuse autoportée Kubota T1560", court:"Tondeuse autoportée", j:110, s:440, c:1000, max:1, img:"img/m-kubota-card.webp"}
   ];
+  // Livraison aller-retour depuis Rémire-Montjoly : p = petit matériel, k = avec la tondeuse autoportée (remorque)
+  var Z = [
+    {id:"remire-montjoly", nom:"Rémire-Montjoly", p:10, k:30, t:"≈ 10 min"},
+    {id:"cayenne", nom:"Cayenne", p:15, k:40, t:"≈ 15 min"},
+    {id:"matoury", nom:"Matoury", p:20, k:50, t:"≈ 20 min"},
+    {id:"macouria", nom:"Macouria", p:35, k:80, t:"≈ 35 à 40 min"},
+    {id:"montsinery", nom:"Montsinéry-Tonnégrande", p:45, k:100, t:"≈ 45 min"}
+  ];
+  function zone(nom){ return Z.filter(function(z){ return z.nom === nom; })[0]; }
   var q = {}; M.forEach(function(m){ q[m.id] = 0; });
   var eur = function(n){ return n.toLocaleString("fr-FR") + " €"; };
   var $ = function(s, r){ return (r||document).querySelector(s); };
@@ -25,6 +34,12 @@
     if (w) t.push(w + (w > 1 ? " semaines" : " semaine") + " à " + eur(m.s));
     if (r) t.push(r + (r > 1 ? " jours" : " jour") + " à " + eur(m.j));
     return t.join(" + ");
+  }
+  function livraison(){
+    if (val("retrait") !== "livraison") return null;
+    var c = val("commune"), z = zone(c), k = q.kubota > 0;
+    if (!c) return null;
+    return {z: c, k: k, prix: z ? (k ? z.k : z.p) : null};
   }
   function val(name){ var el = document.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : ""; }
   function vals(name){ return $$('input[name="'+name+'"]:checked').map(function(x){ return x.value; }); }
@@ -52,10 +67,17 @@
     if (r) r.innerHTML = lignes.map(function(l){
       return "<li><img src=\"" + l.m.img + "\" alt=\"\" width=\"48\" height=\"36\"><span><b>" + q[l.m.id] + " × " + l.m.court + "</b>" + (n ? "<small>" + detail(l.m, n) + "</small>" : "") + "</span><b class=\"px\">" + (n ? eur(l.p) : "") + "</b></li>";
     }).join("") || "<li class=\"vide\">Ajoutez au moins une machine.</li>";
+    var liv = livraison();
+    if (liv && r && nb){
+      r.insertAdjacentHTML("beforeend", "<li class=\"liv\"><span><b>Livraison aller-retour</b><small>" + liv.z + (liv.k ? ", avec remorque" : "") + "</small></span><b class=\"px\">" + (liv.prix === null ? "sur devis" : eur(liv.prix)) + "</b></li>");
+      if (n && liv.prix) total += liv.prix;
+      $$("[data-total]").forEach(function(el){ el.textContent = n && nb ? eur(total) : "—"; });
+    }
     var plein = 0; lignes.forEach(function(l){ plein += q[l.m.id] * n * l.m.j; });
     $$("[data-eco]").forEach(function(el){ var e = n && plein > total ? plein - total : 0; el.hidden = !e; el.textContent = e ? "Tarif semaine appliqué : vous économisez " + eur(e) + "." : ""; });
-    var livr = $("#dv-livr");
-    if (livr){ var ok = q.kubota > 0, inp = $("input", livr); inp.disabled = !ok; livr.classList.toggle("off", !ok); if (!ok && inp.checked){ $('input[name="retrait"][value="retrait"]').checked = true; } }
+    var lp = $("#dv-livr-prix");
+    if (lp){ var c = val("commune"), z = zone(c), k = q.kubota > 0;
+      lp.textContent = !c ? "Choisissez la commune ci-dessus pour voir le prix." : !z ? c + " : prix sur devis." : c + " : " + eur(k ? z.k : z.p) + " aller-retour" + (k ? ", remorque comprise pour la tondeuse." : "."); }
     var st = {m: nb > 0, d: n > 0, c: !!val("commune"), n: !!(($("#dv-nom")||{}).value||"").trim()};
     $$("[data-st]").forEach(function(li){ li.classList.toggle("ok", st[li.dataset.st]); });
   }
@@ -71,7 +93,9 @@
     }
     if (b.dataset.inc){ var m = M.filter(function(x){return x.id===b.dataset.inc;})[0]; q[m.id] = Math.min(m.max, q[m.id]+1); render(); }
     else if (b.dataset.dec){ q[b.dataset.dec] = Math.max(0, q[b.dataset.dec]-1); render(); }
-    else if (b.hasAttribute("data-open")){ e.preventDefault(); if (b.dataset.open && q[b.dataset.open] === 0) q[b.dataset.open] = 1; open(); }
+    else if (b.hasAttribute("data-open")){ e.preventDefault(); if (b.dataset.open && q[b.dataset.open] === 0) q[b.dataset.open] = 1;
+      if (b.dataset.zone){ var cz = document.querySelector('input[name="commune"][value="' + b.dataset.zone + '"]'); if (cz) cz.checked = true; var lz = document.querySelector('input[name="retrait"][value="livraison"]'); if (lz) lz.checked = true; }
+      open(); }
     else if (b.hasAttribute("data-close")){ close(); }
   });
 
@@ -133,8 +157,10 @@
       var tel = $("#dv-tel").value.trim(), mail = $("#dv-mail").value.trim();
       var commune = val("commune"), ret = val("retrait"), cr = val("creneau"), tr = vals("travaux"), msg = ($("#dv-msg").value || "").trim();
       if (ret === "livraison" && !commune){ err.textContent = "Indiquez la commune pour la livraison."; return null; }
+      var lv = livraison();
+      if (lv && lv.prix) total += lv.prix;
       var chantier = (commune ? "\nCommune : " + commune : "") +
-        "\n" + (ret === "livraison" ? "Livraison souhaitée (sur devis)" : "Retrait à Rémire-Montjoly") +
+        "\n" + (lv ? "Livraison aller-retour" + (lv.k ? " avec remorque" : "") + " : " + (lv.prix === null ? "sur devis" : eur(lv.prix)) : "Retrait à Rémire-Montjoly") +
         (cr && cr !== "Peu importe" ? "\nCréneau : " + cr : "") +
         (tr.length ? "\nTravaux : " + tr.join(", ") : "") +
         (msg ? "\nPrécisions : " + msg : "");
@@ -198,6 +224,32 @@
         err.textContent = "L'envoi n'a pas abouti. Réessayez, ou utilisez WhatsApp.";
         if (window.hcaptcha && capId !== null) hcaptcha.reset(capId);
       }).then(function(){ btn.disabled = false; btn.textContent = "Envoyer par e-mail"; });
+    }
+    // Onglet « Livraison » de l'accueil : prix en direct selon la zone
+    var lc = document.getElementById("liv-calc");
+    if (lc){
+      var all = Z.concat([{id:"autre", nom:"Autre commune", p:null, k:null, t:"Kourou, Roura, Saint-Georges…"}]);
+      lc.innerHTML = '<div class="lz-tabs" role="tablist" aria-label="Zone de livraison">' + all.map(function(z, i){
+        return '<button type="button" role="tab" id="lz-' + z.id + '" aria-controls="lz-panel" aria-selected="' + (i === 1) + '" tabindex="' + (i === 1 ? 0 : -1) + '" data-z="' + i + '">' + z.nom + '</button>'; }).join("") +
+        '</div><div class="lz-panel" id="lz-panel" role="tabpanel" aria-live="polite"></div>';
+      var tabs = $$(".lz-tabs button", lc), panel = $("#lz-panel", lc);
+      var show = function(i){
+        var z = all[i];
+        tabs.forEach(function(t, j){ t.setAttribute("aria-selected", String(j === i)); t.tabIndex = j === i ? 0 : -1; });
+        panel.setAttribute("aria-labelledby", "lz-" + z.id);
+        $$(".carte .pin").forEach(function(pin){ pin.classList.toggle("on", pin.dataset.zone === z.id); });
+        panel.innerHTML = z.p === null
+          ? '<p class="lz-t">' + z.t + '</p><p class="lz-sd">Livraison sur devis selon la distance.</p><button class="btn" type="button" data-open>Demander un devis</button>'
+          : '<p class="lz-t">Trajet depuis Rémire-Montjoly ' + z.t + ', aller-retour compris.</p>' +
+            '<div class="lz-px"><div><span>Petit matériel</span><b>' + eur(z.p) + '</b><small>Débroussailleuse, tronçonneuse, taille-haie, souffleur</small></div>' +
+            '<div><span>Avec la tondeuse autoportée</span><b>' + eur(z.k) + '</b><small>Livrée sur remorque, le reste du matériel voyage avec</small></div></div>' +
+            '<button class="btn" type="button" data-open data-zone="' + z.nom + '">Me faire livrer à ' + z.nom + '</button>';
+      };
+      tabs.forEach(function(t, i){
+        t.addEventListener("click", function(){ show(i); });
+        t.addEventListener("keydown", function(e){ var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; var n2 = (i + d + tabs.length) % tabs.length; show(n2); tabs[n2].focus(); });
+      });
+      show(1);
     }
     if (location.hash === "#devis") history.replaceState(null, "", location.pathname);
     render();
