@@ -77,8 +77,8 @@
     $$("[data-eco]").forEach(function(el){ var e = n && plein > total ? plein - total : 0; el.hidden = !e; el.textContent = e ? "Tarif semaine appliqué : vous économisez " + eur(e) + "." : ""; });
     var lp = $("#dv-livr-prix");
     if (lp){ var c = val("commune"), z = zone(c), k = q.kubota > 0;
-      lp.textContent = !c ? "Choisissez la commune ci-dessus pour voir le prix." : !z ? c + " : prix sur devis." : c + " : " + eur(k ? z.k : z.p) + " aller-retour" + (k ? ", remorque comprise pour la tondeuse." : "."); }
-    var st = {m: nb > 0, d: n > 0, c: !!val("commune"), n: !!(($("#dv-nom")||{}).value||"").trim()};
+      lp.textContent = val("retrait") !== "livraison" ? "" : !c ? "Choisissez la commune ci-dessus pour voir le prix." : !z ? c + " : prix sur devis." : c + " : " + eur(k ? z.k : z.p) + " aller-retour" + (k ? ", remorque comprise pour la tondeuse." : "."); }
+    var st = {m: nb > 0, d: n > 0, c: !!(val("commune") && val("creneau") && vals("travaux").length), n: !!(($("#dv-nom")||{}).value||"").trim()};
     $$("[data-st]").forEach(function(li){ li.classList.toggle("ok", st[li.dataset.st]); });
   }
 
@@ -133,7 +133,8 @@
     du.min = au.min = t.toISOString().slice(0,10);
     du.addEventListener("change", function(){ au.min = du.value; if (!au.value || au.value < du.value) au.value = du.value; render(); });
     au.addEventListener("change", render);
-    $("#dv-form").addEventListener("change", render);
+    $("#dv-form").addEventListener("change", function(e){ var g = e.target.closest(".dv-bad"); if (g) g.classList.remove("dv-bad"); render(); });
+    $("#dv-form").addEventListener("input", function(e){ if (e.target.classList.contains("dv-bad") && e.target.value.trim()) e.target.classList.remove("dv-bad"); });
     $("#dv-nom").addEventListener("input", render);
     function duree(n){
       var w = Math.floor(n/7), r = n % 7, t = n + (n > 1 ? " jours" : " jour");
@@ -145,9 +146,14 @@
     function demande(){
       var err = $("#dv-err"), nom = $("#dv-nom").value.trim();
       var sel = M.filter(function(m){ return q[m.id]; });
-      if (!sel.length){ err.textContent = "Ajoutez au moins une machine."; return null; }
-      if (!du.value || !au.value){ err.textContent = "Indiquez les dates de location."; (du.value ? au : du).focus(); return null; }
-      if (!nom){ err.textContent = "Indiquez votre nom."; $("#dv-nom").focus(); return null; }
+      $$(".dv-bad").forEach(function(x){ x.classList.remove("dv-bad"); });
+      function manque(msg, el, foc){ err.textContent = msg; if (el){ el.classList.add("dv-bad"); el.scrollIntoView({block:"center", behavior:"smooth"}); } if (foc) setTimeout(function(){ foc.focus({preventScroll:true}); }, 300); return null; }
+      if (!sel.length) return manque("Ajoutez au moins une machine.", $(".dv-list"));
+      if (!du.value || !au.value) return manque("Indiquez les dates de location.", (du.value ? au : du), du.value ? au : du);
+      if (!val("commune")) return manque("Choisissez la commune du chantier.", $('[aria-label="Commune du chantier"]'), $('input[name="commune"]'));
+      if (!val("creneau")) return manque("Choisissez un créneau.", $('[aria-label="Créneau souhaité"]'), $('input[name="creneau"]'));
+      if (!vals("travaux").length) return manque("Cochez au moins un type de travaux.", $("#dv-trav"), $('input[name="travaux"]'));
+      if (!nom) return manque("Indiquez votre nom.", $("#dv-nom"), $("#dv-nom"));
       err.textContent = "";
       var n = jours(), total = 0, caution = 0;
       var lignes = sel.map(function(m){
@@ -156,7 +162,6 @@
       });
       var tel = $("#dv-tel").value.trim(), mail = $("#dv-mail").value.trim();
       var commune = val("commune"), ret = val("retrait"), cr = val("creneau"), tr = vals("travaux"), msg = ($("#dv-msg").value || "").trim();
-      if (ret === "livraison" && !commune){ err.textContent = "Indiquez la commune pour la livraison."; return null; }
       var lv = livraison();
       if (lv && lv.prix) total += lv.prix;
       var chantier = (commune ? "\nCommune : " + commune : "") +
@@ -203,7 +208,7 @@
     });
     function envoyerMail(d){
       var err = $("#dv-err"), btn = $("#dv-go");
-      if (!d.mail){ err.textContent = "Indiquez votre e-mail pour recevoir la réponse."; $("#dv-mail").focus(); return; }
+      if (!d.mail){ err.textContent = "Indiquez votre e-mail pour recevoir la réponse."; $("#dv-mail").classList.add("dv-bad"); $("#dv-mail").focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.mail)){ err.textContent = "L'adresse e-mail semble incomplète."; $("#dv-mail").focus(); return; }
       if ($("#dv-bot").checked) return;
       if (Date.now() - opened < 4000){ err.textContent = "Un instant, puis renvoyez."; return; }

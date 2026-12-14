@@ -384,7 +384,7 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
   <form class="dv-body" id="dv-form" novalidate>
     <div class="dv-main">
       <h2 id="dv-t">Votre demande de location</h2>
-      <p class="dv-sub">Quatre étapes, une minute. Le prix se calcule pendant que vous choisissez.</p>
+      <p class="dv-sub">Quatre étapes, une minute. Le prix se calcule pendant que vous choisissez. Tous les champs sont obligatoires, sauf ceux marqués « facultatif ».</p>
       <ol class="dv-steps" aria-label="Progression"><li data-st="m">Machines</li><li data-st="d">Dates</li><li data-st="c">Chantier</li><li data-st="n">Coordonnées</li></ol>
       <p class="dv-sec">1. Les machines</p>
       <ul class="dv-list">
@@ -396,13 +396,13 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
       </ul>
       <p class="dv-sec">2. Les dates</p>
       <div class="dv-two">
-        <div><label for="dv-du">Du</label><input type="date" id="dv-du"></div>
-        <div><label for="dv-au">Au</label><input type="date" id="dv-au"></div>
+        <div><label for="dv-du">Du</label><input type="date" id="dv-du" required aria-required="true"></div>
+        <div><label for="dv-au">Au</label><input type="date" id="dv-au" required aria-required="true"></div>
       </div>
       <div class="dv-chips" role="group" aria-label="Durée rapide"><button type="button" data-days="1" aria-pressed="false">1 jour</button><button type="button" data-days="2" aria-pressed="false">2 jours</button><button type="button" data-days="3" aria-pressed="false">3 jours</button><button type="button" data-days="7" aria-pressed="false">7 jours</button></div>
       <p class="dv-sec">3. Votre chantier</p>
       <p class="dv-lab">Commune</p>
-      <div class="dv-pills" role="radiogroup" aria-label="Commune du chantier"><label class="dv-pill"><input type="radio" name="commune" value="Cayenne"><span>Cayenne</span></label><label class="dv-pill"><input type="radio" name="commune" value="Matoury"><span>Matoury</span></label><label class="dv-pill"><input type="radio" name="commune" value="Rémire-Montjoly"><span>Rémire-Montjoly</span></label><label class="dv-pill"><input type="radio" name="commune" value="Macouria"><span>Macouria</span></label><label class="dv-pill"><input type="radio" name="commune" value="Montsinéry-Tonnégrande"><span>Montsinéry-Tonnégrande</span></label><label class="dv-pill"><input type="radio" name="commune" value="Autre commune"><span>Autre commune</span></label></div>
+      <div class="dv-pills" role="radiogroup" aria-required="true" aria-label="Commune du chantier"><label class="dv-pill"><input type="radio" name="commune" value="Cayenne"><span>Cayenne</span></label><label class="dv-pill"><input type="radio" name="commune" value="Matoury"><span>Matoury</span></label><label class="dv-pill"><input type="radio" name="commune" value="Rémire-Montjoly"><span>Rémire-Montjoly</span></label><label class="dv-pill"><input type="radio" name="commune" value="Macouria"><span>Macouria</span></label><label class="dv-pill"><input type="radio" name="commune" value="Montsinéry-Tonnégrande"><span>Montsinéry-Tonnégrande</span></label><label class="dv-pill"><input type="radio" name="commune" value="Autre commune"><span>Autre commune</span></label></div>
       <p class="dv-lab">Retrait ou livraison</p>
       <div class="dv-mode" role="radiogroup" aria-label="Retrait ou livraison">
         <label class="dv-opt-card"><input type="radio" name="retrait" value="retrait" checked><span><b>Retrait à Rémire-Montjoly</b><small>Prise en main sur place, adresse confirmée sur WhatsApp.</small></span></label>
@@ -410,9 +410,9 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
       </div>
       <p class="dv-livp" id="dv-livr-prix" aria-live="polite"></p>
       <p class="dv-lab">Créneau souhaité</p>
-      <div class="dv-pills" role="radiogroup" aria-label="Créneau souhaité"><label class="dv-pill"><input type="radio" name="creneau" value="Tôt le matin"><span>Tôt le matin</span></label><label class="dv-pill"><input type="radio" name="creneau" value="Matin"><span>Matin</span></label><label class="dv-pill"><input type="radio" name="creneau" value="Après-midi"><span>Après-midi</span></label><label class="dv-pill"><input type="radio" name="creneau" value="Peu importe"><span>Peu importe</span></label></div>
-      <p class="dv-lab">Travaux prévus <span class="dv-opt">plusieurs choix possibles</span></p>
-      <div class="dv-pills"><label class="dv-pill"><input type="checkbox" name="travaux" value="Herbe haute"><span>Herbe haute</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Razié"><span>Razié</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Haie"><span>Haie</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Arbres"><span>Arbres</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Grande pelouse"><span>Grande pelouse</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Feuilles"><span>Feuilles</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Terrain à bâtir"><span>Terrain à bâtir</span></label></div>
+      <div class="dv-pills" role="radiogroup" aria-required="true" aria-label="Créneau souhaité"><label class="dv-pill"><input type="radio" name="creneau" value="Tôt le matin"><span>Tôt le matin</span></label><label class="dv-pill"><input type="radio" name="creneau" value="Matin"><span>Matin</span></label><label class="dv-pill"><input type="radio" name="creneau" value="Après-midi"><span>Après-midi</span></label><label class="dv-pill"><input type="radio" name="creneau" value="Peu importe"><span>Peu importe</span></label></div>
+      <p class="dv-lab">Travaux prévus <span class="dv-opt">un ou plusieurs choix</span></p>
+      <div class="dv-pills" id="dv-trav" role="group" aria-label="Travaux prévus"><label class="dv-pill"><input type="checkbox" name="travaux" value="Herbe haute"><span>Herbe haute</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Razié"><span>Razié</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Haie"><span>Haie</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Arbres"><span>Arbres</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Grande pelouse"><span>Grande pelouse</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Feuilles"><span>Feuilles</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Terrain à bâtir"><span>Terrain à bâtir</span></label></div>
       <div class="dv-f"><label for="dv-msg">Précisions <span class="dv-opt">facultatif</span></label><textarea id="dv-msg" rows="3" placeholder="Surface approximative, pente, accès, adresse de livraison…"></textarea></div>
       <p class="dv-sec">4. Comment nous envoyer la demande ?</p>
       <div class="dv-mode" role="radiogroup" aria-label="Moyen d'envoi">
@@ -420,7 +420,7 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
         <label class="dv-opt-card"><input type="radio" name="mode" value="mail"><span><b>E-mail</b><small>On reçoit votre demande et on vous répond par e-mail.</small></span></label>
       </div>
       <p class="dv-sec">5. Vos coordonnées</p>
-      <div class="dv-f"><label for="dv-nom">Votre nom</label><input id="dv-nom" autocomplete="name"></div>
+      <div class="dv-f"><label for="dv-nom">Votre nom</label><input id="dv-nom" autocomplete="name" required aria-required="true"></div>
       <div class="dv-mailonly" hidden>
         <div class="dv-two">
           <div><label for="dv-mail">Votre e-mail</label><input id="dv-mail" type="email" autocomplete="email" inputmode="email"></div>

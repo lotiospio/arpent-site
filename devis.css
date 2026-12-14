@@ -137,3 +137,5 @@ html.lock,html.lock body{overflow:hidden}
 @media (max-width:899px){.dv-eco{display:none}.dv-steps li{font-size:.75rem}}
 .dv-livp{margin:8px 0 0;font-weight:700;color:var(--dv-accent);min-height:1.4em}
 .dv-livp:empty{display:none}
+.dv .dv-bad{outline:2px solid var(--dv-err,#e5484d);outline-offset:4px;border-radius:12px}
+.dv input.dv-bad{outline-offset:0;border-color:var(--dv-err,#e5484d)}
