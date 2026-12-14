@@ -364,14 +364,15 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
   <form class="dv-body" id="dv-form" novalidate>
     <div class="dv-main">
       <h2 id="dv-t">Votre demande de location</h2>
-      <p class="dv-sub">Choisissez les machines et combien il vous en faut.</p>
+      <p class="dv-sub">Quatre étapes, une minute. Le prix se calcule pendant que vous choisissez.</p>
+      <ol class="dv-steps" aria-label="Progression"><li data-st="m">Machines</li><li data-st="d">Dates</li><li data-st="c">Chantier</li><li data-st="n">Coordonnées</li></ol>
       <p class="dv-sec">1. Les machines</p>
       <ul class="dv-list">
-        <li data-row="debro"><img class="dv-th" src="img/m-debroussailleuse.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Débroussailleuse STIHL FS 461 C</b><small>35&nbsp;€ / jour<span class="dv-wk">, 140&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="debro" aria-label="Retirer une débroussailleuse">−</button><output aria-live="polite" data-qty="debro">0</output><button type="button" data-inc="debro" aria-label="Ajouter une débroussailleuse" data-focus>+</button></div></li>
-        <li data-row="tronco"><img class="dv-th" src="img/m-tronconneuse.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Tronçonneuse STIHL</b><small>35&nbsp;€ / jour<span class="dv-wk">, 140&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="tronco" aria-label="Retirer une tronçonneuse">−</button><output aria-live="polite" data-qty="tronco">0</output><button type="button" data-inc="tronco" aria-label="Ajouter une tronçonneuse">+</button></div></li>
-        <li data-row="haie"><img class="dv-th" src="img/m-taille-haie.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Taille-haie STIHL</b><small>30&nbsp;€ / jour<span class="dv-wk">, 120&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="haie" aria-label="Retirer un taille-haie">−</button><output aria-live="polite" data-qty="haie">0</output><button type="button" data-inc="haie" aria-label="Ajouter un taille-haie">+</button></div></li>
-        <li data-row="souf"><img class="dv-th" src="img/m-souffleur.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Souffleur à dos STIHL</b><small>25&nbsp;€ / jour<span class="dv-wk">, 100&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="souf" aria-label="Retirer un souffleur">−</button><output aria-live="polite" data-qty="souf">0</output><button type="button" data-inc="souf" aria-label="Ajouter un souffleur">+</button></div></li>
-        <li data-row="kubota"><img class="dv-th" src="img/m-kubota-card.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Tondeuse autoportée Kubota T1560</b><small>110&nbsp;€ / jour<span class="dv-wk">, 440&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="kubota" aria-label="Retirer la tondeuse">−</button><output aria-live="polite" data-qty="kubota">0</output><button type="button" data-inc="kubota" aria-label="Ajouter la tondeuse">+</button></div></li>
+        <li data-row="debro"><img class="dv-th" src="img/m-debroussailleuse.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Débroussailleuse STIHL FS 461 C</b><small>35&nbsp;€ / jour<span class="dv-wk">140&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="debro" aria-label="Retirer une débroussailleuse">−</button><output aria-live="polite" data-qty="debro">0</output><button type="button" data-inc="debro" aria-label="Ajouter une débroussailleuse" data-focus>+</button></div></li>
+        <li data-row="tronco"><img class="dv-th" src="img/m-tronconneuse.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Tronçonneuse STIHL</b><small>35&nbsp;€ / jour<span class="dv-wk">140&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="tronco" aria-label="Retirer une tronçonneuse">−</button><output aria-live="polite" data-qty="tronco">0</output><button type="button" data-inc="tronco" aria-label="Ajouter une tronçonneuse">+</button></div></li>
+        <li data-row="haie"><img class="dv-th" src="img/m-taille-haie.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Taille-haie STIHL</b><small>30&nbsp;€ / jour<span class="dv-wk">120&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="haie" aria-label="Retirer un taille-haie">−</button><output aria-live="polite" data-qty="haie">0</output><button type="button" data-inc="haie" aria-label="Ajouter un taille-haie">+</button></div></li>
+        <li data-row="souf"><img class="dv-th" src="img/m-souffleur.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Souffleur à dos STIHL</b><small>25&nbsp;€ / jour<span class="dv-wk">100&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="souf" aria-label="Retirer un souffleur">−</button><output aria-live="polite" data-qty="souf">0</output><button type="button" data-inc="souf" aria-label="Ajouter un souffleur">+</button></div></li>
+        <li data-row="kubota"><img class="dv-th" src="img/m-kubota-card.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Tondeuse autoportée Kubota T1560</b><small>110&nbsp;€ / jour<span class="dv-wk">440&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="kubota" aria-label="Retirer la tondeuse">−</button><output aria-live="polite" data-qty="kubota">0</output><button type="button" data-inc="kubota" aria-label="Ajouter la tondeuse">+</button></div></li>
       </ul>
       <p class="dv-sec">2. Les dates</p>
       <div class="dv-two">
@@ -379,12 +380,25 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
         <div><label for="dv-au">Au</label><input type="date" id="dv-au"></div>
       </div>
       <div class="dv-chips" role="group" aria-label="Durée rapide"><button type="button" data-days="1" aria-pressed="false">1 jour</button><button type="button" data-days="2" aria-pressed="false">2 jours</button><button type="button" data-days="3" aria-pressed="false">3 jours</button><button type="button" data-days="7" aria-pressed="false">7 jours</button></div>
-      <p class="dv-sec">3. Comment nous envoyer la demande ?</p>
+      <p class="dv-sec">3. Votre chantier</p>
+      <p class="dv-lab">Commune</p>
+      <div class="dv-pills" role="radiogroup" aria-label="Commune du chantier"><label class="dv-pill"><input type="radio" name="commune" value="Cayenne"><span>Cayenne</span></label><label class="dv-pill"><input type="radio" name="commune" value="Matoury"><span>Matoury</span></label><label class="dv-pill"><input type="radio" name="commune" value="Rémire-Montjoly"><span>Rémire-Montjoly</span></label><label class="dv-pill"><input type="radio" name="commune" value="Macouria"><span>Macouria</span></label><label class="dv-pill"><input type="radio" name="commune" value="Autre commune"><span>Autre commune</span></label></div>
+      <p class="dv-lab">Retrait ou livraison</p>
+      <div class="dv-mode" role="radiogroup" aria-label="Retrait ou livraison">
+        <label class="dv-opt-card"><input type="radio" name="retrait" value="retrait" checked><span><b>Retrait à Rémire-Montjoly</b><small>Prise en main sur place, adresse confirmée sur WhatsApp.</small></span></label>
+        <label class="dv-opt-card" id="dv-livr"><input type="radio" name="retrait" value="livraison"><span><b>Livraison sur devis</b><small>Tondeuse autoportée Kubota uniquement.</small></span></label>
+      </div>
+      <p class="dv-lab">Créneau souhaité</p>
+      <div class="dv-pills" role="radiogroup" aria-label="Créneau souhaité"><label class="dv-pill"><input type="radio" name="creneau" value="Tôt le matin"><span>Tôt le matin</span></label><label class="dv-pill"><input type="radio" name="creneau" value="Matin"><span>Matin</span></label><label class="dv-pill"><input type="radio" name="creneau" value="Après-midi"><span>Après-midi</span></label><label class="dv-pill"><input type="radio" name="creneau" value="Peu importe"><span>Peu importe</span></label></div>
+      <p class="dv-lab">Travaux prévus <span class="dv-opt">plusieurs choix possibles</span></p>
+      <div class="dv-pills"><label class="dv-pill"><input type="checkbox" name="travaux" value="Herbe haute"><span>Herbe haute</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Razié"><span>Razié</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Haie"><span>Haie</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Arbres"><span>Arbres</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Grande pelouse"><span>Grande pelouse</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Feuilles"><span>Feuilles</span></label><label class="dv-pill"><input type="checkbox" name="travaux" value="Terrain à bâtir"><span>Terrain à bâtir</span></label></div>
+      <div class="dv-f"><label for="dv-msg">Précisions <span class="dv-opt">facultatif</span></label><textarea id="dv-msg" rows="3" placeholder="Surface approximative, pente, accès, adresse de livraison…"></textarea></div>
+      <p class="dv-sec">4. Comment nous envoyer la demande ?</p>
       <div class="dv-mode" role="radiogroup" aria-label="Moyen d'envoi">
         <label class="dv-opt-card"><input type="radio" name="mode" value="wa" checked><span><b>WhatsApp</b><small>Votre message s'ouvre dans WhatsApp, vous n'avez qu'à l'envoyer.</small></span></label>
         <label class="dv-opt-card"><input type="radio" name="mode" value="mail"><span><b>E-mail</b><small>On reçoit votre demande et on vous répond par e-mail.</small></span></label>
       </div>
-      <p class="dv-sec">4. Vos coordonnées</p>
+      <p class="dv-sec">5. Vos coordonnées</p>
       <div class="dv-f"><label for="dv-nom">Votre nom</label><input id="dv-nom" autocomplete="name"></div>
       <div class="dv-mailonly" hidden>
         <div class="dv-two">
@@ -403,6 +417,7 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
         <div><dt>Caution, sans débit</dt><dd data-caution></dd></div>
         <div class="tot"><dt>Estimation</dt><dd data-total></dd></div>
       </dl>
+      <p class="dv-eco" data-eco hidden></p>
       <p class="dv-note">Tarif semaine appliqué dès 7 jours. Caution par empreinte bancaire Swikly, rien n'est débité. Prix confirmé selon la disponibilité. <a href="cgl.html" target="_blank" rel="noopener">Conditions de location</a>.</p>
       <p class="dv-err" id="dv-err" role="alert"></p>
       <button class="dv-go" type="submit" id="dv-go">Envoyer sur WhatsApp</button>

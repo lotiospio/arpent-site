@@ -4,7 +4,7 @@
   var M = [
     {id:"debro", nom:"Débroussailleuse STIHL FS 461 C", court:"Débroussailleuse", j:35, s:140, c:300, max:4, img:"img/m-debroussailleuse.webp"},
     {id:"tronco", nom:"Tronçonneuse STIHL", court:"Tronçonneuse", j:35, s:140, c:300, max:4, img:"img/m-tronconneuse.webp"},
-    {id:"haie", nom:"Taille-haie STIHL", court:"Taille-haie", j:30, s:120, c:250, max:2, img:""},
+    {id:"haie", nom:"Taille-haie STIHL", court:"Taille-haie", j:30, s:120, c:250, max:2, img:"img/m-taille-haie.webp"},
     {id:"souf", nom:"Souffleur à dos STIHL", court:"Souffleur", j:25, s:100, c:200, max:2, img:"img/m-souffleur.webp"},
     {id:"kubota", nom:"Tondeuse autoportée Kubota T1560", court:"Tondeuse autoportée", j:110, s:440, c:1000, max:1, img:"img/m-kubota-card.webp"}
   ];
@@ -19,6 +19,15 @@
     return Math.round((new Date(au) - new Date(du)) / 864e5) + 1;
   }
   function prix(m, n){ var w = Math.floor(n/7), r = n % 7; return w*m.s + Math.min(r*m.j, m.s); }
+  function detail(m, n){
+    var w = Math.floor(n/7), r = n % 7, t = [];
+    if (r && r*m.j >= m.s){ w++; r = 0; }
+    if (w) t.push(w + (w > 1 ? " semaines" : " semaine") + " à " + eur(m.s));
+    if (r) t.push(r + (r > 1 ? " jours" : " jour") + " à " + eur(m.j));
+    return t.join(" + ");
+  }
+  function val(name){ var el = document.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : ""; }
+  function vals(name){ return $$('input[name="'+name+'"]:checked').map(function(x){ return x.value; }); }
 
   function render(){
     var n = jours(), total = 0, caution = 0, nb = 0, lignes = [];
@@ -41,8 +50,14 @@
     $$("[data-bar]").forEach(function(el){ el.classList.toggle("show", nb > 0); });
     var r = $("#dv-recap");
     if (r) r.innerHTML = lignes.map(function(l){
-      return "<li><span>" + q[l.m.id] + " × " + l.m.court + "</span><b>" + (n ? eur(l.p) : "") + "</b></li>";
+      return "<li><img src=\"" + l.m.img + "\" alt=\"\" width=\"48\" height=\"36\"><span><b>" + q[l.m.id] + " × " + l.m.court + "</b>" + (n ? "<small>" + detail(l.m, n) + "</small>" : "") + "</span><b class=\"px\">" + (n ? eur(l.p) : "") + "</b></li>";
     }).join("") || "<li class=\"vide\">Ajoutez au moins une machine.</li>";
+    var plein = 0; lignes.forEach(function(l){ plein += q[l.m.id] * n * l.m.j; });
+    $$("[data-eco]").forEach(function(el){ var e = n && plein > total ? plein - total : 0; el.hidden = !e; el.textContent = e ? "Tarif semaine appliqué : vous économisez " + eur(e) + "." : ""; });
+    var livr = $("#dv-livr");
+    if (livr){ var ok = q.kubota > 0, inp = $("input", livr); inp.disabled = !ok; livr.classList.toggle("off", !ok); if (!ok && inp.checked){ $('input[name="retrait"][value="retrait"]').checked = true; } }
+    var st = {m: nb > 0, d: n > 0, c: !!val("commune"), n: !!(($("#dv-nom")||{}).value||"").trim()};
+    $$("[data-st]").forEach(function(li){ li.classList.toggle("ok", st[li.dataset.st]); });
   }
 
   document.addEventListener("click", function(e){
@@ -81,7 +96,7 @@
     if (!dlg || dlg.hidden) return;
     if (e.key === "Escape") close();
     if (e.key === "Tab"){
-      var f = $$("button:not([disabled]),input,a[href]", dlg).filter(function(x){return x.offsetParent;});
+      var f = $$("button:not([disabled]),input:not([disabled]),textarea,a[href]", dlg).filter(function(x){return x.offsetParent;});
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length-1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length-1]){ e.preventDefault(); f[0].focus(); }
@@ -94,6 +109,8 @@
     du.min = au.min = t.toISOString().slice(0,10);
     du.addEventListener("change", function(){ au.min = du.value; if (!au.value || au.value < du.value) au.value = du.value; render(); });
     au.addEventListener("change", render);
+    $("#dv-form").addEventListener("change", render);
+    $("#dv-nom").addEventListener("input", render);
     function duree(n){
       var w = Math.floor(n/7), r = n % 7, t = n + (n > 1 ? " jours" : " jour");
       if (w && r) t += " (" + w + (w > 1 ? " semaines" : " semaine") + " et " + r + (r > 1 ? " jours" : " jour") + ")";
@@ -114,12 +131,20 @@
         return "- " + q[m.id] + " × " + m.nom + " : " + eur(p);
       });
       var tel = $("#dv-tel").value.trim(), mail = $("#dv-mail").value.trim();
+      var commune = val("commune"), ret = val("retrait"), cr = val("creneau"), tr = vals("travaux"), msg = ($("#dv-msg").value || "").trim();
+      if (ret === "livraison" && !commune){ err.textContent = "Indiquez la commune pour la livraison."; return null; }
+      var chantier = (commune ? "\nCommune : " + commune : "") +
+        "\n" + (ret === "livraison" ? "Livraison souhaitée (sur devis)" : "Retrait à Rémire-Montjoly") +
+        (cr && cr !== "Peu importe" ? "\nCréneau : " + cr : "") +
+        (tr.length ? "\nTravaux : " + tr.join(", ") : "") +
+        (msg ? "\nPrécisions : " + msg : "");
       return {nom:nom, tel:tel, mail:mail, texte:
         "Bonjour, je voudrais louer :\n" + lignes.join("\n") +
         "\n\nDu " + jourFr(du.value) + " au " + jourFr(au.value) +
         "\nDurée : " + duree(n) +
         "\nEstimation : " + eur(total) +
         "\nCaution : " + eur(caution) + " par empreinte bancaire, sans débit" +
+        chantier +
         "\n\n" + nom + (tel ? "\n" + tel : "") + (mail ? "\n" + mail : "")};
     }
     // E-mail via Web3Forms, protégé : honeypot, délai minimum, hCaptcha, une demande par minute
