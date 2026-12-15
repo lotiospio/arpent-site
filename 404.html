@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page introuvable | ARPENT</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0d3320">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin><style>@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 900; font-stretch: 62% 125%; font-display: swap; src: url(/fonts/archivo-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 900; font-stretch: 62% 125%; font-display: swap; src: url(/fonts/archivo-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
+<style>
+:root{--forest:#0d3320;--forest2:#124429;--paper:#f6f5f0;--ink:#0d3320;--muted:#5a6b60;--line:rgb(13 51 32 / .14);--lime:#c8e66b;--face:"Archivo",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--face);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.top{background:var(--forest);color:#fff}
+header .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.logo{font-weight:900;font-stretch:125%;font-size:1.25rem;letter-spacing:.02em;text-decoration:none;margin-right:auto}
+header nav a{text-decoration:none;font-weight:700;opacity:.85}
+header nav a:hover,header nav a[aria-current]{opacity:1;color:var(--lime)}
+header nav{display:flex;gap:22px}
+@media (max-width:560px){header .tel{display:none}}
+.btn{display:inline-flex;align-items:center;background:var(--lime);color:var(--forest);font:inherit;font-weight:800;text-decoration:none;border:0;border-radius:12px;padding:15px 24px;transition:filter .15s}
+.btn:hover{filter:brightness(1.06)}
+.hero{padding-top:40px;padding-bottom:56px}
+@media (min-width:960px){.hero{padding-top:64px;padding-bottom:80px}}
+.crumb{font-size:.9rem;color:rgb(255 255 255 / .6);margin:0 0 20px}
+.crumb a{text-decoration:none}.crumb a:hover{color:var(--lime)}
+h1{font-weight:900;font-stretch:112%;font-size:clamp(2.2rem,5vw,4.2rem);line-height:.98;letter-spacing:-.02em;margin:0 0 20px;max-width:18em;overflow-wrap:break-word}
+.hero .lead{color:rgb(255 255 255 / .76);font-size:1.18rem;max-width:36em;margin:0}
+.meta{margin-top:24px;color:rgb(255 255 255 / .6);font-size:.92rem}
+.meta b{color:var(--lime);font-weight:800}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;padding:56px 0 80px}
+@media (min-width:1000px){.layout{grid-template-columns:minmax(0,42rem) minmax(0,1fr);gap:72px}}
+.prose h2{font-weight:900;font-stretch:108%;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.1;letter-spacing:-.01em;margin:48px 0 12px;scroll-margin-top:24px}
+.prose h2:first-child{margin-top:0}
+.prose p{margin:0 0 18px}
+.prose ul{margin:0 0 20px;padding-left:22px}
+.prose li{margin-bottom:8px}
+.prose li::marker{color:var(--forest)}
+.prose a{text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:3px}
+.prose strong{font-weight:800}
+.tip{background:#fff;border-left:5px solid var(--lime);border-radius:0 14px 14px 0;padding:18px 22px;margin:28px 0}
+.tip p{margin:0}
+.faq{margin-top:56px;border-top:2px solid var(--ink);padding-top:28px}
+.faq h2{margin-top:0}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--muted)}
+.side{display:flex;flex-direction:column;gap:20px}
+@media (min-width:1000px){.side{position:sticky;top:24px;align-self:start}}
+.mach{background:#fff;border-radius:20px;overflow:hidden;text-decoration:none}
+.mach .ph{aspect-ratio:4/3;display:grid;place-items:center;border-bottom:1px solid var(--line);padding:12px}
+.mach .ph img{width:100%;height:100%;object-fit:contain}
+.mach .in{padding:20px 22px 22px}
+.mach small{color:var(--muted);font-size:.88rem}
+.mach h3{margin:2px 0 4px;font-size:1.2rem;font-weight:900}
+.mach .pr{color:var(--muted);margin:10px 0 18px}
+.mach .pr b{font-weight:900;font-stretch:112%;font-size:2rem;color:var(--ink)}
+.mach .btn{width:100%;justify-content:center;background:var(--forest);color:#fff}
+.toc{border-top:1px solid var(--line);padding-top:16px;font-size:.95rem}
+.toc b{display:block;margin-bottom:8px}
+.toc ol{margin:0;padding-left:20px;color:var(--muted)}
+.toc li{margin-bottom:6px}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.more{background:var(--forest);color:#fff;padding:64px 0}
+.more h2{font-weight:900;font-stretch:112%;font-size:clamp(1.8rem,3.6vw,2.6rem);margin:0 0 24px;line-height:1}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+@media (min-width:760px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.list.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.post{display:flex;flex-direction:column;height:100%;background:#fff;color:var(--ink);border-radius:18px;padding:22px 24px;text-decoration:none;border:1px solid var(--line);transition:border-color .15s,transform .15s}
+.post:hover{border-color:var(--forest);transform:translateY(-2px)}
+.more .post{background:var(--forest2);color:#fff;border-color:rgb(255 255 255 / .12)}
+.more .post:hover{border-color:var(--lime)}
+.post small{font-weight:800;color:var(--forest);font-size:.85rem}
+.more .post small{color:var(--lime)}
+.post b{display:block;font-size:1.15rem;line-height:1.25;font-weight:900;margin:6px 0 8px}
+.post span{color:var(--muted);font-size:.95rem}
+.more .post span{color:rgb(255 255 255 / .7)}
+@media (prefers-reduced-motion:reduce){.post{transition:none}}
+.cat{padding:56px 0 8px}
+.cat h2{font-weight:900;font-stretch:112%;font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 6px;line-height:1}
+.cat p{color:var(--muted);margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips a{border:1px solid rgb(255 255 255 / .3);border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;font-size:.95rem}
+.chips a:hover{border-color:var(--lime);color:var(--lime)}
+.cta{background:var(--lime);border-radius:24px;padding:36px clamp(22px,4vw,48px);margin:64px 0 80px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta b{font-weight:900;font-stretch:112%;font-size:clamp(1.4rem,3vw,2rem);line-height:1.05;max-width:20em}
+.cta .btn{background:var(--forest);color:#fff}
+footer{background:var(--forest);color:rgb(255 255 255 / .66);padding:40px 0 56px;font-size:.92rem}
+footer p{margin:0 0 6px}
+
+.tarifs{width:100%;border-collapse:collapse;margin:8px 0 24px;background:#fff;border-radius:16px;overflow:hidden}
+.tarifs th,.tarifs td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.97rem}
+.tarifs th{font-weight:800;background:#fff}
+.tarifs td b{font-weight:900}
+.tarifs tr:last-child td{border-bottom:0}
+@media (max-width:560px){.tarifs th:nth-child(3),.tarifs td:nth-child(3){display:none}}
+.villes{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.villes a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;font-size:.95rem}
+.villes a:hover{border-color:var(--forest)}
+</style>
+<style>
+.g404{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;padding:48px 0 32px}
+.g404 .in{padding:14px 18px 16px}.g404 .pr{margin:4px 0 0}.g404 .pr b{font-size:1.5rem}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgb(255 255 255 / .4)}
+.liens{padding:0 0 72px}.liens h2{font-weight:900;font-stretch:108%;font-size:1.5rem;margin:0 0 12px}
+.liens ul{columns:2 16rem;padding-left:20px;margin:0}.liens li{margin-bottom:8px}
+footer{background:var(--forest);color:rgb(255 255 255 / .7);padding:32px 0;font-size:.92rem}footer a{color:#fff}
+</style>
+</head><body>
+<div class="top"><header><div class="wrap"><a class="logo" href="/">ARPENT</a><nav><a href="/#materiel">Matériel</a><a href="/conseils/">Conseils</a><a class="tel" href="tel:+594694292075">0694 29 20 75</a></nav></div></header>
+<div class="wrap hero"><p class="crumb">Erreur 404</p>
+<h1>Cette page a disparu dans les hautes herbes</h1>
+<p class="lead">L'adresse est peut-être mal tapée, ou la page a changé de place. Le matériel, lui, est toujours là : choisissez une machine ou demandez un devis.</p>
+<div class="acts"><a class="btn" href="/#materiel">Voir le matériel et les prix</a><a class="btn ghost" href="https://wa.me/594694292075?text=Bonjour%2C%20je%20souhaite%20un%20devis%20de%20location.">Demander sur WhatsApp</a></div></div></div>
+<main class="wrap"><div class="g404"><a class="mach" href="/#materiel"><div class="ph"><img src="/img/m-debroussailleuse-600.webp" alt="Débroussailleuse STIHL" width="600" height="450" loading="lazy"></div><div class="in"><h3>Débroussailleuse STIHL</h3><p class="pr"><b>35&nbsp;€</b> / jour</p></div></a><a class="mach" href="/#materiel"><div class="ph"><img src="/img/m-tronconneuse-600.webp" alt="Tronçonneuse STIHL" width="600" height="450" loading="lazy"></div><div class="in"><h3>Tronçonneuse STIHL</h3><p class="pr"><b>35&nbsp;€</b> / jour</p></div></a><a class="mach" href="/#materiel"><div class="ph"><img src="/img/m-taille-haie-600.webp" alt="Taille-haie STIHL" width="600" height="450" loading="lazy"></div><div class="in"><h3>Taille-haie STIHL</h3><p class="pr"><b>30&nbsp;€</b> / jour</p></div></a><a class="mach" href="/#materiel"><div class="ph"><img src="/img/m-souffleur-600.webp" alt="Souffleur à dos STIHL" width="600" height="450" loading="lazy"></div><div class="in"><h3>Souffleur à dos STIHL</h3><p class="pr"><b>25&nbsp;€</b> / jour</p></div></a><a class="mach" href="/#materiel"><div class="ph"><img src="/img/m-kubota-card-600.webp" alt="Tondeuse autoportée Kubota" width="600" height="450" loading="lazy"></div><div class="in"><h3>Tondeuse autoportée Kubota</h3><p class="pr"><b>110&nbsp;€</b> / jour</p></div></a></div>
+<section class="liens"><h2>Pages utiles</h2><ul>
+<li><a href="/location-materiel-cayenne.html">Location de matériel à Cayenne</a></li>
+<li><a href="/location-materiel-remire-montjoly.html">Location à Rémire-Montjoly</a></li>
+<li><a href="/location-materiel-matoury.html">Location à Matoury</a></li>
+<li><a href="/location-materiel-macouria.html">Location à Macouria</a></li>
+<li><a href="/conseils/prix-location-debroussailleuse-guyane.html">Prix de location d'une débroussailleuse</a></li>
+<li><a href="/conseils/">Tous les conseils</a></li>
+</ul></section></main>
+<footer><div class="wrap"><p>ARPENT, location de matériel d'espaces verts à Rémire-Montjoly. Entreprise individuelle, SIRET 892 653 247 00023.</p>
+<p><a href="tel:+594694292075">0694 29 20 75</a>, <a href="mailto:contact@arpentguyane.fr">contact@arpentguyane.fr</a>, <a href="/mentions-legales.html">mentions légales</a>, <a href="/cgl.html">conditions de location</a>, <a href="/conseils/">conseils</a>, <a href="https://www.facebook.com/profile.php?id=61597226713273" target="_blank" rel="noopener">Facebook</a>, <a href="https://www.instagram.com/arpentguyane/" target="_blank" rel="noopener">Instagram</a></p>
+<p>Site réalisé par <a href="https://ponticom.fr" target="_blank" rel="noopener">Ponticom</a>.</p></div></footer>
+</body></html>
