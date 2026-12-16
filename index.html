@@ -1,4 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vEsMOknKbIyY8GK8PQyAQnGBfJDGRAEurLrX8SV+7Xo=' 'sha256-KrwG9NBWJ7PyCzkDMdQd9QGbGLQLG6dYOvudVMN8Iyk=' https://js.hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.hcaptcha.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.web3forms.com https://*.hcaptcha.com; frame-src https://*.hcaptcha.com; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="facebook-domain-verification" content="vingh3c5pk9qsv269npzlduphtavtt" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Location débroussailleuse, tronçonneuse à Cayenne | ARPENT</title>
 <meta name="description" content="Location de débroussailleuse, tronçonneuse, taille-haie, souffleur et tondeuse Kubota à Cayenne, Matoury, Rémire-Montjoly. Dès 25 € par jour.">
@@ -247,7 +249,7 @@ footer p{margin:0 0 6px}
 <main>
 <section id="materiel"><div class="wrap">
   <div class="head"><div><h2>Le matériel</h2><p class="lead">Cinq machines professionnelles, entretenues par nos soins. Ajoutez-en autant que nécessaire, le devis garde votre sélection.</p></div>
-  <div class="arrows"><button type="button" aria-label="Machine précédente" onclick="document.getElementById('rail').scrollBy({left:-340,behavior:'smooth'})">←</button><button type="button" aria-label="Machine suivante" onclick="document.getElementById('rail').scrollBy({left:340,behavior:'smooth'})">→</button></div></div>
+  <div class="arrows"><button type="button" aria-label="Machine précédente" data-rail="-340">←</button><button type="button" aria-label="Machine suivante" data-rail="340">→</button></div></div>
   <ul class="rail" id="rail"><li class="card"><div class="ph"><img srcset="img/m-debroussailleuse-600.webp 600w, img/m-debroussailleuse.webp 1200w" sizes="(max-width: 640px) 92vw, 400px" src="img/m-debroussailleuse.webp" alt="Débroussailleuse STIHL" loading="lazy" width="400" height="300"></div>
 <div class="in"><h3>Débroussailleuse STIHL</h3><p class="sub">FS 461 C, la machine des terrains envahis</p>
 <ul class="tags"><li>Herbe haute</li><li>Razié</li><li>Talus</li></ul>
@@ -347,7 +349,7 @@ function pick(t){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',
 tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus();});});
 }</script>
 <div class="fab" id="fab"><span><b>Dès 25&nbsp;€ la journée</b>Réponse sur WhatsApp</span><button class="btn" type="button" data-open>Demander un devis</button></div>
-<script>(function(){var c=document.getElementById("hero-cta"),f=document.getElementById("fab");if(!("IntersectionObserver" in window))return f.classList.add("show");new IntersectionObserver(function(e){f.classList.toggle("show",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(c)})()</script>
+<script>document.querySelectorAll("[data-rail]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("rail").scrollBy({left:+b.dataset.rail,behavior:"smooth"})})});(function(){var c=document.getElementById("hero-cta"),f=document.getElementById("fab");if(!("IntersectionObserver" in window))return f.classList.add("show");new IntersectionObserver(function(e){f.classList.toggle("show",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(c)})()</script>
 <div class="dv" id="devis" role="dialog" aria-modal="true" aria-labelledby="dv-t" tabindex="-1" hidden>
   <div class="dv-top">
     <span class="dv-logo">ARPENT</span>
