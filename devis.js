@@ -3,12 +3,17 @@
   var WA = "594694292075";
   var M = [
     {id:"debro", nom:"Débroussailleuse STIHL FS 461 C", court:"Débroussailleuse", j:35, s:140, c:300, max:4, img:"img/m-debroussailleuse.webp"},
-    {id:"tronco", nom:"Tronçonneuse STIHL", court:"Tronçonneuse", j:35, s:140, c:300, max:4, img:"img/m-tronconneuse.webp"},
+    {id:"tronco", nom:"Tronçonneuse STIHL MS 212", court:"Tronçonneuse", j:30, s:120, c:250, max:4, img:"img/m-tronconneuse.webp"},
     {id:"haie", nom:"Taille-haie STIHL", court:"Taille-haie", j:30, s:120, c:250, max:2, img:"img/m-taille-haie.webp"},
     {id:"souf", nom:"Souffleur à dos STIHL", court:"Souffleur", j:25, s:100, c:200, max:2, img:"img/m-souffleur.webp"},
-    {id:"kubota", nom:"Tondeuse autoportée Kubota T1560", court:"Tondeuse autoportée", j:110, s:440, c:1000, max:1, img:"img/m-kubota-card.webp"}
+    {id:"perche", nom:"Taille-haie sur perche STIHL HL 94 C", court:"Taille-haie sur perche", j:40, s:160, c:400, max:1, img:"img/m-taille-haie-perche.webp"},
+    {id:"tondeuse", nom:"Tondeuse tractée STIHL RM 655 V", court:"Tondeuse tractée", j:40, s:160, c:400, max:1, img:"img/m-tondeuse-tractee.webp"},
+    {id:"pompe", nom:"Pompe à eau STIHL WP 900", court:"Pompe à eau", j:45, s:180, c:400, max:1, img:"img/m-pompe-eau.webp"},
+    {id:"tariere", nom:"Tarière STIHL BT 131 avec mèche", court:"Tarière", j:60, s:240, c:500, max:1, img:"img/m-tariere.webp"},
+    {id:"motobineuse", nom:"Motobineuse STIHL MH 710", court:"Motobineuse", j:65, s:260, c:600, max:1, rem:true, img:"img/m-motobineuse.webp"},
+    {id:"kubota", nom:"Tondeuse autoportée Kubota T1560", court:"Tondeuse autoportée", j:110, s:440, c:1000, max:1, rem:true, img:"img/m-kubota-card.webp"}
   ];
-  // Livraison aller-retour depuis Rémire-Montjoly : p = petit matériel, k = avec la tondeuse autoportée (remorque)
+  // Livraison aller-retour depuis Rémire-Montjoly : p = petit matériel, k = avec remorque (tondeuse autoportée ou motobineuse)
   var Z = [
     {id:"remire-montjoly", nom:"Rémire-Montjoly", p:10, k:30, t:"≈ 10 min"},
     {id:"cayenne", nom:"Cayenne", p:15, k:40, t:"≈ 15 min"},
@@ -16,6 +21,7 @@
     {id:"macouria", nom:"Macouria", p:35, k:80, t:"≈ 35 à 40 min"},
     {id:"montsinery", nom:"Montsinéry-Tonnégrande", p:45, k:100, t:"≈ 45 min"}
   ];
+  function remorque(){ return M.some(function(m){ return m.rem && q[m.id] > 0; }); }
   function zone(nom){ return Z.filter(function(z){ return z.nom === nom; })[0]; }
   var q = {}; M.forEach(function(m){ q[m.id] = 0; });
   var eur = function(n){ return n.toLocaleString("fr-FR") + " €"; };
@@ -37,7 +43,7 @@
   }
   function livraison(){
     if (val("retrait") !== "livraison") return null;
-    var c = val("commune"), z = zone(c), k = q.kubota > 0;
+    var c = val("commune"), z = zone(c), k = remorque();
     if (!c) return null;
     return {z: c, k: k, prix: z ? (k ? z.k : z.p) : null};
   }
@@ -76,8 +82,8 @@
     var plein = 0; lignes.forEach(function(l){ plein += q[l.m.id] * n * l.m.j; });
     $$("[data-eco]").forEach(function(el){ var e = n && plein > total ? plein - total : 0; el.hidden = !e; el.textContent = e ? "Tarif semaine appliqué : vous économisez " + eur(e) + "." : ""; });
     var lp = $("#dv-livr-prix");
-    if (lp){ var c = val("commune"), z = zone(c), k = q.kubota > 0;
-      lp.textContent = val("retrait") !== "livraison" ? "" : !c ? "Choisissez la commune ci-dessus pour voir le prix." : !z ? c + " : prix sur devis." : c + " : " + eur(k ? z.k : z.p) + " aller-retour" + (k ? ", remorque comprise pour la tondeuse." : "."); }
+    if (lp){ var c = val("commune"), z = zone(c), k = remorque();
+      lp.textContent = val("retrait") !== "livraison" ? "" : !c ? "Choisissez la commune ci-dessus pour voir le prix." : !z ? c + " : prix sur devis." : c + " : " + eur(k ? z.k : z.p) + " aller-retour" + (k ? ", remorque comprise." : "."); }
     var st = {m: nb > 0, d: n > 0, c: !!(val("commune") && val("creneau") && vals("travaux").length), n: !!(($("#dv-nom")||{}).value||"").trim()};
     $$("[data-st]").forEach(function(li){ li.classList.toggle("ok", st[li.dataset.st]); });
   }
@@ -246,8 +252,8 @@
         panel.innerHTML = z.p === null
           ? '<p class="lz-t">' + z.t + '</p><p class="lz-sd">Livraison sur devis selon la distance.</p><button class="btn" type="button" data-open>Demander un devis</button>'
           : '<p class="lz-t">Trajet depuis Rémire-Montjoly ' + z.t + ', aller-retour compris.</p>' +
-            '<div class="lz-px"><div><span>Petit matériel</span><b>' + eur(z.p) + '</b><small>Débroussailleuse, tronçonneuse, taille-haie, souffleur</small></div>' +
-            '<div><span>Avec la tondeuse autoportée</span><b>' + eur(z.k) + '</b><small>Livrée sur remorque, le reste du matériel voyage avec</small></div></div>' +
+            '<div class="lz-px"><div><span>Petit matériel</span><b>' + eur(z.p) + '</b><small>Débroussailleuse, tronçonneuse, taille-haie, souffleur, tondeuse tractée, pompe, tarière</small></div>' +
+            '<div><span>Avec remorque</span><b>' + eur(z.k) + '</b><small>Tondeuse autoportée ou motobineuse, le reste du matériel voyage avec</small></div></div>' +
             '<button class="btn" type="button" data-open data-zone="' + z.nom + '">Me faire livrer à ' + z.nom + '</button>';
       };
       tabs.forEach(function(t, i){
