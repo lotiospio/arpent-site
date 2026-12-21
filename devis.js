@@ -26,10 +26,11 @@
   // Le gyrobroyeur est une option du tracteur : une seule ligne « tracteur », la case choisit la formule facturée
   var gyro = false;
   function qty(id){ if (id === "tracteur") return gyro ? 0 : q.tracteur; if (id === "tracteurgyro") return gyro ? q.tracteur : 0; return q[id]; }
-  // 0 = petit matériel, 1 = remorque, 2 = grande remorque (tracteur)
-  function remorque(){ var r = 0; M.forEach(function(m){ if (m.rem && qty(m.id) > 0) r = Math.max(r, m.rem === 2 ? 2 : 1); }); return r; }
-  function tarifLiv(z, k){ return k === 2 ? z.g : k ? z.k : z.p; }
-  function nomRem(k){ return k === 2 ? "avec grande remorque (tracteur)" : k ? "avec remorque" : ""; }
+  // Remorques nécessaires : 1 = remorque (tondeuse autoportée, motobineuse), 2 = grande remorque (tracteur), 3 = les deux.
+  // Tracteur et tondeuse autoportée ensemble = deux voyages, les deux tarifs s'additionnent ; le petit matériel voyage avec, sans supplément.
+  function remorque(){ var r = 0; M.forEach(function(m){ if (m.rem && qty(m.id) > 0) r |= (m.rem === 2 ? 2 : 1); }); return r; }
+  function tarifLiv(z, k){ return k ? ((k & 2) ? z.g : 0) + ((k & 1) ? z.k : 0) : z.p; }
+  function nomRem(k){ return k === 3 ? "avec deux remorques (tracteur et remorque)" : k === 2 ? "avec grande remorque (tracteur)" : k ? "avec remorque" : ""; }
   function zone(nom){ return Z.filter(function(z){ return z.nom === nom; })[0]; }
   var q = {}; M.forEach(function(m){ q[m.id] = 0; });
   var eur = function(n){ return n.toLocaleString("fr-FR") + " €"; };
@@ -94,7 +95,7 @@
     $$("[data-eco]").forEach(function(el){ var e = n && plein > total ? plein - total : 0; el.hidden = !e; el.textContent = e ? "Tarif semaine appliqué : vous économisez " + eur(e) + "." : ""; });
     var lp = $("#dv-livr-prix");
     if (lp){ var c = val("commune"), z = zone(c), k = remorque();
-      lp.textContent = val("retrait") !== "livraison" ? "" : !c ? "Choisissez la commune ci-dessus pour voir le prix." : !z ? c + " : prix sur devis." : c + " : " + eur(tarifLiv(z, k)) + " aller-retour" + (k === 2 ? ", grande remorque du tracteur comprise." : k ? ", remorque comprise." : "."); }
+      lp.textContent = val("retrait") !== "livraison" ? "" : !c ? "Choisissez la commune ci-dessus pour voir le prix." : !z ? c + " : prix sur devis." : c + " : " + eur(tarifLiv(z, k)) + " aller-retour" + (k === 3 ? ", deux remorques : " + eur(z.g) + " pour le tracteur + " + eur(z.k) + " pour la remorque." : k === 2 ? ", grande remorque du tracteur comprise." : k ? ", remorque comprise." : "."); }
     var st = {m: nb > 0, d: n > 0, c: !!(val("commune") && val("creneau") && vals("travaux").length), n: !!(($("#dv-nom")||{}).value||"").trim()};
     $$("[data-st]").forEach(function(li){ li.classList.toggle("ok", st[li.dataset.st]); });
   }
