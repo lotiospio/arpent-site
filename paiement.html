@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://js.hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.hcaptcha.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.web3forms.com https://*.hcaptcha.com; frame-src https://*.hcaptcha.com; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paiement | ARPENT</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M9 24 16 8l7 16M12 18h8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,800;6..12,900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#000000;--muted:#5f5f5f;--line:#e6e6e6;--laterite:#17703a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Nunito Sans",system-ui,sans-serif}
+.wrap{max-width:44rem;margin:0 auto;padding:0 16px 64px}
+header{border-bottom:1px solid var(--line);margin-bottom:40px}
+header .wrap{padding-top:20px;padding-bottom:20px}
+.logo{font-weight:900;letter-spacing:.18em;font-size:1.15rem;text-decoration:none;color:inherit}
+h1{font-weight:900;font-size:2rem;line-height:1.1;margin:0 0 24px}
+p{margin:0 0 12px;color:var(--muted)}
+a{color:var(--laterite)}
+.etat{display:none}.etat.on{display:block}
+#ticket{display:none;margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:8px;font:400 .85rem/1.4 ui-monospace,monospace;color:var(--ink);white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="./">ARPENT</a></div></header>
+<main class="wrap">
+<div class="etat" id="success"><h1>Paiement reçu, merci !</h1><p>Votre paiement par carte a bien été accepté. Vous recevrez votre facture par WhatsApp ou par e-mail.</p></div>
+<div class="etat" id="refused"><h1>Paiement refusé</h1><p>Votre banque a refusé le paiement. Vous pouvez réessayer avec le même lien ou avec une autre carte, ou nous contacter.</p></div>
+<div class="etat" id="error"><h1>Le paiement n'a pas abouti</h1><p>Une erreur technique a interrompu le paiement. Aucun montant n'a été débité. Réessayez avec le même lien ou contactez-nous.</p></div>
+<div class="etat" id="cancel"><h1>Paiement annulé</h1><p>Vous avez quitté la page de paiement, rien n'a été débité. Vous pouvez reprendre avec le même lien quand vous voulez.</p></div>
+<div class="etat on" id="defaut"><h1>Paiement</h1><p>Pour toute question sur un paiement, contactez-nous.</p></div>
+<p>WhatsApp : <a href="https://wa.me/594694292075">0694 29 20 75</a> · <a href="mailto:contact@arpentguyane.fr">contact@arpentguyane.fr</a></p>
+<p><a href="./">Retour au site</a></p>
+<div id="ticket"></div>
+</main>
+<script src="paiement.js"></script>
+</body>
+</html>
