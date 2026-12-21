@@ -11,8 +11,8 @@
     {id:"pompe", nom:"Pompe à eau STIHL WP 900", court:"Pompe à eau", j:45, s:180, c:400, max:1, img:"img/m-pompe-eau.webp"},
     {id:"tariere", nom:"Tarière STIHL BT 131 avec mèche", court:"Tarière", j:60, s:240, c:500, max:1, img:"img/m-tariere.webp"},
     {id:"motobineuse", nom:"Motobineuse STIHL MH 710", court:"Motobineuse", j:65, s:260, c:600, max:1, rem:true, img:"img/m-motobineuse.webp"},
-    {id:"tracteur", nom:"Micro-tracteur Kubota B1750 seul", court:"Micro-tracteur", j:120, s:480, c:1500, max:1, rem:true, img:"img/m-tracteur.webp"},
-    {id:"tracteurgyro", nom:"Micro-tracteur Kubota B1750 avec gyrobroyeur", court:"Tracteur et gyrobroyeur", j:160, s:640, c:1500, max:1, rem:true, img:"img/m-tracteur.webp"},
+    {id:"tracteur", nom:"Micro-tracteur Kubota B1750 seul", court:"Micro-tracteur", j:149, s:749, c:2000, max:1, rem:true, img:"img/m-tracteur.webp"},
+    {id:"tracteurgyro", nom:"Micro-tracteur Kubota B1750 avec gyrobroyeur", court:"Tracteur et gyrobroyeur", j:199, s:999, c:2000, max:1, rem:true, img:"img/m-tracteur.webp"},
     {id:"kubota", nom:"Tondeuse autoportée Kubota T1560", court:"Tondeuse autoportée", j:110, s:440, c:1000, max:1, rem:true, img:"img/m-kubota-card.webp"}
   ];
   // Livraison aller-retour depuis Rémire-Montjoly : p = petit matériel, k = avec remorque (tondeuse autoportée ou motobineuse)
