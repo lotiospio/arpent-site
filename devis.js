@@ -17,11 +17,12 @@
   ];
   // Livraison aller-retour depuis Rémire-Montjoly : p = petit matériel, k = avec remorque (tondeuse autoportée ou motobineuse), g = grande remorque (micro-tracteur)
   var Z = [
-    {id:"remire-montjoly", nom:"Rémire-Montjoly", p:10, k:30, g:50, t:"≈ 10 min"},
-    {id:"cayenne", nom:"Cayenne", p:15, k:40, g:60, t:"≈ 15 min"},
-    {id:"matoury", nom:"Matoury", p:20, k:50, g:75, t:"≈ 20 min"},
-    {id:"macouria", nom:"Macouria", p:35, k:80, g:120, t:"≈ 35 à 40 min"},
-    {id:"montsinery", nom:"Montsinéry-Tonnégrande", p:45, k:100, g:150, t:"≈ 45 min"}
+    {id:"remire-montjoly", nom:"Rémire-Montjoly", p:10, k:150, g:150, t:"≈ 10 min"},
+    {id:"cayenne", nom:"Cayenne", p:15, k:150, g:150, t:"≈ 15 min"},
+    {id:"matoury", nom:"Matoury", p:20, k:150, g:150, t:"≈ 20 min"},
+    {id:"macouria", nom:"Macouria", p:35, k:200, g:200, t:"≈ 35 à 40 min"},
+    {id:"montsinery", nom:"Montsinéry-Tonnégrande", p:45, k:250, g:250, t:"≈ 45 min"},
+    {id:"roura", nom:"Roura", p:null, k:200, g:200, t:"≈ 30 min"}
   ];
   // Le gyrobroyeur est une option du tracteur : une seule ligne « tracteur », la case choisit la formule facturée
   var gyro = false;
@@ -29,7 +30,7 @@
   // Remorques nécessaires : 1 = remorque (tondeuse autoportée, motobineuse), 2 = grande remorque (tracteur), 3 = les deux.
   // Tracteur et tondeuse autoportée ensemble = deux voyages, les deux tarifs s'additionnent ; le petit matériel voyage avec, sans supplément.
   function remorque(){ var r = 0; M.forEach(function(m){ if (m.rem && qty(m.id) > 0) r |= (m.rem === 2 ? 2 : 1); }); return r; }
-  function tarifLiv(z, k){ return k ? ((k & 2) ? z.g : 0) + ((k & 1) ? z.k : 0) : z.p; }
+  function tarifLiv(z, k){ return k ? ((k & 2) ? z.g : 0) + ((k & 1) ? z.k : 0) : (z.p === null ? null : z.p); }
   function nomRem(k){ return k === 3 ? "avec deux remorques (tracteur et remorque)" : k === 2 ? "avec grande remorque (tracteur)" : k ? "avec remorque" : ""; }
   function zone(nom){ return Z.filter(function(z){ return z.nom === nom; })[0]; }
   var q = {}; M.forEach(function(m){ q[m.id] = 0; });
@@ -95,7 +96,7 @@
     $$("[data-eco]").forEach(function(el){ var e = n && plein > total ? plein - total : 0; el.hidden = !e; el.textContent = e ? "Tarif semaine appliqué : vous économisez " + eur(e) + "." : ""; });
     var lp = $("#dv-livr-prix");
     if (lp){ var c = val("commune"), z = zone(c), k = remorque();
-      lp.textContent = val("retrait") !== "livraison" ? "" : !c ? "Choisissez la commune ci-dessus pour voir le prix." : !z ? c + " : prix sur devis." : c + " : " + eur(tarifLiv(z, k)) + " aller-retour" + (k === 3 ? ", deux remorques : " + eur(z.g) + " pour le tracteur + " + eur(z.k) + " pour la remorque." : k === 2 ? ", grande remorque du tracteur comprise." : k ? ", remorque comprise." : "."); }
+      lp.textContent = val("retrait") !== "livraison" ? "" : !c ? "Choisissez la commune ci-dessus pour voir le prix." : !z || tarifLiv(z, k) === null ? c + " : prix sur devis." : c + " : " + eur(tarifLiv(z, k)) + " aller-retour" + (k === 3 ? ", deux remorques : " + eur(z.g) + " pour le tracteur + " + eur(z.k) + " pour la remorque." : k === 2 ? ", grande remorque du tracteur comprise." : k ? ", remorque comprise." : "."); }
     var st = {m: nb > 0, d: n > 0, c: !!(val("commune") && val("creneau") && vals("travaux").length), n: !!(($("#dv-nom")||{}).value||"").trim()};
     $$("[data-st]").forEach(function(li){ li.classList.toggle("ok", st[li.dataset.st]); });
   }
@@ -255,7 +256,7 @@
     // Onglet « Livraison » de l'accueil : prix en direct selon la zone
     var lc = document.getElementById("liv-calc");
     if (lc){
-      var all = Z.concat([{id:"autre", nom:"Autre commune", p:null, k:null, t:"Kourou, Roura, Saint-Georges…"}]);
+      var all = Z.concat([{id:"autre", nom:"Autre commune", p:null, k:null, t:"Kourou, Cacao, Saint-Georges…"}]);
       lc.innerHTML = '<div class="lz-tabs" role="tablist" aria-label="Zone de livraison">' + all.map(function(z, i){
         return '<button type="button" role="tab" id="lz-' + z.id + '" aria-controls="lz-panel" aria-selected="' + (i === 1) + '" tabindex="' + (i === 1 ? 0 : -1) + '" data-z="' + i + '">' + z.nom + '</button>'; }).join("") +
         '</div><div class="lz-panel" id="lz-panel" role="tabpanel" aria-live="polite"></div>';
@@ -265,10 +266,10 @@
         tabs.forEach(function(t, j){ t.setAttribute("aria-selected", String(j === i)); t.tabIndex = j === i ? 0 : -1; });
         panel.setAttribute("aria-labelledby", "lz-" + z.id);
         $$(".carte .pin").forEach(function(pin){ pin.classList.toggle("on", pin.dataset.zone === z.id); });
-        panel.innerHTML = z.p === null
+        panel.innerHTML = z.k === null
           ? '<p class="lz-t">' + z.t + '</p><p class="lz-sd">Livraison sur devis selon la distance.</p><button class="btn" type="button" data-open>Demander un devis</button>'
           : '<p class="lz-t">Trajet depuis Rémire-Montjoly ' + z.t + ', aller-retour compris.</p>' +
-            '<div class="lz-px"><div><span>Petit matériel</span><b>' + eur(z.p) + '</b><small>Débroussailleuse, tronçonneuse, taille-haie, souffleur, tondeuse tractée, pompe, tarière</small></div>' +
+            '<div class="lz-px"><div><span>Petit matériel</span><b>' + (z.p === null ? "sur devis" : eur(z.p)) + '</b><small>Débroussailleuse, tronçonneuse, taille-haie, souffleur, tondeuse tractée, pompe, tarière</small></div>' +
             '<div><span>Avec remorque</span><b>' + eur(z.k) + '</b><small>Tondeuse autoportée ou motobineuse, le reste du matériel voyage avec</small></div>' +
             '<div><span>Micro-tracteur</span><b>' + eur(z.g) + '</b><small>Grande remorque, avec ou sans gyrobroyeur, le reste du matériel voyage avec</small></div></div>' +
             '<button class="btn" type="button" data-open data-zone="' + z.nom + '">Me faire livrer à ' + z.nom + '</button>';
