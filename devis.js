@@ -10,12 +10,12 @@
     {id:"tondeuse", nom:"Tondeuse tractée STIHL RM 655 V", court:"Tondeuse tractée", j:40, s:160, c:400, max:1, img:"img/m-tondeuse-tractee.webp"},
     {id:"pompe", nom:"Pompe à eau STIHL WP 900", court:"Pompe à eau", j:45, s:180, c:400, max:1, img:"img/m-pompe-eau.webp"},
     {id:"tariere", nom:"Tarière STIHL BT 131 avec mèche", court:"Tarière", j:60, s:240, c:500, max:1, img:"img/m-tariere.webp"},
-    {id:"motobineuse", nom:"Motobineuse STIHL MH 710", court:"Motobineuse", j:65, s:260, c:600, max:1, rem:true, img:"img/m-motobineuse.webp"},
+    {id:"motobineuse", nom:"Motobineuse STIHL MH 710", court:"Motobineuse", j:65, s:260, c:600, max:1, img:"img/m-motobineuse.webp"},
     {id:"tracteur", nom:"Micro-tracteur Kubota B1750 seul", court:"Micro-tracteur", j:149, s:749, c:2000, max:1, rem:2, img:"img/m-tracteur.webp"},
     {id:"tracteurgyro", nom:"Micro-tracteur Kubota B1750 avec gyrobroyeur", court:"Tracteur et gyrobroyeur", j:199, s:999, c:2000, max:1, rem:2, img:"img/m-tracteur.webp"},
     {id:"kubota", nom:"Tondeuse autoportée Kubota T1560", court:"Tondeuse autoportée", j:110, s:440, c:1000, max:1, rem:true, img:"img/m-kubota-card.webp"}
   ];
-  // Livraison aller-retour depuis Rémire-Montjoly : p = petit matériel, k = avec remorque (tondeuse autoportée ou motobineuse), g = grande remorque (micro-tracteur)
+  // Livraison aller-retour depuis Rémire-Montjoly : p = petit matériel, k = remorque (tondeuse autoportée), g = remorque du micro-tracteur ; prix fixe par commune
   var Z = [
     {id:"remire-montjoly", nom:"Rémire-Montjoly", p:10, k:150, g:150, t:"≈ 10 min"},
     {id:"cayenne", nom:"Cayenne", p:15, k:150, g:150, t:"≈ 15 min"},
@@ -27,7 +27,7 @@
   // Le gyrobroyeur est une option du tracteur : une seule ligne « tracteur », la case choisit la formule facturée
   var gyro = false;
   function qty(id){ if (id === "tracteur") return gyro ? 0 : q.tracteur; if (id === "tracteurgyro") return gyro ? q.tracteur : 0; return q[id]; }
-  // Remorques nécessaires : 1 = remorque (tondeuse autoportée, motobineuse), 2 = grande remorque (tracteur), 3 = les deux.
+  // Remorques nécessaires : 1 = remorque (tondeuse autoportée), 2 = remorque du tracteur, 3 = les deux.
   // Tracteur et tondeuse autoportée ensemble = deux voyages, les deux tarifs s'additionnent ; le petit matériel voyage avec, sans supplément.
   function remorque(){ var r = 0; M.forEach(function(m){ if (m.rem && qty(m.id) > 0) r |= (m.rem === 2 ? 2 : 1); }); return r; }
   function tarifLiv(z, k){ return k ? ((k & 2) ? z.g : 0) + ((k & 1) ? z.k : 0) : (z.p === null ? null : z.p); }
@@ -269,9 +269,9 @@
         panel.innerHTML = z.k === null
           ? '<p class="lz-t">' + z.t + '</p><p class="lz-sd">Livraison sur devis selon la distance.</p><button class="btn" type="button" data-open>Demander un devis</button>'
           : '<p class="lz-t">Trajet depuis Rémire-Montjoly ' + z.t + ', aller-retour compris.</p>' +
-            '<div class="lz-px"><div><span>Petit matériel</span><b>' + (z.p === null ? "sur devis" : eur(z.p)) + '</b><small>Débroussailleuse, tronçonneuse, taille-haie, souffleur, tondeuse tractée, pompe, tarière</small></div>' +
-            '<div><span>Avec remorque</span><b>' + eur(z.k) + '</b><small>Tondeuse autoportée ou motobineuse, le reste du matériel voyage avec</small></div>' +
-            '<div><span>Micro-tracteur</span><b>' + eur(z.g) + '</b><small>Grande remorque, avec ou sans gyrobroyeur, le reste du matériel voyage avec</small></div></div>' +
+            '<div class="lz-px"><div><span>Petit matériel</span><b>' + (z.p === null ? "sur devis" : eur(z.p)) + '</b><small>Débroussailleuse, tronçonneuse, taille-haie, souffleur, tondeuse tractée, motobineuse, pompe, tarière</small></div>' +
+            '<div><span>Avec remorque</span><b>' + eur(z.k) + '</b><small>Tondeuse autoportée, le reste du matériel voyage avec</small></div>' +
+            '<div><span>Micro-tracteur</span><b>' + eur(z.g) + '</b><small>Sur remorque, avec ou sans gyrobroyeur, le reste du matériel voyage avec</small></div></div>' +
             '<button class="btn" type="button" data-open data-zone="' + z.nom + '">Me faire livrer à ' + z.nom + '</button>';
       };
       tabs.forEach(function(t, i){
