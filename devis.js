@@ -23,7 +23,10 @@
     {id:"macouria", nom:"Macouria", p:35, k:80, t:"≈ 35 à 40 min"},
     {id:"montsinery", nom:"Montsinéry-Tonnégrande", p:45, k:100, t:"≈ 45 min"}
   ];
-  function remorque(){ return M.some(function(m){ return m.rem && q[m.id] > 0; }); }
+  // Le gyrobroyeur est une option du tracteur : une seule ligne « tracteur », la case choisit la formule facturée
+  var gyro = false;
+  function qty(id){ if (id === "tracteur") return gyro ? 0 : q.tracteur; if (id === "tracteurgyro") return gyro ? q.tracteur : 0; return q[id]; }
+  function remorque(){ return M.some(function(m){ return m.rem && qty(m.id) > 0; }); }
   function zone(nom){ return Z.filter(function(z){ return z.nom === nom; })[0]; }
   var q = {}; M.forEach(function(m){ q[m.id] = 0; });
   var eur = function(n){ return n.toLocaleString("fr-FR") + " €"; };
@@ -59,12 +62,15 @@
       $$('[data-row="'+m.id+'"]').forEach(function(el){ el.classList.toggle("on", q[m.id] > 0); });
       $$('[data-dec="'+m.id+'"]').forEach(function(b){ b.disabled = q[m.id] === 0; });
       $$('[data-inc="'+m.id+'"]').forEach(function(b){ b.disabled = q[m.id] >= m.max; });
-      if (q[m.id]) {
-        nb += q[m.id]; caution += q[m.id]*m.c;
-        var p = n ? q[m.id]*prix(m, n) : 0; total += p;
+      var k = qty(m.id);
+      if (k) {
+        nb += k; caution += k*m.c;
+        var p = n ? k*prix(m, n) : 0; total += p;
         lignes.push({m:m, p:p});
       }
     });
+    $$(".dv-gyro").forEach(function(o){ o.hidden = !q.tracteur; });
+    var cg = $("#dv-gyro"); if (cg) cg.checked = gyro;
     $$("[data-nb]").forEach(function(el){ el.textContent = nb ? nb + (nb > 1 ? " machines" : " machine") : "Aucune machine"; });
     $$("[data-total]").forEach(function(el){ el.textContent = n && nb ? eur(total) : "—"; });
     $$("[data-duree]").forEach(function(el){ el.textContent = n > 0 ? n + (n > 1 ? " jours" : " jour") : "Choisissez les dates"; });
@@ -73,7 +79,7 @@
     $$("[data-bar]").forEach(function(el){ el.classList.toggle("show", nb > 0); });
     var r = $("#dv-recap");
     if (r) r.innerHTML = lignes.map(function(l){
-      return "<li><img src=\"" + l.m.img + "\" alt=\"\" width=\"48\" height=\"36\"><span><b>" + q[l.m.id] + " × " + l.m.court + "</b>" + (n ? "<small>" + detail(l.m, n) + "</small>" : "") + "</span><b class=\"px\">" + (n ? eur(l.p) : "") + "</b></li>";
+      return "<li><img src=\"" + l.m.img + "\" alt=\"\" width=\"48\" height=\"36\"><span><b>" + qty(l.m.id) + " × " + l.m.court + "</b>" + (n ? "<small>" + detail(l.m, n) + "</small>" : "") + "</span><b class=\"px\">" + (n ? eur(l.p) : "") + "</b></li>";
     }).join("") || "<li class=\"vide\">Ajoutez au moins une machine.</li>";
     var liv = livraison();
     if (liv && r && nb){
@@ -81,7 +87,7 @@
       if (n && liv.prix) total += liv.prix;
       $$("[data-total]").forEach(function(el){ el.textContent = n && nb ? eur(total) : "—"; });
     }
-    var plein = 0; lignes.forEach(function(l){ plein += q[l.m.id] * n * l.m.j; });
+    var plein = 0; lignes.forEach(function(l){ plein += qty(l.m.id) * n * l.m.j; });
     $$("[data-eco]").forEach(function(el){ var e = n && plein > total ? plein - total : 0; el.hidden = !e; el.textContent = e ? "Tarif semaine appliqué : vous économisez " + eur(e) + "." : ""; });
     var lp = $("#dv-livr-prix");
     if (lp){ var c = val("commune"), z = zone(c), k = remorque();
@@ -101,7 +107,9 @@
     }
     if (b.dataset.inc){ var m = M.filter(function(x){return x.id===b.dataset.inc;})[0]; q[m.id] = Math.min(m.max, q[m.id]+1); render(); }
     else if (b.dataset.dec){ q[b.dataset.dec] = Math.max(0, q[b.dataset.dec]-1); render(); }
-    else if (b.hasAttribute("data-open")){ e.preventDefault(); if (b.dataset.open && q[b.dataset.open] === 0) q[b.dataset.open] = 1;
+    else if (b.hasAttribute("data-open")){ e.preventDefault(); var oid = b.dataset.open;
+      if (oid === "tracteurgyro"){ gyro = true; oid = "tracteur"; } else if (oid === "tracteur") gyro = false;
+      if (oid && q[oid] === 0) q[oid] = 1;
       if (b.dataset.zone){ var cz = document.querySelector('input[name="commune"][value="' + b.dataset.zone + '"]'); if (cz) cz.checked = true; var lz = document.querySelector('input[name="retrait"][value="livraison"]'); if (lz) lz.checked = true; }
       open(); }
     else if (b.hasAttribute("data-close")){ close(); }
@@ -135,6 +143,8 @@
     }
   });
 
+  document.addEventListener("change", function(e){ if (e.target.id === "dv-gyro"){ gyro = e.target.checked; render(); } }, true);
+
   document.addEventListener("DOMContentLoaded", function(){
     var du = $("#dv-du"), au = $("#dv-au");
     var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
@@ -153,7 +163,7 @@
     function jourFr(v){ var d = new Date(v + "T12:00:00"); return d.toLocaleDateString("fr-FR", {weekday:"long", day:"numeric", month:"long", year:"numeric"}); }
     function demande(){
       var err = $("#dv-err"), nom = $("#dv-nom").value.trim();
-      var sel = M.filter(function(m){ return q[m.id]; });
+      var sel = M.filter(function(m){ return qty(m.id); });
       $$(".dv-bad").forEach(function(x){ x.classList.remove("dv-bad"); });
       function manque(msg, el, foc){ err.textContent = msg; if (el){ el.classList.add("dv-bad"); el.scrollIntoView({block:"center", behavior:"smooth"}); } if (foc) setTimeout(function(){ foc.focus({preventScroll:true}); }, 300); return null; }
       if (!sel.length) return manque("Ajoutez au moins une machine.", $(".dv-list"));
@@ -165,8 +175,8 @@
       err.textContent = "";
       var n = jours(), total = 0, caution = 0;
       var lignes = sel.map(function(m){
-        var p = q[m.id] * prix(m, n); total += p; caution += q[m.id] * m.c;
-        return "- " + q[m.id] + " × " + m.nom + " : " + eur(p);
+        var p = qty(m.id) * prix(m, n); total += p; caution += qty(m.id) * m.c;
+        return "- " + qty(m.id) + " × " + m.nom + " : " + eur(p);
       });
       var tel = $("#dv-tel").value.trim(), mail = $("#dv-mail").value.trim();
       var commune = val("commune"), ret = val("retrait"), cr = val("creneau"), tr = vals("travaux"), msg = ($("#dv-msg").value || "").trim();

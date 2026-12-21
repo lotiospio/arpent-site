@@ -139,3 +139,12 @@ html.lock,html.lock body{overflow:hidden}
 .dv-livp:empty{display:none}
 .dv .dv-bad{outline:2px solid var(--dv-err,#e5484d);outline-offset:4px;border-radius:12px}
 .dv input.dv-bad{outline-offset:0;border-color:var(--dv-err,#e5484d)}
+/* Option gyrobroyeur sous le tracteur */
+.dv-gyro{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;border:1px dashed var(--dv-accent);border-radius:12px;cursor:pointer;animation:dvopt .25s ease-out}
+.dv-gyro[hidden]{display:none!important}
+.dv .dv-gyro input{display:block;appearance:auto;-webkit-appearance:checkbox;width:22px;height:22px;min-height:0;padding:0;border:0;flex:none;margin:0;accent-color:var(--dv-accent)}
+.dv-gyro b{font-size:.95rem}
+.dv-gyro small{display:block}
+.dv-gyro:has(input:checked){background:color-mix(in srgb,var(--dv-accent) 14%,transparent);border-style:solid}
+@keyframes dvopt{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.dv-gyro{animation:none}}
