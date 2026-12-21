@@ -11,6 +11,8 @@
     {id:"pompe", nom:"Pompe à eau STIHL WP 900", court:"Pompe à eau", j:45, s:180, c:400, max:1, img:"img/m-pompe-eau.webp"},
     {id:"tariere", nom:"Tarière STIHL BT 131 avec mèche", court:"Tarière", j:60, s:240, c:500, max:1, img:"img/m-tariere.webp"},
     {id:"motobineuse", nom:"Motobineuse STIHL MH 710", court:"Motobineuse", j:65, s:260, c:600, max:1, rem:true, img:"img/m-motobineuse.webp"},
+    {id:"tracteur", nom:"Micro-tracteur Kubota B1750 seul", court:"Micro-tracteur", j:120, s:480, c:1500, max:1, rem:true, img:"img/m-tracteur.webp"},
+    {id:"tracteurgyro", nom:"Micro-tracteur Kubota B1750 avec gyrobroyeur", court:"Tracteur et gyrobroyeur", j:160, s:640, c:1500, max:1, rem:true, img:"img/m-tracteur.webp"},
     {id:"kubota", nom:"Tondeuse autoportée Kubota T1560", court:"Tondeuse autoportée", j:110, s:440, c:1000, max:1, rem:true, img:"img/m-kubota-card.webp"}
   ];
   // Livraison aller-retour depuis Rémire-Montjoly : p = petit matériel, k = avec remorque (tondeuse autoportée ou motobineuse)
@@ -253,7 +255,7 @@
           ? '<p class="lz-t">' + z.t + '</p><p class="lz-sd">Livraison sur devis selon la distance.</p><button class="btn" type="button" data-open>Demander un devis</button>'
           : '<p class="lz-t">Trajet depuis Rémire-Montjoly ' + z.t + ', aller-retour compris.</p>' +
             '<div class="lz-px"><div><span>Petit matériel</span><b>' + eur(z.p) + '</b><small>Débroussailleuse, tronçonneuse, taille-haie, souffleur, tondeuse tractée, pompe, tarière</small></div>' +
-            '<div><span>Avec remorque</span><b>' + eur(z.k) + '</b><small>Tondeuse autoportée ou motobineuse, le reste du matériel voyage avec</small></div></div>' +
+            '<div><span>Avec remorque</span><b>' + eur(z.k) + '</b><small>Tracteur, tondeuse autoportée ou motobineuse, le reste du matériel voyage avec</small></div></div>' +
             '<button class="btn" type="button" data-open data-zone="' + z.nom + '">Me faire livrer à ' + z.nom + '</button>';
       };
       tabs.forEach(function(t, i){

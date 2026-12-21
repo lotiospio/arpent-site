@@ -296,6 +296,8 @@ var CATALOGUE = [
   {id:"pompe", nom:"Location pompe à eau STIHL WP 900", court:"Pompe à eau", j:45, s:180, c:400},
   {id:"tariere", nom:"Location tarière STIHL BT 131 avec mèche", court:"Tarière", j:60, s:240, c:500},
   {id:"motobineuse", nom:"Location motobineuse STIHL MH 710", court:"Motobineuse", j:65, s:260, c:600},
+  {id:"tracteurgyro", nom:"Location micro-tracteur Kubota B1750 avec gyrobroyeur", court:"Tracteur et gyrobroyeur", j:160, s:640, c:1500},
+  {id:"tracteur", nom:"Location micro-tracteur Kubota B1750 seul", court:"Micro-tracteur", j:120, s:480, c:1500},
   {id:"kubota", nom:"Location tondeuse autoportée Kubota T1560", court:"Tondeuse autoportée", j:110, s:440, c:1000}
 ];
 var DEF = {nom:"Benjamin LEBLANC (EI)", com:"ARPENT", adr:"", siret:"892 653 247 00023", rcs:"RCS Cayenne 892 653 247", tva:"TVA non applicable, art. 294 du CGI", tel:"0694 29 20 75", mail:"contact@arpentguyane.fr", iban:"", val:"30"};
@@ -420,7 +422,7 @@ $("#b-parse").addEventListener("click", function(){
   t.split(/\n/).forEach(function(row){
     var m = row.match(/^\s*-\s*(\d+)\s*[×x]\s*(.+?)(?:\s*:\s*[\d\s ,.]+€)?\s*$/i);
     if (!m) return;
-    var lab = m[2].toLowerCase(), cat = CATALOGUE.filter(function(c){ return lab.indexOf(c.court.toLowerCase()) >= 0 || (c.id==="kubota" && /kubota|tondeuse/.test(lab)); })[0];
+    var lab = m[2].toLowerCase(), cat = CATALOGUE.filter(function(c){ return lab.indexOf(c.court.toLowerCase()) >= 0 || (c.id==="kubota" && /autoport|t1560/.test(lab)); }).sort(function(x, y){ return y.court.length - x.court.length; })[0];
     if (cat){ lines.push({m:cat.id, des:"", q:+m[1], pu:0}); found++; }
   });
   var dm = t.match(/Du\s+(.+?)\s+au\s+(.+?)(?:\s*\(|\n|$)/i);
