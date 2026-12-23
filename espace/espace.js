@@ -72,7 +72,7 @@
         <li><b>3</b>Caution sans débit, paiement sécurisé : <span style="color:var(--lime)">2,5 % de remise en ligne</span></li></ul></div>
       <div class="cnx-form"><div class="carte" id="cnx">
         <h2>Connexion ou création de compte</h2>
-        <p class="muted">Pas de mot de passe : nous vous envoyons un code à 6 chiffres par e-mail.</p>
+        <p class="muted">Pas de mot de passe : nous vous envoyons un code à 6 chiffres par e-mail. <b>Pensez à regarder dans vos spams (courriers indésirables)</b> : il arrive parfois là.</p>
         <form id="f-mail" novalidate>
           <div class="erreur" id="err"></div>
           <label class="champ"><span>Votre adresse e-mail</span><input type="email" name="mail" autocomplete="email" inputmode="email" required placeholder="vous@exemple.fr"></label>
@@ -95,7 +95,7 @@
   }
   function etapeCode(mail, suite) {
     $("#cnx").innerHTML = `<h2>Vérifiez vos e-mails</h2>
-      <p class="muted">Code envoyé à <b>${esc(mail)}</b>. Il arrive en général en moins d'une minute, parfois quelques minutes avec Hotmail ou Outlook : regardez aussi dans les <b>courriers indésirables</b>. Si vous en demandez un autre, chaque code reçu reste valable 15 minutes.</p>
+      <p class="muted">Code envoyé à <b>${esc(mail)}</b>. Il arrive en général en moins d'une minute, parfois quelques minutes. <b>Pas reçu ? Regardez dans vos spams (courriers indésirables)</b> : il arrive parfois là. Si vous en demandez un autre, chaque code reçu reste valable 15 minutes.</p>
       <form id="f-code" novalidate><div class="erreur" id="err"></div>
         <label class="champ"><span class="sr">Code à 6 chiffres</span><input class="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\\d{6}" placeholder="••••••" required></label>
         <button class="btn wide" type="submit">Se connecter</button></form>
@@ -279,7 +279,7 @@
       case "caution": msg = `Caution déposée ✓ Votre lien de paiement arrive dans un instant.`; break;
       case "paiement": msg = `Tout est prêt ✓ Payez en ligne <b>${eur(d.total_en_ligne)}</b> (2,5 % de remise), ou ${eur(d.total)} à la remise du matériel (carte, sans contact, espèces).`;
         acts = d.paiement_lien ? `<a class="btn" href="${esc(d.paiement_lien)}" rel="noopener">Payer ${eur(d.total_en_ligne)} en ligne</a>` : ""; break;
-      case "paye": msg = `Réglé, merci ! ${d.facture ? "Facture " + esc(d.facture) + " envoyée par e-mail." : ""}`; break;
+      case "paye": msg = `Réglé, merci ! ${d.facture ? "Facture " + esc(d.facture) + " envoyée par e-mail (pensez à regarder dans vos spams)." : ""}`; break;
       case "annule": msg = esc(d.motif || "Annulée"); break;
     }
     if (["nouvelle", "examen", "devis", "signe", "caution"].includes(d.statut)) acts += `<button class="lien" type="button" data-annuler="${esc(d.id)}">Annuler</button>`;
@@ -380,7 +380,7 @@
       <label class="champ"><span>Vos travaux <small>(facultatif)</small></span><textarea id="travaux" placeholder="Ex. : terrain de 500 m², herbe haute, quelques arbustes à tailler">${esc(resa.travaux)}</textarea></label>
       <div class="erreur" id="err"></div>
       <div class="nav-pas"><button class="btn ghost" type="button" id="ret">← Machines</button><button class="btn" type="button" id="suite">Recevoir mon devis</button></div>
-      <p class="muted" style="font-size:.85rem;margin-top:14px">Votre devis arrive dans votre espace et par e-mail en moins d'une minute. Vous le signez en ligne, puis caution et paiement.</p></section>`;
+      <p class="muted" style="font-size:.85rem;margin-top:14px">Votre devis arrive dans votre espace et par e-mail en moins d'une minute (pensez à regarder dans vos spams). Vous le signez en ligne, puis caution et paiement.</p></section>`;
     $$("input[name=liv]").forEach((r) => r.onchange = () => { resa.livraison = r.value === "1" && r.checked; $("#livr").hidden = !resa.livraison; recap(); });
     $("#commune").onchange = (e) => { resa.commune = e.target.value; recap(); };
     $("#adresse").oninput = (e) => { resa.adresse = e.target.value; };
@@ -401,7 +401,7 @@
       document.body.querySelector(".barre-bas")?.remove();
       app.innerHTML = `<main class="wrap vue"><div class="carte ok-anim" style="max-width:36rem;margin:0 auto">
         <svg viewBox="0 0 100 100" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="44" stroke="#c8e66b"/><path d="M30 52l13 13 27-29" stroke="#0d3320"/></svg>
-        <h1>Demande envoyée !</h1><p class="muted" style="margin:10px 0 24px">Votre devis se prépare : il apparaît dans votre espace dans quelques secondes, et vous le recevez aussi par e-mail.</p>
+        <h1>Demande envoyée !</h1><p class="muted" style="margin:10px 0 24px">Votre devis se prépare : il apparaît dans votre espace dans quelques secondes, et vous le recevez aussi par e-mail. <b>Pas reçu ? Regardez dans vos spams (courriers indésirables).</b></p>
         <a class="btn" href="#tableau">Suivre ma réservation</a></div></main>`;
       setTimeout(() => { if (location.hash !== "#tableau") location.hash = "tableau"; else route(); }, 2600);
     };
