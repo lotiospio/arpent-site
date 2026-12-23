@@ -1,0 +1,41 @@
+/* ARPENT, bulle de l'assistant IA (toutes les pages). */
+.ia-bulle{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;background:#0d3320;color:#fff;border:0;border-radius:99px;padding:8px 18px 8px 8px;font:700 .95rem/1 "Archivo",system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 32px rgb(13 51 32 / .35);transition:transform .25s cubic-bezier(.2,.8,.2,1),bottom .35s cubic-bezier(.2,.8,.2,1)}
+.ia-bulle:hover{transform:translateY(-2px)}
+.ia-bulle i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#c8e66b;color:#0d3320}
+.ia-bulle i svg{width:22px;height:22px}
+.ia-bulle .pt{position:absolute;top:6px;left:38px;width:10px;height:10px;border-radius:50%;background:#2fa35b;box-shadow:0 0 0 2px #0d3320}
+body.ia-fab .ia-bulle{bottom:calc(92px + env(safe-area-inset-bottom))}
+body:has(.barre-bas.on) .ia-bulle{bottom:calc(90px + env(safe-area-inset-bottom))}
+@media (max-width:560px){.ia-bulle span.t{display:none}.ia-bulle{padding:5px;right:12px}.ia-bulle i{width:38px;height:38px}.ia-bulle .pt{left:34px;top:4px}}
+.ia{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100dvh - 32px));background:#f6f5f0;border-radius:24px;box-shadow:0 24px 70px rgb(13 51 32 / .35);display:flex;flex-direction:column;overflow:hidden;font:400 .97rem/1.5 "Archivo",system-ui,sans-serif;color:#0d3320;transform-origin:bottom right;animation:ia-ouvre .28s cubic-bezier(.2,.8,.2,1)}
+.ia[hidden]{display:none}
+@keyframes ia-ouvre{from{opacity:0;transform:scale(.92) translateY(14px)}}
+@media (max-width:560px){.ia{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}}
+.ia-h{display:flex;align-items:center;gap:12px;background:#0d3320;color:#fff;padding:14px 14px 14px 18px}
+.ia-h i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#c8e66b;color:#0d3320;flex:none}
+.ia-h i svg{width:20px;height:20px}
+.ia-h b{display:block;font-size:1rem}
+.ia-h small{opacity:.7;font-size:.8rem}
+.ia-h button{margin-left:auto;background:rgb(255 255 255 / .12);color:#fff;border:0;border-radius:12px;width:38px;height:38px;font-size:1.3rem;cursor:pointer}
+.ia-fil{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.ia-m{max-width:86%;padding:11px 14px;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgb(13 51 32 / .08);word-wrap:break-word;animation:ia-m .25s ease-out}
+@keyframes ia-m{from{opacity:0;transform:translateY(6px)}}
+.ia-m.moi{align-self:flex-end;background:#0d3320;color:#fff;border-bottom-right-radius:6px}
+.ia-m.lui{align-self:flex-start;border-bottom-left-radius:6px}
+.ia-m a{color:#1d5a37;font-weight:700}
+.ia-m p{margin:0 0 6px}.ia-m p:last-child{margin:0}
+.ia-m ul{margin:4px 0;padding-left:18px}
+.ia-tape{display:flex;gap:4px;padding:14px 16px}
+.ia-tape span{width:7px;height:7px;border-radius:50%;background:#5a6b60;animation:ia-t 1s infinite}
+.ia-tape span:nth-child(2){animation-delay:.15s}.ia-tape span:nth-child(3){animation-delay:.3s}
+@keyframes ia-t{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.ia-sugg{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.ia-sugg button{font:inherit;font-size:.86rem;font-weight:700;background:#fff;border:1.5px solid rgb(13 51 32 / .14);color:#0d3320;border-radius:99px;padding:8px 12px;cursor:pointer}
+.ia-sugg button:hover{border-color:#1d5a37}
+.ia-f{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid rgb(13 51 32 / .08);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.ia-f textarea{flex:1;font:inherit;resize:none;border:1.5px solid rgb(13 51 32 / .14);border-radius:14px;padding:11px 13px;max-height:120px;min-height:46px;background:#f6f5f0;color:inherit}
+.ia-f textarea:focus{outline:0;border-color:#1d5a37;box-shadow:0 0 0 4px rgb(200 230 107 / .45)}
+.ia-f button{flex:none;width:46px;height:46px;border-radius:14px;border:0;background:#c8e66b;color:#0d3320;cursor:pointer;display:grid;place-items:center}
+.ia-f button[disabled]{opacity:.5}
+.ia-f button svg{width:20px;height:20px}
+.ia-mention{font-size:.72rem;color:#5a6b60;text-align:center;padding:0 16px 8px}
