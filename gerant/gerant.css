@@ -1,0 +1,52 @@
+/* ARPENT, espace gérant : réutilise espace.css */
+main.g{padding-top:clamp(18px,4vw,36px);padding-bottom:90px}
+.g h1{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:6px}
+.g .sous{color:var(--muted);margin-bottom:24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+.kpi{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:16px 18px;text-decoration:none}
+.kpi b{display:block;font-size:2rem;font-weight:900;font-stretch:112%;line-height:1}
+.kpi span{color:var(--muted);font-weight:600;font-size:.9rem}
+.kpi.chaud{background:var(--lime)}
+.kpi.chaud span{color:var(--forest)}
+.bloc{margin:0 0 28px}
+.bloc>h2{margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.bloc>h2 .n{font-size:.85rem;background:var(--forest);color:#fff;border-radius:99px;padding:2px 10px;font-stretch:100%}
+.lst{display:grid;gap:10px}
+.it{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:14px 16px;display:grid;gap:6px}
+.it-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.it-h strong{font-size:1.02rem}
+.it-h .droite{margin-left:auto;font-weight:800}
+.it .meta{color:var(--muted);font-size:.9rem}
+.it .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.st{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:99px;padding:3px 9px;background:var(--sea)}
+.st.nouvelle,.st.examen{background:#ffe2a8}.st.signe,.st.caution{background:#d9f0c0}.st.paiement{background:var(--lime)}.st.paye{background:var(--forest);color:#fff}.st.annule,.st.refuse{background:#eee;color:#777}
+.vide-g{color:var(--muted);background:var(--card);border-radius:16px;padding:18px;text-align:center}
+.pl{overflow-x:auto;background:var(--card);border-radius:16px;box-shadow:var(--sh);-webkit-overflow-scrolling:touch}
+.pl table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:.86rem}
+.pl th,.pl td{padding:0;text-align:center;border-bottom:1px solid var(--line)}
+.pl thead th{position:sticky;top:0;background:var(--card);padding:10px 4px;font-weight:700;color:var(--muted);min-width:44px;line-height:1.15}
+.pl thead th.we{color:var(--forest)}
+.pl thead th b{display:block;color:var(--ink);font-size:1rem}
+.pl tbody th{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;padding:10px 12px;font-weight:800;white-space:nowrap;box-shadow:1px 0 0 var(--line)}
+.pl td button{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;height:42px;font-weight:800}
+.pl td.l button{color:#9fb0a5}
+.pl td.p button{background:#ffe2a8}
+.pl td.o button{background:var(--forest);color:var(--lime)}
+.legende{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 0;color:var(--muted);font-size:.86rem}
+.legende i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.fil button{font:inherit;font-weight:700;font-size:.88rem;border:0;border-radius:99px;padding:8px 14px;background:var(--card);box-shadow:var(--sh);cursor:pointer}
+.fil button[aria-pressed=true]{background:var(--forest);color:#fff}
+.rech{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;margin:0 0 14px}
+.form-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 14px}
+.form-g select,.form-g input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:8px 0}
+.pages img{border-radius:12px;box-shadow:var(--sh);background:#fff}
+.btn.rouge{background:#ffd7d0;color:var(--err)}
+dialog.det{border:0;border-radius:20px;padding:0;width:min(560px,94vw);box-shadow:0 20px 60px rgb(0 0 0 / .3)}
+dialog.det::backdrop{background:rgb(13 51 32 / .5)}
+dialog.det .in{padding:22px}
+dialog.det h3{margin-bottom:10px}
+dialog.det ul{margin:6px 0 0;padding-left:18px}
+.bar nav{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.bar nav::-webkit-scrollbar{display:none}
+@media (max-width:700px){.bar .wrap{gap:8px}.bar nav a{padding:8px 9px;font-size:.84rem}.bar .logo{font-size:1.05rem}.bar .logo small{display:none}}
