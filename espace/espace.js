@@ -95,7 +95,7 @@
   }
   function etapeCode(mail, suite) {
     $("#cnx").innerHTML = `<h2>Vérifiez vos e-mails</h2>
-      <p class="muted">Code envoyé à <b>${esc(mail)}</b>. Il arrive en général en moins d'une minute (pensez aux indésirables).</p>
+      <p class="muted">Code envoyé à <b>${esc(mail)}</b>. Il arrive en général en moins d'une minute, parfois quelques minutes avec Hotmail ou Outlook : regardez aussi dans les <b>courriers indésirables</b>. Si vous en demandez un autre, chaque code reçu reste valable 15 minutes.</p>
       <form id="f-code" novalidate><div class="erreur" id="err"></div>
         <label class="champ"><span class="sr">Code à 6 chiffres</span><input class="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\\d{6}" placeholder="••••••" required></label>
         <button class="btn wide" type="submit">Se connecter</button></form>
