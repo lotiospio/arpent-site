@@ -274,7 +274,7 @@
       case "examen": msg = esc(d.motif || "Benjamin vérifie votre demande et revient vers vous très vite."); break;
       case "devis": msg = `Devis <b>${esc(d.num)}</b> prêt. Signez-le en ligne pour confirmer : 1 minute, depuis votre téléphone.`;
         acts = d.sign_lien ? `<a class="btn" href="${esc(d.sign_lien)}">Lire et signer le devis</a>` : ""; break;
-      case "signe": msg = `Devis signé ✓ Dernière étape avant le paiement : la caution de ${eur(d.caution)} par empreinte bancaire Swikly. Rien n'est débité.`;
+      case "signe": msg = `Devis signé ✓ Dernière étape avant le paiement : la caution de ${eur(d.caution)} par empreinte bancaire Swikly. Rien n'est débité. Le lien vous est aussi envoyé par SMS et par e-mail par Swikly (pensez à regarder dans vos spams).`;
         acts = d.swikly_lien ? `<a class="btn" href="${esc(d.swikly_lien)}" rel="noopener">Déposer la caution</a>` : ""; break;
       case "caution": msg = `Caution déposée ✓ Votre lien de paiement arrive dans un instant.`; break;
       case "paiement": msg = `Tout est prêt ✓ Payez en ligne <b>${eur(d.total_en_ligne)}</b> (2,5 % de remise), ou ${eur(d.total)} à la remise du matériel (carte, sans contact, espèces).`;
