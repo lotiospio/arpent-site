@@ -86,14 +86,14 @@
     if (r) r.innerHTML = lignes.map(function(l){
       return "<li><img src=\"" + l.m.img + "\" alt=\"\" width=\"48\" height=\"36\"><span><b>" + qty(l.m.id) + " × " + l.m.court + "</b>" + (n ? "<small>" + detail(l.m, n) + "</small>" : "") + "</span><b class=\"px\">" + (n ? eur(l.p) : "") + "</b></li>";
     }).join("") || "<li class=\"vide\">Ajoutez au moins une machine.</li>";
-    var liv = livraison();
+    var loc = total, liv = livraison();
     if (liv && r && nb){
       r.insertAdjacentHTML("beforeend", "<li class=\"liv\"><span><b>Livraison aller-retour</b><small>" + liv.z + (liv.k ? ", " + nomRem(liv.k) : "") + "</small></span><b class=\"px\">" + (liv.prix === null ? "sur devis" : eur(liv.prix)) + "</b></li>");
       if (n && liv.prix) total += liv.prix;
-      $$("[data-total]").forEach(function(el){ el.textContent = n && nb ? eur(total) : "—"; });
+      $$("[data-total]").forEach(function(el){ el.textContent = n && nb ? eur(total) + (liv.prix === null ? " + livraison à chiffrer" : "") : "—"; });
     }
     var plein = 0; lignes.forEach(function(l){ plein += qty(l.m.id) * n * l.m.j; });
-    $$("[data-eco]").forEach(function(el){ var e = n && plein > total ? plein - total : 0; el.hidden = !e; el.textContent = e ? "Tarif semaine appliqué : vous économisez " + eur(e) + "." : ""; });
+    $$("[data-eco]").forEach(function(el){ var e = n && plein > loc ? plein - loc : 0; el.hidden = !e; el.textContent = e ? "Tarif semaine appliqué : vous économisez " + eur(e) + "." : ""; });
     var lp = $("#dv-livr-prix");
     if (lp){ var c = val("commune"), z = zone(c), k = remorque();
       lp.textContent = val("retrait") !== "livraison" ? "" : !c ? "Choisissez la commune ci-dessus pour voir le prix." : !z || tarifLiv(z, k) === null ? c + " : prix sur devis." : c + " : " + eur(tarifLiv(z, k)) + " aller-retour" + (k === 3 ? ", deux remorques : " + eur(z.g) + " pour le tracteur + " + eur(z.k) + " pour la remorque." : k === 2 ? ", grande remorque du tracteur comprise." : k ? ", remorque comprise." : "."); }
