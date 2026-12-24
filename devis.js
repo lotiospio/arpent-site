@@ -17,12 +17,12 @@
   ];
   // Livraison aller-retour depuis Rémire-Montjoly : p = petit matériel, k = remorque (tondeuse autoportée), g = remorque du micro-tracteur ; prix fixe par commune
   var Z = [
-    {id:"remire-montjoly", nom:"Rémire-Montjoly", p:10, k:150, g:150, t:"≈ 10 min"},
-    {id:"cayenne", nom:"Cayenne", p:15, k:150, g:150, t:"≈ 15 min"},
-    {id:"matoury", nom:"Matoury", p:20, k:150, g:150, t:"≈ 20 min"},
-    {id:"macouria", nom:"Macouria", p:35, k:200, g:200, t:"≈ 35 à 40 min"},
-    {id:"montsinery", nom:"Montsinéry-Tonnégrande", p:45, k:250, g:250, t:"≈ 45 min"},
-    {id:"roura", nom:"Roura", p:null, k:200, g:200, t:"≈ 30 min"}
+    {id:"remire-montjoly", nom:"Rémire-Montjoly", p:10, k:100, g:100, t:"≈ 10 min"},
+    {id:"cayenne", nom:"Cayenne", p:15, k:100, g:100, t:"≈ 15 min"},
+    {id:"matoury", nom:"Matoury", p:20, k:100, g:100, t:"≈ 20 min"},
+    {id:"macouria", nom:"Macouria", p:35, k:160, g:160, t:"≈ 35 à 40 min"},
+    {id:"montsinery", nom:"Montsinéry-Tonnégrande", p:45, k:180, g:180, t:"≈ 45 min"},
+    {id:"roura", nom:"Roura", p:null, k:160, g:160, t:"≈ 30 min"}
   ];
   // Le gyrobroyeur est une option du tracteur : une seule ligne « tracteur », la case choisit la formule facturée
   var gyro = false;
