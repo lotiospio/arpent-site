@@ -34,7 +34,7 @@
   function nomRem(k){ return k === 3 ? "avec deux remorques (tracteur et remorque)" : k === 2 ? "avec grande remorque (tracteur)" : k ? "avec remorque" : ""; }
   function zone(nom){ return Z.filter(function(z){ return z.nom === nom; })[0]; }
   var q = {}; M.forEach(function(m){ q[m.id] = 0; });
-  var eur = function(n){ return n.toLocaleString("fr-FR") + " €"; };
+  var eur = function(n){ return n.toLocaleString("fr-FR", n % 1 ? {minimumFractionDigits: 2, maximumFractionDigits: 2} : {}) + " €"; };
   var $ = function(s, r){ return (r||document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
