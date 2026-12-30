@@ -439,15 +439,23 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
 <div class="dv" id="devis" role="dialog" aria-modal="true" aria-labelledby="dv-t" tabindex="-1" hidden>
   <div class="dv-top">
     <span class="dv-logo">ARPENT</span>
-    <button class="dv-x" type="button" data-close>Fermer</button>
+    <div class="dv-top-r"><a class="dv-top-esp" href="/espace/" target="_blank" rel="noopener">Mon espace client <em>−2,5&nbsp;%</em></a><button class="dv-x" type="button" data-close aria-label="Fermer le devis et revenir à l'accueil"><span aria-hidden="true">✕</span> Fermer</button></div>
   </div>
   <form class="dv-body" id="dv-form" novalidate>
+    <div class="dv-packs" role="group" aria-label="Packs à −10 %">
+      <p class="dv-packs-t">Nos packs <em>−10&nbsp;%</em></p>
+      <button type="button" data-pack="jardin" aria-pressed="false"><b>Pack Jardin</b><span>Débroussailleuse + taille-haie + souffleur</span><i><s>90&nbsp;€</s> 81&nbsp;€ / jour</i></button>
+      <button type="button" data-pack="terrain" aria-pressed="false"><b>Pack Terrain</b><span>Micro-tracteur avec gyrobroyeur + débroussailleuse</span><i><s>234&nbsp;€</s> 210,60&nbsp;€ / jour</i></button>
+      <button type="button" data-pack="pelouse" aria-pressed="false"><b>Pack Pelouse</b><span>Tondeuse autoportée + débroussailleuse + souffleur</span><i><s>170&nbsp;€</s> 153&nbsp;€ / jour</i></button>
+      <button type="button" data-pack="abattage" aria-pressed="false"><b>Pack Abattage</b><span>Tronçonneuse + débroussailleuse + souffleur</span><i><s>90&nbsp;€</s> 81&nbsp;€ / jour</i></button>
+      <button type="button" class="we" data-we aria-pressed="false"><b>Pack week-end</b><span>Du vendredi au lundi matin</span><i>prix de 2 jours</i></button>
+      <p class="dv-packs-n">Touchez un pack pour l'ajouter, touchez-le encore pour le retirer.</p>
+    </div>
     <div class="dv-main">
       <h2 id="dv-t">Votre demande de location</h2>
       <p class="dv-sub">Quatre étapes, une minute. Le prix se calcule pendant que vous choisissez. Tous les champs sont obligatoires, sauf ceux marqués « facultatif ».</p>
       <ol class="dv-steps" aria-label="Progression"><li data-st="m">Machines</li><li data-st="d">Dates</li><li data-st="c">Chantier</li><li data-st="n">Coordonnées</li></ol>
       <p class="dv-sec">1. Les machines</p>
-      <div class="dv-packs" role="group" aria-label="Packs à -10 %"><span class="dv-packs-t">Packs −10 %</span><button type="button" data-pack="jardin" aria-pressed="false">Jardin</button><button type="button" data-pack="terrain" aria-pressed="false">Terrain</button><button type="button" data-pack="pelouse" aria-pressed="false">Pelouse</button><button type="button" data-pack="abattage" aria-pressed="false">Abattage</button></div>
       <ul class="dv-list">
         <li data-row="debro"><img class="dv-th" src="img/m-debroussailleuse-160.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Débroussailleuse STIHL FS 461 C</b><small>35&nbsp;€ / jour<span class="dv-wk">140&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="debro" aria-label="Retirer une débroussailleuse">−</button><output aria-live="polite" data-qty="debro">0</output><button type="button" data-inc="debro" aria-label="Ajouter une débroussailleuse" data-focus>+</button></div></li>
         <li data-row="tronco"><img class="dv-th" src="img/m-tronconneuse-160.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Tronçonneuse STIHL MS 212</b><small>30&nbsp;€ / jour<span class="dv-wk">120&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="tronco" aria-label="Retirer une tronçonneuse">−</button><output aria-live="polite" data-qty="tronco">0</output><button type="button" data-inc="tronco" aria-label="Ajouter une tronçonneuse">+</button></div></li>
@@ -510,7 +518,7 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
       <p class="dv-note">Réductions dès 2 jours, prix semaine dès 5 jours, packs −10 %. Caution par empreinte bancaire Swikly, rien n'est débité. Prix confirmé selon la disponibilité. <a href="cgl.html" target="_blank" rel="noopener">Conditions de location</a>.</p>
       <p class="dv-err" id="dv-err" role="alert"></p>
       <button class="dv-go" type="submit" id="dv-go">Envoyer sur WhatsApp</button>
-      <a class="dv-esp" href="/espace/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1.5c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V19c0-2.8-3.6-5-8-5z"/></svg><span>Mon espace client</span><em>−2,5 %</em></a>
+      <a class="dv-esp" href="/espace/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1.5c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V19c0-2.8-3.6-5-8-5z"/></svg><span>Mon espace client</span><em>−2,5&nbsp;%</em></a>
       <p class="dv-esp-t">Créez-le ou connectez-vous, puis payez en ligne : 2,5 % de remise.</p>
       <div class="dv-ok" id="dv-ok" hidden role="status"><b>Demande envoyée.</b><span>On vous répond rapidement par e-mail : pensez à regarder dans vos spams (courriers indésirables).</span></div>
     </aside>

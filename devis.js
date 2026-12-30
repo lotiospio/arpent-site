@@ -79,9 +79,19 @@
       out.push({nom: best.nom, montant: r2(bv)});
     }
   }
-  function choisirPack(id){
+  function choisirPack(id, ajoutSeul){
     var p = PACKS.filter(function(x){ return x.id === id; })[0]; if (!p) return;
+    var actif = !ajoutSeul && p.ids.every(function(i){ return qty(i) > 0; });
+    if (actif){   // 2e appui : on retire le pack (une machine de chaque sorte)
+      p.ids.forEach(function(i){ if (i === "tracteurgyro"){ q.tracteur = Math.max(0, q.tracteur - 1); if (!q.tracteur) gyro = false; } else q[i] = Math.max(0, q[i] - 1); });
+      return;
+    }
     p.ids.forEach(function(i){ if (i === "tracteurgyro"){ gyro = true; if (!q.tracteur) q.tracteur = 1; } else if (!q[i]) q[i] = 1; });
+  }
+  function toggleWeekend(){
+    var du = $("#dv-du"), au = $("#dv-au");
+    if (weekend(du.value, jours())){ du.value = ""; au.value = ""; return; }
+    datesWeekend();
   }
   function datesWeekend(){
     var du = $("#dv-du"), au = $("#dv-au"), iso = function(d){ return d.toISOString().slice(0,10); };
@@ -149,8 +159,8 @@
     if (!b) return;
     if (b.hasAttribute("data-pack") || b.hasAttribute("data-we")){
       e.preventDefault();
-      if (b.dataset.pack) choisirPack(b.dataset.pack);
-      if (b.hasAttribute("data-we")) datesWeekend();
+      if (b.dataset.pack) choisirPack(b.dataset.pack, !b.closest("#devis"));
+      if (b.hasAttribute("data-we")){ if (b.closest("#devis")) toggleWeekend(); else datesWeekend(); }
       if (!b.closest("#devis")) open(); else render();
       return;
     }
