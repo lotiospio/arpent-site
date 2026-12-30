@@ -2,6 +2,7 @@
 // Accès réservé aux adresses listées côté serveur (secret GERANTS) ; tout est vérifié par l'API.
 (() => {
   "use strict";
+  try { localStorage.setItem("arpent-gerant", "1"); } catch {}
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const app = $("#app");
@@ -94,10 +95,42 @@
         ${sorties.length || retours.length ? `<div class="lst">${sorties.map((d) => ligneDemande(d, "Départ")).join("")}${retours.map((d) => ligneDemande(d, "Retour")).join("")}</div>` : `<p class="vide-g">Aucun départ ni retour prévu via le site aujourd'hui.</p>`}
         ${occAuj.length ? `<div class="lst" style="margin-top:10px">${occAuj.map((m) => `<div class="it"><div class="it-h"><strong>${esc(m.nom)}</strong><span class="droite">${m.jours[0].q}/${m.max} sortie(s)</span></div><div class="meta">${m.jours[0].libs.map(esc).join(" · ")}</div></div>`).join("")}</div>` : ""}
       </section>
+      <section class="bloc" id="visites"><h2>Visites du site</h2><div class="chargement"><div class="spin"></div></div></section>
       <section class="bloc"><h2>Prochaines réservations du site</h2>
         ${r.actives.length ? `<div class="lst">${r.actives.slice(0, 12).map((d) => ligneDemande(d)).join("")}</div>` : `<p class="vide-g">Aucune réservation en cours sur le site.</p>`}
       </section></main>`;
     brancherActions();
+    visites();
+  }
+  // ---------- visites du site (compteur maison) ----------
+  async function visites() {
+    const z = $("#visites"); if (!z) return;
+    const r = await api("gerant/stats");
+    if (!r.ok) { z.innerHTML = `<h2>Visites du site</h2><p class="vide-g">${esc(r.erreur)}</p>`; return; }
+    const n = (x) => Number(x || 0).toLocaleString("fr-FR");
+    const evol = (a, b) => { if (!b) return ""; const p = Math.round((a - b) / b * 100); return `<em class="${p >= 0 ? "up" : "down"}">${p >= 0 ? "+" : ""}${p} %</em>`; };
+    const jrs = []; for (let i = 29; i >= 0; i--) { const d = new Date(Date.parse(r.aujourdhui + "T12:00:00Z") - i * 864e5).toISOString().slice(0, 10); jrs.push(d); }
+    const parJour = Object.fromEntries(r.jours.map((j) => [j.jour, j])), max = Math.max(1, ...r.jours.map((j) => j.v));
+    const barres = jrs.map((d) => { const v = parJour[d]?.v || 0; return `<div class="vb" title="${dt(d)} : ${v} visiteur(s), ${parJour[d]?.pv || 0} page(s) vue(s)"><i style="height:${Math.max(2, v / max * 100)}%"></i></div>`; }).join("");
+    const lib = { whatsapp: "Clics WhatsApp", appel: "Appels lancés", devis: "Devis ouverts", mail: "Clics e-mail", espace: "Vers l'espace client" };
+    const pagesNom = (p) => p === "/" ? "Accueil" : p.replace(/^\/conseils\//, "Conseil : ").replace(/\.html$/, "").replace(/-/g, " ").replace(/^\//, "");
+    const liste = (arr, cle, val) => arr.length ? `<div class="vl">${arr.map((x) => `<div><span>${esc(cle(x))}</span><b>${n(x[val])}</b></div>`).join("")}</div>` : `<p class="vide-g">Pas encore de données.</p>`;
+    const depuis = r.depuis > jrs[0] ? `<p class="meta">Compteur en place depuis le ${dt(r.depuis)} : les chiffres se remplissent au fil des jours.</p>` : "";
+    z.innerHTML = `<h2>Visites du site</h2>${depuis}
+      <div class="kpis vk">
+        <div class="kpi"><b>${n(r.auj.v)}</b><span>visiteurs aujourd'hui</span></div>
+        <div class="kpi"><b>${n(r.s7.v)}</b><span>sur 7 jours</span></div>
+        <div class="kpi"><b>${n(r.s30.v)} ${evol(r.s30.v, r.p30.v)}</b><span>sur 30 jours</span></div>
+        <div class="kpi"><b>${n(r.s30.pv)}</b><span>pages vues (30 j)</span></div>
+      </div>
+      <div class="vgraph" aria-label="Visiteurs par jour sur 30 jours">${barres}</div>
+      <div class="vleg"><span>${dt(jrs[0])}</span><span>visiteurs par jour</span><span>aujourd'hui</span></div>
+      <div class="vcols">
+        <div><h3>Ce qu'ils font (30 j)</h3>${liste(r.clics.sort((a, b) => b.n - a.n), (x) => lib[x.type] || x.type, "n")}</div>
+        <div><h3>D'où ils viennent</h3>${liste(r.sources, (x) => x.source, "v")}</div>
+        <div><h3>Pages les plus vues</h3>${liste(r.pages, (x) => pagesNom(x.page), "pv")}</div>
+        <div><h3>Appareils</h3>${liste(r.appareils, (x) => x.appareil, "v")}</div>
+      </div>`;
   }
   function ligneDemande(d, tag) {
     return `<div class="it"><div class="it-h">${tag ? `<span class="st paiement">${tag}</span>` : ""}<strong>${esc(d.prenom)} ${esc(d.nom)}</strong>${statut(d.statut)}<span class="droite">${eur(d.total)}</span></div>
@@ -120,7 +153,10 @@
       const imgs = [];
       for (const i of [0, 1]) {
         const r = await fetch(`/api/gerant/piece/${encodeURIComponent(cid)}/${i}`, { credentials: "same-origin" });
-        if (r.ok) imgs.push(`<a href="#" data-i="${i}"><img src="${URL.createObjectURL(await r.blob())}" alt="Page ${i + 1}"></a>`);
+        if (!r.ok) continue;
+        const bl = await r.blob(), u = URL.createObjectURL(bl);
+        if (/pdf/i.test(bl.type)) imgs.push(`<div class="pdf"><iframe src="${u}" title="Pièce d'identité (PDF)"></iframe><a class="btn small ghost" href="${u}" target="_blank" rel="noopener">Ouvrir le PDF en grand</a></div>`);
+        else imgs.push(`<a href="${u}" target="_blank" rel="noopener" data-i="${i}"><img src="${u}" alt="Page ${i + 1}"></a>`);
       }
       $("#pg", d).innerHTML = imgs.join("") || '<p class="muted">Pièce introuvable (déjà effacée ?).</p>';
       const choisir = async (choix) => {

@@ -90,3 +90,25 @@
     f.querySelector("button").disabled = false; enCours = false; ta.focus();
   }
 })();
+
+/* Compteur de visites ARPENT (sans cookie) : une vue par page + les clics utiles. Les visites du gérant ne sont pas comptées. */
+(function () {
+  "use strict";
+  try { if (localStorage.getItem("arpent-gerant") === "1") return; } catch {}
+  if (/^\/(gerant|gestion)\//.test(location.pathname) || navigator.webdriver) return;
+  const envoi = (t) => {
+    const d = JSON.stringify({ t, p: location.pathname, r: document.referrer, q: location.search.slice(0, 200) });
+    try { if (navigator.sendBeacon && navigator.sendBeacon("/api/vue", new Blob([d], { type: "application/json" }))) return; } catch {}
+    fetch("/api/vue", { method: "POST", headers: { "Content-Type": "application/json" }, body: d, keepalive: true, credentials: "omit" }).catch(() => {});
+  };
+  envoi("vue");
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a,button"); if (!a) return;
+    const h = a.getAttribute("href") || "";
+    if (/wa\.me|whatsapp/i.test(h)) envoi("whatsapp");
+    else if (/^tel:/i.test(h)) envoi("appel");
+    else if (/^mailto:/i.test(h)) envoi("mail");
+    else if (/\/espace\//.test(h)) envoi("espace");
+    else if (a.matches("[data-open],[data-devis],[href*='#devis']")) envoi("devis");
+  }, true);
+})();
