@@ -144,7 +144,11 @@
       $$("[data-total]").forEach(function(el){ el.textContent = n && nb ? eur(total) + (liv.prix === null ? " + livraison à chiffrer" : "") : "—"; });
     }
     var plein = 0; lignes.forEach(function(l){ plein += qty(l.m.id) * n * l.m.j; });
-    $$("[data-eco]").forEach(function(el){ var e = n && plein > loc ? r2(plein - loc) : 0; el.hidden = !e; el.innerHTML = e ? "<b>Vous économisez " + eur(e) + "</b><span>par rapport au prix à la journée (" + eur(plein) + ")</span>" : ""; });
+    // Remise de 2,5 % en réservant sur l'espace client : toujours en plus des réductions de durée et des packs (hors livraison)
+    var enl = n && nb ? Math.round(loc * 97.5) / 100 : 0, gl = n && nb ? r2(loc - enl) : 0, red = n && plein > loc ? r2(plein - loc) : 0;
+    $$("[data-enligne]").forEach(function(el){ el.textContent = n && nb ? eur(enl + (liv && liv.prix ? liv.prix : 0)) + (liv && liv.prix === null ? " + livraison" : "") : "—"; });
+    $$("[data-enl-l]").forEach(function(el){ el.hidden = !(n && nb); });
+    $$("[data-eco]").forEach(function(el){ var e = r2(red + gl); el.hidden = !e; el.innerHTML = e ? "<b>Vous économisez " + eur(e) + " en réservant en ligne</b><span>" + (red ? eur(red) + " de réductions (durée, packs) + " : "") + eur(gl) + " de remise en ligne (−2,5 %) sur votre espace client" + "</span>" : ""; });
     $$("[data-pack]").forEach(function(b){ var p = PACKS.filter(function(x){ return x.id === b.dataset.pack; })[0]; if (p) b.setAttribute("aria-pressed", String(p.ids.every(function(id){ return qty(id) > 0; }))); });
     $$("[data-we]").forEach(function(b){ b.setAttribute("aria-pressed", String(weekend($("#dv-du").value, n))); });
     var lp = $("#dv-livr-prix");
@@ -259,6 +263,7 @@
         "\n\nDu " + jourFr(du.value) + " au " + jourFr(au.value) +
         "\nDurée : " + duree(n) +
         "\nEstimation : " + eur(total) +
+        "\nEn ligne sur l'espace client (−2,5 %) : " + eur(r2(Math.round((total - (lv && lv.prix ? lv.prix : 0)) * 97.5) / 100 + (lv && lv.prix ? lv.prix : 0))) +
         "\nCaution : " + eur(caution) + " par empreinte bancaire, sans débit" +
         chantier +
         "\n\n" + nom + (tel ? "\n" + tel : "") + (mail ? "\n" + mail : "")};

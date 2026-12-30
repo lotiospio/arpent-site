@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-q39WCf7LmKWVZzNJ+4T59dgJdxXcZS8DzZfdj4IhcH0=' https://js.hcaptcha.com https://*.hcaptcha.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.hcaptcha.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.web3forms.com https://*.hcaptcha.com https://cloudflareinsights.com; frame-src https://*.hcaptcha.com blob: data:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IhG/5QXa/r+mlBHCemGQzRwrIdvuSDA5c64LmuAbx4w=' https://js.hcaptcha.com https://*.hcaptcha.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.hcaptcha.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.web3forms.com https://*.hcaptcha.com https://cloudflareinsights.com; frame-src https://*.hcaptcha.com blob: data:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -497,6 +497,8 @@ function renderDoc(d){
   }
   if (d.type === "A") ment.push("Avoir annulant la facture " + d.ref + " du " + frDate(d.refDate) + ". Montant à rembourser ou à déduire.");
   if (d.note) ment.push(esc(d.note));
+  if (d.type === "D" && t > 0) { var hl = 0; (d.lines || []).forEach(function(l){ if (/livraison|transport|déplacement/i.test(l.des || "")) hl += (l.q || 0) * (l.pu || 0); });
+    ment.push("<b>Réservé et payé en ligne sur votre espace client (arpentguyane.fr/espace) : " + eur(Math.round((t - hl) * 97.5) / 100 + hl) + "</b>, soit une remise supplémentaire de 2,5 %" + (hl ? " (hors livraison)" : "") + ", en plus des réductions déjà appliquées."); }
   return '<div class="hd"><div class="brand">' + esc(s.com) + '<small>Location de matériel d\'espaces verts</small></div><div class="ttl"><b>' + tt + '</b>N° ' + d.num + '<br>Date : ' + frDate(d.date) + (d.type === "A" ? '<br>Réf. facture : ' + d.ref : "") + '</div></div>' +
     '<div class="parties"><div><h4>Émetteur</h4><div class="box"><b>' + esc(s.nom) + '</b>' + (s.com ? ", " + esc(s.com) : "") + '<br>' + esc(s.adr || "Adresse à renseigner dans Réglages") + '<br>SIRET ' + esc(s.siret) + '<br>' + esc(s.rcs) + '<br>' + esc(s.tel) + ', ' + esc(s.mail) + '</div></div>' +
     '<div><h4>Client</h4><div class="box"><b>' + esc(d.client.nom) + '</b>' + (d.client.adr ? '<br>' + esc(d.client.adr) : "") + (d.client.siret ? '<br>SIRET ' + esc(d.client.siret) : "") + (d.client.tel ? '<br>' + esc(d.client.tel) : "") + (d.client.mail ? '<br>' + esc(d.client.mail) : "") + '</div></div></div>' +

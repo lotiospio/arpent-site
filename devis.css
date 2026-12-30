@@ -196,3 +196,9 @@ html.lock,html.lock body{overflow:hidden}
 @media (max-width:899px){.dv-side .dv-esp,.dv-side .dv-esp-t{display:none}}
 @media (max-width:400px){.dv-logo{display:none}.dv-top{padding:0 10px}.dv-top-r{width:100%;justify-content:space-between;gap:8px}.dv-top-esp{font-size:.82rem;padding:7px 12px}.dv-x{padding:7px 12px;font-size:.9rem}}
 @media (max-width:340px){.dv-steps li{font-size:.68rem}}
+
+.dv dl .enl{color:var(--dv-ink);font-weight:800;font-size:1rem}
+.dv dl .enl dd{color:var(--dv-accent)}
+.dv dl .enl small{display:block;font-weight:500;font-size:.75rem;opacity:.75}
+.dv dl .enl[hidden]{display:none}
+@media (max-width:899px){.dv dl .enl{display:none}}
