@@ -423,6 +423,7 @@
         (e.livraison ? `<div class="l"><span>Livraison ${esc(e.livraison.commune)}</span><span>${e.livraison.prix == null ? "sur devis" : eur(e.livraison.prix)}</span></div>` : "") +
         `<div class="tot"><span>Total</span><span>${eur(e.total)}</span></div>
         <div class="enligne"><span>Payé en ligne<small>remise de 2,5 %</small></span><span>${eur(e.total_en_ligne)}</span></div>
+        ${e.economie ? `<div class="enligne"><span>Vous économisez<small>réductions de durée et packs</small></span><span>${eur(e.economie)}</span></div>` : ""}
         <p class="cau">Caution ${eur(e.caution)} par empreinte bancaire Swikly, rien n'est débité. TVA non applicable, art. 294 du CGI.</p>`;
       $("#barre").classList.add("on");
       $("#barre-t").innerHTML = `${eur(e.total)}<small>${eur(e.total_en_ligne)} en ligne</small>`;
