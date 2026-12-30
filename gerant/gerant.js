@@ -129,7 +129,7 @@
         <div><h3>Ce qu'ils font (30 j)</h3>${liste(r.clics.sort((a, b) => b.n - a.n), (x) => lib[x.type] || x.type, "n")}</div>
         <div><h3>D'où ils viennent</h3>${liste(r.sources, (x) => x.source, "v")}</div>
         <div><h3>Pages les plus vues</h3>${liste(r.pages, (x) => pagesNom(x.page), "pv")}</div>
-        <div><h3>Appareils</h3>${liste(r.appareils, (x) => x.appareil, "v")}</div>
+        <div><h3>Appareils</h3>${liste(r.appareils, (x) => (x.appareil || "").replace(/^./, (c) => c.toUpperCase()), "v")}</div>
       </div>`;
   }
   function ligneDemande(d, tag) {
