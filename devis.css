@@ -192,3 +192,7 @@ html.lock,html.lock body{overflow:hidden}
 @media (hover:none){.dv-packs button:hover{border-color:transparent}.dv-packs button[aria-pressed=true]:hover{border-color:var(--dv-accent)}}
 @media (max-width:560px){.dv-packs{grid-template-columns:1fr 1fr;gap:8px}.dv-packs button{padding:10px 12px;border-radius:14px}.dv-packs button b{font-size:.95rem}.dv-packs button span{font-size:.74rem}.dv-packs button i{font-size:.86rem}.dv-packs button.we{grid-column:1/-1}}
 .dv-packs-n{margin-bottom:8px}
+/* Téléphones : l'espace client reste dans l'en-tête, la barre du bas reste courte */
+@media (max-width:899px){.dv-side .dv-esp,.dv-side .dv-esp-t{display:none}}
+@media (max-width:400px){.dv-logo{display:none}.dv-top{padding:0 10px}.dv-top-r{width:100%;justify-content:space-between;gap:8px}.dv-top-esp{font-size:.82rem;padding:7px 12px}.dv-x{padding:7px 12px;font-size:.9rem}}
+@media (max-width:340px){.dv-steps li{font-size:.68rem}}

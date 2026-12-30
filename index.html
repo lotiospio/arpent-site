@@ -121,10 +121,11 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(2rem,4.4vw,3.4rem);letter-s
 /* Packs et réductions */
 .packs{background:var(--forest);color:#fff}
 .packs h2{color:#fff}.packs .lead{color:rgb(255 255 255 / .8)}.packs .note{color:rgb(255 255 255 / .7)}
-.red{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.red{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (min-width:760px){.red{grid-template-columns:repeat(4,1fr)}}
 .red li{background:rgb(255 255 255 / .08);border-radius:18px;padding:18px 20px}
-.red b{display:block;font-weight:900;font-stretch:112%;font-size:2rem;color:var(--lime);line-height:1}
+.red b{display:block;font-weight:900;font-stretch:112%;font-size:clamp(1.35rem,6vw,2rem);color:var(--lime);line-height:1.05;white-space:nowrap}
+.red li{min-width:0}@media (max-width:360px){.red li{padding:14px}.red b{font-size:1.25rem}}
 .red span{display:block;margin-top:6px;font-weight:700;font-size:1.05rem}
 .we-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--lime);color:var(--forest);border-radius:22px;padding:24px 26px;margin:0 0 22px}
 .we-card h3{margin:0 0 6px;font-weight:900;font-size:1.6rem}.we-card p{margin:0;max-width:34em;font-size:1.05rem}
@@ -338,7 +339,7 @@ footer p{margin:0 0 6px}
 </div></section>
 <section class="packs" id="packs"><div class="wrap">
   <h2>Packs et réductions</h2><p class="lead">Plus vous louez longtemps, moins vous payez. Les réductions se calculent toutes seules dans le devis.</p>
-  <ul class="red"><li><b>−10 %</b><span>2 jours</span></li><li><b>−15 %</b><span>3 jours</span></li><li><b>−20 %</b><span>4 jours et plus</span></li><li><b>Prix semaine</b><span>dès 5 jours</span></li></ul>
+  <ul class="red"><li><b>−10 %</b><span>2 jours</span></li><li><b>−15 %</b><span>3 jours</span></li><li><b>−20 %</b><span>4 jours et plus</span></li><li><b>Semaine</b><span>prix semaine dès 5 jours</span></li></ul>
   <div class="we-card"><div><h3>Pack week-end</h3><p>Du vendredi au lundi matin, vous payez seulement 2 jours. Exemple : la débroussailleuse tout le week-end pour 70&nbsp;€.</p></div><button class="btn" type="button" data-we data-open>Réserver le week-end</button></div>
   <ul class="pk">
     <li><h3>Pack Jardin</h3><p>Débroussailleuse + taille-haie + souffleur</p><div class="pk-px"><s>90&nbsp;€</s> <b>81&nbsp;€</b> / jour</div><button class="btn" type="button" data-pack="jardin">Choisir ce pack</button></li>
