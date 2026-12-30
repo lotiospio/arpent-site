@@ -118,6 +118,24 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(2rem,4.4vw,3.4rem);letter-s
 .card button:hover{background:var(--leaf)}.card a.card-wa{display:block;text-align:center;text-decoration:none;margin-top:16px;font-weight:800;background:var(--forest);color:#fff;border-radius:12px;padding:14px}.card a.card-wa:hover{background:var(--leaf)}
 .note{color:var(--muted);font-size:.92rem;margin:8px 0 0}
 
+/* Packs et réductions */
+.packs{background:var(--forest);color:#fff}
+.packs h2{color:#fff}.packs .lead{color:rgb(255 255 255 / .8)}.packs .note{color:rgb(255 255 255 / .7)}
+.red{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.red{grid-template-columns:repeat(4,1fr)}}
+.red li{background:rgb(255 255 255 / .08);border-radius:18px;padding:18px 20px}
+.red b{display:block;font-weight:900;font-stretch:112%;font-size:2rem;color:var(--lime);line-height:1}
+.red span{display:block;margin-top:6px;font-weight:700;font-size:1.05rem}
+.we-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--lime);color:var(--forest);border-radius:22px;padding:24px 26px;margin:0 0 22px}
+.we-card h3{margin:0 0 6px;font-weight:900;font-size:1.6rem}.we-card p{margin:0;max-width:34em;font-size:1.05rem}
+.we-card .btn{background:var(--forest);color:#fff}
+.pk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:620px){.pk{grid-template-columns:repeat(2,1fr)}}@media (min-width:980px){.pk{grid-template-columns:repeat(4,1fr)}}
+.pk li{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:flex;flex-direction:column}
+.pk h3{margin:0 0 6px;font-weight:900;font-size:1.35rem}.pk p{margin:0 0 14px;color:var(--muted)}
+.pk-px{margin-top:auto;color:var(--muted)}.pk-px s{font-size:1rem}.pk-px b{font-weight:900;font-stretch:112%;font-size:1.9rem;color:var(--ink)}
+.pk .btn{margin-top:14px;background:var(--forest);color:#fff;font-size:1.05rem}
+
 /* Quel matériel pour votre chantier */
 .chantier{background:#e9efe0}
 .ch-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
@@ -318,6 +336,18 @@ footer p{margin:0 0 6px}
 <p class="credit">Photo du modèle : Cjp24, détourée et recolorée par ARPENT, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a></p></div></li></ul>
   <p class="note">Prix TTC, TVA non applicable (art. 294 du CGI). Pièce d'identité demandée.</p>
 </div></section>
+<section class="packs" id="packs"><div class="wrap">
+  <h2>Packs et réductions</h2><p class="lead">Plus vous louez longtemps, moins vous payez. Les réductions se calculent toutes seules dans le devis.</p>
+  <ul class="red"><li><b>−10 %</b><span>2 jours</span></li><li><b>−15 %</b><span>3 jours</span></li><li><b>−20 %</b><span>4 jours et plus</span></li><li><b>Prix semaine</b><span>dès 5 jours</span></li></ul>
+  <div class="we-card"><div><h3>Pack week-end</h3><p>Du vendredi au lundi matin, vous payez seulement 2 jours. Exemple : la débroussailleuse tout le week-end pour 70&nbsp;€.</p></div><button class="btn" type="button" data-we data-open>Réserver le week-end</button></div>
+  <ul class="pk">
+    <li><h3>Pack Jardin</h3><p>Débroussailleuse + taille-haie + souffleur</p><div class="pk-px"><s>90&nbsp;€</s> <b>81&nbsp;€</b> / jour</div><button class="btn" type="button" data-pack="jardin">Choisir ce pack</button></li>
+    <li><h3>Pack Terrain</h3><p>Micro-tracteur avec gyrobroyeur + débroussailleuse</p><div class="pk-px"><s>234&nbsp;€</s> <b>210,60&nbsp;€</b> / jour</div><button class="btn" type="button" data-pack="terrain">Choisir ce pack</button></li>
+    <li><h3>Pack Pelouse</h3><p>Tondeuse autoportée + débroussailleuse + souffleur</p><div class="pk-px"><s>170&nbsp;€</s> <b>153&nbsp;€</b> / jour</div><button class="btn" type="button" data-pack="pelouse">Choisir ce pack</button></li>
+    <li><h3>Pack Abattage</h3><p>Tronçonneuse + débroussailleuse + souffleur</p><div class="pk-px"><s>90&nbsp;€</s> <b>81&nbsp;€</b> / jour</div><button class="btn" type="button" data-pack="abattage">Choisir ce pack</button></li>
+  </ul>
+  <p class="note">Les réductions de durée et de pack s'additionnent. Hors mini-pelle avec conducteur. Livraison en plus selon la commune.</p>
+</div></section>
 <section class="chantier" id="chantier"><div class="wrap">
   <h2>Quel matériel pour votre chantier ?</h2><p class="lead">Choisissez votre situation, on vous dit quoi louer.</p>
   <div class="ch-tabs" role="tablist" aria-label="Votre chantier"><button type="button" role="tab" id="t-herbe" aria-controls="p-herbe" aria-selected="true" tabindex="0">Mon jardin est envahi</button><button type="button" role="tab" id="t-haie" aria-controls="p-haie" aria-selected="false" tabindex="-1">Ma haie déborde</button><button type="button" role="tab" id="t-arbre" aria-controls="p-arbre" aria-selected="false" tabindex="-1">Un arbre à couper</button><button type="button" role="tab" id="t-pelouse" aria-controls="p-pelouse" aria-selected="false" tabindex="-1">Une grande pelouse</button><button type="button" role="tab" id="t-feuilles" aria-controls="p-feuilles" aria-selected="false" tabindex="-1">Des feuilles partout</button><button type="button" role="tab" id="t-batir" aria-controls="p-batir" aria-selected="false" tabindex="-1">Un terrain à bâtir</button><button type="button" role="tab" id="t-potager" aria-controls="p-potager" aria-selected="false" tabindex="-1">Un potager à préparer</button><button type="button" role="tab" id="t-poteaux" aria-controls="p-poteaux" aria-selected="false" tabindex="-1">Des poteaux à planter</button><button type="button" role="tab" id="t-eau" aria-controls="p-eau" aria-selected="false" tabindex="-1">Un terrain inondé</button><button type="button" role="tab" id="t-friche" aria-controls="p-friche" aria-selected="false" tabindex="-1">Un grand terrain en friche</button></div>
@@ -417,6 +447,7 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
       <p class="dv-sub">Quatre étapes, une minute. Le prix se calcule pendant que vous choisissez. Tous les champs sont obligatoires, sauf ceux marqués « facultatif ».</p>
       <ol class="dv-steps" aria-label="Progression"><li data-st="m">Machines</li><li data-st="d">Dates</li><li data-st="c">Chantier</li><li data-st="n">Coordonnées</li></ol>
       <p class="dv-sec">1. Les machines</p>
+      <div class="dv-packs" role="group" aria-label="Packs à -10 %"><span class="dv-packs-t">Packs −10 %</span><button type="button" data-pack="jardin" aria-pressed="false">Jardin</button><button type="button" data-pack="terrain" aria-pressed="false">Terrain</button><button type="button" data-pack="pelouse" aria-pressed="false">Pelouse</button><button type="button" data-pack="abattage" aria-pressed="false">Abattage</button></div>
       <ul class="dv-list">
         <li data-row="debro"><img class="dv-th" src="img/m-debroussailleuse-160.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Débroussailleuse STIHL FS 461 C</b><small>35&nbsp;€ / jour<span class="dv-wk">140&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="debro" aria-label="Retirer une débroussailleuse">−</button><output aria-live="polite" data-qty="debro">0</output><button type="button" data-inc="debro" aria-label="Ajouter une débroussailleuse" data-focus>+</button></div></li>
         <li data-row="tronco"><img class="dv-th" src="img/m-tronconneuse-160.webp" alt="" width="72" height="54"><div class="dv-nm"><b>Tronçonneuse STIHL MS 212</b><small>30&nbsp;€ / jour<span class="dv-wk">120&nbsp;€ / semaine</span></small></div><div class="step"><button type="button" data-dec="tronco" aria-label="Retirer une tronçonneuse">−</button><output aria-live="polite" data-qty="tronco">0</output><button type="button" data-inc="tronco" aria-label="Ajouter une tronçonneuse">+</button></div></li>
@@ -435,7 +466,8 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
         <div><label for="dv-du">Du</label><input type="date" id="dv-du" required aria-required="true"></div>
         <div><label for="dv-au">Au</label><input type="date" id="dv-au" required aria-required="true"></div>
       </div>
-      <div class="dv-chips" role="group" aria-label="Durée rapide"><button type="button" data-days="1" aria-pressed="false">1 jour</button><button type="button" data-days="2" aria-pressed="false">2 jours</button><button type="button" data-days="3" aria-pressed="false">3 jours</button><button type="button" data-days="7" aria-pressed="false">7 jours</button></div>
+      <div class="dv-chips" role="group" aria-label="Durée rapide"><button type="button" data-days="1" aria-pressed="false">1 jour</button><button type="button" data-days="2" aria-pressed="false">2 jours</button><button type="button" data-days="3" aria-pressed="false">3 jours</button><button type="button" data-days="7" aria-pressed="false">7 jours</button><button type="button" class="we" data-we aria-pressed="false">Week-end <small>ven. → lun., prix de 2 jours</small></button></div>
+      <p class="dv-remises">Réductions automatiques : 2 jours −10 %, 3 jours −15 %, 4 jours et plus −20 %, et le prix semaine dès 5 jours.</p>
       <p class="dv-sec">3. Votre chantier</p>
       <p class="dv-lab">Commune</p>
       <div class="dv-pills" role="radiogroup" aria-required="true" aria-label="Commune du chantier"><label class="dv-pill"><input type="radio" name="commune" value="Cayenne"><span>Cayenne</span></label><label class="dv-pill"><input type="radio" name="commune" value="Matoury"><span>Matoury</span></label><label class="dv-pill"><input type="radio" name="commune" value="Rémire-Montjoly"><span>Rémire-Montjoly</span></label><label class="dv-pill"><input type="radio" name="commune" value="Macouria"><span>Macouria</span></label><label class="dv-pill"><input type="radio" name="commune" value="Montsinéry-Tonnégrande"><span>Montsinéry-Tonnégrande</span></label><label class="dv-pill"><input type="radio" name="commune" value="Roura"><span>Roura</span></label><label class="dv-pill"><input type="radio" name="commune" value="Autre commune"><span>Autre commune</span></label></div>
@@ -475,10 +507,11 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener(
         <div class="tot"><dt>Estimation</dt><dd data-total></dd></div>
       </dl>
       <p class="dv-eco" data-eco hidden></p>
-      <p class="dv-note">Tarif semaine appliqué dès 7 jours. Caution par empreinte bancaire Swikly, rien n'est débité. Prix confirmé selon la disponibilité. <a href="cgl.html" target="_blank" rel="noopener">Conditions de location</a>.</p>
+      <p class="dv-note">Réductions dès 2 jours, prix semaine dès 5 jours, packs −10 %. Caution par empreinte bancaire Swikly, rien n'est débité. Prix confirmé selon la disponibilité. <a href="cgl.html" target="_blank" rel="noopener">Conditions de location</a>.</p>
       <p class="dv-err" id="dv-err" role="alert"></p>
       <button class="dv-go" type="submit" id="dv-go">Envoyer sur WhatsApp</button>
-      <a class="dv-esp" href="/espace/" target="_blank" rel="noopener"><b>Créer mon espace client ou me connecter</b><span>Payez en ligne et gagnez <strong>2,5 % de remise</strong>, suivez vos devis</span></a>
+      <a class="dv-esp" href="/espace/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1.5c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V19c0-2.8-3.6-5-8-5z"/></svg><span>Mon espace client</span><em>−2,5 %</em></a>
+      <p class="dv-esp-t">Créez-le ou connectez-vous, puis payez en ligne : 2,5 % de remise.</p>
       <div class="dv-ok" id="dv-ok" hidden role="status"><b>Demande envoyée.</b><span>On vous répond rapidement par e-mail : pensez à regarder dans vos spams (courriers indésirables).</span></div>
     </aside>
   </form>

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kJhN8IIHN8Jn//7COFGnU6a27QJXrMwNt+YZSruSJZg=' https://js.hcaptcha.com https://*.hcaptcha.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.hcaptcha.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.web3forms.com https://*.hcaptcha.com https://cloudflareinsights.com; frame-src https://*.hcaptcha.com blob: data:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-q39WCf7LmKWVZzNJ+4T59dgJdxXcZS8DzZfdj4IhcH0=' https://js.hcaptcha.com https://*.hcaptcha.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.hcaptcha.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.web3forms.com https://*.hcaptcha.com https://cloudflareinsights.com; frame-src https://*.hcaptcha.com blob: data:; worker-src 'self' blob:; media-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -314,7 +314,9 @@ var today = function(){ return iso(new Date()); };
 var addDays = function(s, n){ var d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return iso(d); };
 var frDate = function(s){ if (!s) return ""; var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; };
 var nbJours = function(du, au){ return du && au ? Math.round((new Date(au) - new Date(du)) / 864e5) + 1 : 0; };
-var prixM = function(m, n){ var w = Math.floor(n/7), r = n % 7; return w*m.s + Math.min(r*m.j, m.s); };
+// Mêmes réductions que le devis du site (30/12/2026) : 2 j -10 %, 3 j -15 %, 4 j et plus -20 % (plafond semaine), week-end ven./sam. → lun. = 2 jours. Les packs -10 % s'ajoutent à la main.
+var prixK = [0, 1, .9, .85, .8, .8, .8];
+var prixM = function(m, n){ var w = Math.floor(n/7), r = n % 7, p = w*m.s + (r ? Math.min(Math.round(r*m.j*prixK[r]*100)/100, m.s) : 0), du = ($("#l-du")||{}).value; if (du){ var d = new Date(du + "T12:00:00").getDay(); if ((d === 5 && (n === 3 || n === 4)) || (d === 6 && (n === 2 || n === 3))) p = Math.min(p, 2*m.j); } return Math.round(p*100)/100; };
 var toast = function(t){ var e = $("#toast"); e.textContent = t; e.classList.add("show"); setTimeout(function(){ e.classList.remove("show"); }, 2200); };
 var TYPES = {D:"Devis", F:"Facture", A:"Avoir"};
 var uid = function(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); };

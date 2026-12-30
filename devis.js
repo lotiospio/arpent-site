@@ -43,13 +43,51 @@
     if (!du || !au) return 0;
     return Math.round((new Date(au) - new Date(du)) / 864e5) + 1;
   }
-  function prix(m, n){ var w = Math.floor(n/7), r = n % 7; return w*m.s + Math.min(r*m.j, m.s); }
-  function detail(m, n){
+  // Tarifs (30/12/2026, choix de Benjamin) : 2 jours -10 %, 3 jours -15 %, 4 jours et plus -20 %, plafonné au prix semaine ;
+  // pack week-end (du vendredi ou samedi au lundi) = prix de 2 jours ; packs de machines -10 %. Mêmes règles dans
+  // arpent-whatsapp (src/tarifs.js, src/espace.js), arpent-auto (calcul.py) et gestion/. À garder synchronisés.
+  var K = [0, 1, .9, .85, .8, .8, .8];
+  var PACKS = [
+    {id:"jardin", nom:"Pack Jardin", ids:["debro","haie","souf"], txt:"Débroussailleuse + taille-haie + souffleur"},
+    {id:"terrain", nom:"Pack Terrain", ids:["tracteurgyro","debro"], txt:"Micro-tracteur avec gyrobroyeur + débroussailleuse"},
+    {id:"pelouse", nom:"Pack Pelouse", ids:["kubota","debro","souf"], txt:"Tondeuse autoportée + débroussailleuse + souffleur"},
+    {id:"abattage", nom:"Pack Abattage", ids:["tronco","debro","souf"], txt:"Tronçonneuse + débroussailleuse + souffleur"}
+  ];
+  var r2 = function(x){ return Math.round(x*100)/100; };
+  function weekend(du, n){ if (!du) return false; var d = new Date(du + "T12:00:00").getDay(); return (d === 5 && (n === 3 || n === 4)) || (d === 6 && (n === 2 || n === 3)); }
+  function prix(m, n, du){
+    var w = Math.floor(n/7), r = n % 7, p = w*m.s + (r ? Math.min(r2(r*m.j*K[r]), m.s) : 0);
+    if (weekend(du, n)) p = Math.min(p, 2*m.j);
+    return r2(p);
+  }
+  function detail(m, n, du){
+    if (weekend(du, n) && 2*m.j <= prix(m, n)) return "pack week-end, prix de 2 jours";
     var w = Math.floor(n/7), r = n % 7, t = [];
-    if (r && r*m.j >= m.s){ w++; r = 0; }
+    if (r && r2(r*m.j*K[r]) >= m.s){ w++; r = 0; }
     if (w) t.push(w + (w > 1 ? " semaines" : " semaine") + " à " + eur(m.s));
-    if (r) t.push(r + (r > 1 ? " jours" : " jour") + " à " + eur(m.j));
+    if (r) t.push(r + (r > 1 ? " jours" : " jour") + " à " + eur(m.j) + (K[r] < 1 ? " −" + Math.round((1-K[r])*100) + " %" : ""));
     return t.join(" + ");
+  }
+  // Remises « pack » : -10 % sur une machine de chaque sorte du pack, autant de packs complets que possible (le plus rentable d'abord).
+  function packs(qf, pu){
+    var reste = {}, out = []; M.forEach(function(m){ reste[m.id] = qf(m.id); });
+    for (;;){
+      var best = null, bv = 0;
+      PACKS.forEach(function(p){ if (p.ids.every(function(id){ return reste[id] > 0; })){ var v = p.ids.reduce(function(a, id){ return a + pu(id); }, 0) * .1; if (v > bv){ bv = v; best = p; } } });
+      if (!best || bv <= 0) return out;
+      best.ids.forEach(function(id){ reste[id]--; });
+      out.push({nom: best.nom, montant: r2(bv)});
+    }
+  }
+  function choisirPack(id){
+    var p = PACKS.filter(function(x){ return x.id === id; })[0]; if (!p) return;
+    p.ids.forEach(function(i){ if (i === "tracteurgyro"){ gyro = true; if (!q.tracteur) q.tracteur = 1; } else if (!q[i]) q[i] = 1; });
+  }
+  function datesWeekend(){
+    var du = $("#dv-du"), au = $("#dv-au"), iso = function(d){ return d.toISOString().slice(0,10); };
+    var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); t.setDate(t.getDate() + 1);
+    while (t.getDay() !== 5) t.setDate(t.getDate() + 1);
+    du.value = iso(t); var l = new Date(t); l.setDate(l.getDate() + 3); au.value = iso(l); au.min = du.value;
   }
   function livraison(){
     if (val("retrait") !== "livraison") return null;
@@ -70,7 +108,7 @@
       var k = qty(m.id);
       if (k) {
         nb += k; caution += k*m.c;
-        var p = n ? k*prix(m, n) : 0; total += p;
+        var p = n ? r2(k*prix(m, n, $("#dv-du").value)) : 0; total += p;
         lignes.push({m:m, p:p});
       }
     });
@@ -84,8 +122,11 @@
     $$("[data-bar]").forEach(function(el){ el.classList.toggle("show", nb > 0); });
     var r = $("#dv-recap");
     if (r) r.innerHTML = lignes.map(function(l){
-      return "<li><img src=\"" + l.m.img + "\" alt=\"\" width=\"48\" height=\"36\"><span><b>" + qty(l.m.id) + " × " + l.m.court + "</b>" + (n ? "<small>" + detail(l.m, n) + "</small>" : "") + "</span><b class=\"px\">" + (n ? eur(l.p) : "") + "</b></li>";
+      return "<li><img src=\"" + l.m.img + "\" alt=\"\" width=\"48\" height=\"36\"><span><b>" + qty(l.m.id) + " × " + l.m.court + "</b>" + (n ? "<small>" + detail(l.m, n, $("#dv-du").value) + "</small>" : "") + "</span><b class=\"px\">" + (n ? eur(l.p) : "") + "</b></li>";
     }).join("") || "<li class=\"vide\">Ajoutez au moins une machine.</li>";
+    var rp = n ? packs(qty, function(id){ var mm = M.filter(function(x){ return x.id === id; })[0]; return prix(mm, n, $("#dv-du").value); }) : [];
+    rp.forEach(function(x){ total = r2(total - x.montant); if (r) r.insertAdjacentHTML("beforeend", "<li class=\"pack\"><span><b>" + x.nom + "</b><small>remise de 10 % sur le pack</small></span><b class=\"px\">−" + eur(x.montant) + "</b></li>"); });
+    if (n && nb) $$("[data-total]").forEach(function(el){ el.textContent = eur(total); });
     var loc = total, liv = livraison();
     if (liv && r && nb){
       r.insertAdjacentHTML("beforeend", "<li class=\"liv\"><span><b>Livraison aller-retour</b><small>" + liv.z + (liv.k ? ", " + nomRem(liv.k) : "") + "</small></span><b class=\"px\">" + (liv.prix === null ? "sur devis" : eur(liv.prix)) + "</b></li>");
@@ -93,7 +134,9 @@
       $$("[data-total]").forEach(function(el){ el.textContent = n && nb ? eur(total) + (liv.prix === null ? " + livraison à chiffrer" : "") : "—"; });
     }
     var plein = 0; lignes.forEach(function(l){ plein += qty(l.m.id) * n * l.m.j; });
-    $$("[data-eco]").forEach(function(el){ var e = n && plein > loc ? plein - loc : 0; el.hidden = !e; el.textContent = e ? "Tarif semaine appliqué : vous économisez " + eur(e) + "." : ""; });
+    $$("[data-eco]").forEach(function(el){ var e = n && plein > loc ? r2(plein - loc) : 0; el.hidden = !e; el.innerHTML = e ? "<b>Vous économisez " + eur(e) + "</b><span>par rapport au prix à la journée (" + eur(plein) + ")</span>" : ""; });
+    $$("[data-pack]").forEach(function(b){ var p = PACKS.filter(function(x){ return x.id === b.dataset.pack; })[0]; if (p) b.setAttribute("aria-pressed", String(p.ids.every(function(id){ return qty(id) > 0; }))); });
+    $$("[data-we]").forEach(function(b){ b.setAttribute("aria-pressed", String(weekend($("#dv-du").value, n))); });
     var lp = $("#dv-livr-prix");
     if (lp){ var c = val("commune"), z = zone(c), k = remorque();
       lp.textContent = val("retrait") !== "livraison" ? "" : !c ? "Choisissez la commune ci-dessus pour voir le prix." : !z || tarifLiv(z, k) === null ? c + " : prix sur devis." : c + " : " + eur(tarifLiv(z, k)) + " aller-retour" + (k === 3 ? ", deux remorques : " + eur(z.g) + " pour le tracteur + " + eur(z.k) + " pour la remorque." : k === 2 ? ", grande remorque du tracteur comprise." : k ? ", remorque comprise." : "."); }
@@ -102,8 +145,15 @@
   }
 
   document.addEventListener("click", function(e){
-    var b = e.target.closest("[data-inc],[data-dec],[data-open],[data-close],[data-days]");
+    var b = e.target.closest("[data-inc],[data-dec],[data-open],[data-close],[data-days],[data-pack],[data-we]");
     if (!b) return;
+    if (b.hasAttribute("data-pack") || b.hasAttribute("data-we")){
+      e.preventDefault();
+      if (b.dataset.pack) choisirPack(b.dataset.pack);
+      if (b.hasAttribute("data-we")) datesWeekend();
+      if (!b.closest("#devis")) open(); else render();
+      return;
+    }
     if (b.dataset.days){
       var du = $("#dv-du"), au = $("#dv-au"), iso = function(d){ return d.toISOString().slice(0,10); };
       if (!du.value){ var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); t.setDate(t.getDate()+1); du.value = iso(t); }
@@ -180,9 +230,11 @@
       err.textContent = "";
       var n = jours(), total = 0, caution = 0;
       var lignes = sel.map(function(m){
-        var p = qty(m.id) * prix(m, n); total += p; caution += qty(m.id) * m.c;
+        var p = r2(qty(m.id) * prix(m, n, du.value)); total += p; caution += qty(m.id) * m.c;
         return "- " + qty(m.id) + " × " + m.nom + " : " + eur(p);
       });
+      packs(qty, function(id){ return prix(M.filter(function(x){ return x.id === id; })[0], n, du.value); }).forEach(function(x){ total = r2(total - x.montant); lignes.push("- " + x.nom + " (-10 %) : −" + eur(x.montant)); });
+      if (weekend(du.value, n)) lignes.push("(Pack week-end : prix de 2 jours)");
       var tel = $("#dv-tel").value.trim(), mail = $("#dv-mail").value.trim();
       var commune = val("commune"), ret = val("retrait"), cr = val("creneau"), tr = vals("travaux"), msg = ($("#dv-msg").value || "").trim();
       var lv = livraison();
@@ -283,5 +335,5 @@
     if (location.hash === "#devis") history.replaceState(null, "", location.pathname);
     render();
   });
-  window.ARPENT_M = M;
+  window.ARPENT_M = M; window.ARPENT_PACKS = PACKS;
 })();
